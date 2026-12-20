@@ -1,0 +1,31 @@
+# Godot
+.godot/
+/android/
+
+# Build output: exported locally or by CI, never committed
+build/*
+!build/.gdignore
+
+# Raw art downloads (large, kept outside git); .blend sources in art_src/ are tracked
+art_src/incoming/*
+!art_src/incoming/.gitkeep
+*.blend1
+*.blend2
+
+# Secrets: never commit
+.env
+.env.*
+*.pem
+*.key
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# Tooling and OS noise
+__pycache__/
+*.pyc
+test_results.xml
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
