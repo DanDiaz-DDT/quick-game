@@ -1,0 +1,110 @@
+# Builds the Web export and deploys it to GitHub Pages.
+# - push to main / manual run: check + tests + export, then deploy
+# - pull request: check + tests + export only (no deploy)
+# The custom domain lives in ONE place: the repo variable CUSTOM_DOMAIN (empty = default github.io URL).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Must match the local editor version (godot --version). Change it here only.
+  GODOT_VERSION: "4.8"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Restore Godot and Web export templates from cache
+        id: godot-cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-${{ env.GODOT_VERSION }}-stable-linux-web-v1
+
+      - name: Download Godot and Web export templates (verified with SHA-512)
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          release="${GODOT_VERSION}-stable"
+          base="https://github.com/godotengine/godot/releases/download/${release}"
+          editor="Godot_v${release}_linux.x86_64.zip"
+          templates="Godot_v${release}_export_templates.tpz"
+          tmp="$(mktemp -d)"
+          cd "$tmp"
+          curl -fsSL --retry 3 -o SHA512-SUMS.txt "$base/SHA512-SUMS.txt"
+          curl -fsSL --retry 3 -o "$editor" "$base/$editor"
+          curl -fsSL --retry 3 -o "$templates" "$base/$templates"
+          grep -E "  (${editor}|${templates})$" SHA512-SUMS.txt | sha512sum -c -
+          mkdir -p "$HOME/godot"
+          unzip -q "$editor" -d "$HOME/godot"
+          template_dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$template_dir"
+          unzip -q -j "$templates" templates/version.txt 'templates/web_nothreads_*' -d "$template_dir"
+          rm -rf "$tmp"
+
+      - name: Put Godot on PATH
+        run: |
+          mkdir -p "$HOME/godot-bin"
+          ln -sf "$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" "$HOME/godot-bin/godot"
+          echo "$HOME/godot-bin" >> "$GITHUB_PATH"
+          "$HOME/godot-bin/godot" --headless --version
+
+      - name: Headless check (import, fail on script errors)
+        run: python3 tools/dev.py check
+
+      - name: Tests (GUT)
+        run: python3 tools/dev.py test
+
+      - name: Export Web build
+        run: python3 tools/dev.py export
+
+      - name: Add .nojekyll and optional CNAME
+        env:
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+        run: |
+          touch build/web/.nojekyll
+          if [ -n "${CUSTOM_DOMAIN}" ]; then
+            echo "${CUSTOM_DOMAIN}" > build/web/CNAME
+            echo "CNAME: ${CUSTOM_DOMAIN}"
+          else
+            echo "CUSTOM_DOMAIN is not set: deploying to the default github.io URL"
+          fi
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/web
+          include-hidden-files: true
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
