@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Project commands. Same on Windows and in CI (GitHub Actions, Linux).
 
-    python tools/dev.py check   # import the project headless, fail on script/scene errors
-    python tools/dev.py test    # run the GUT tests headless
+    python tools/dev.py check    # import the project headless, fail on script/scene errors
+    python tools/dev.py test     # run the GUT tests headless
+    python tools/dev.py export   # export the "Web" preset (release) to build/web/
+    python tools/dev.py serve    # serve build/web/ on http://localhost:8060 (Ctrl+C to stop)
 
 The Godot binary is taken from the GODOT environment variable, else `godot_console`
 (Windows, prints to the terminal), else `godot` from PATH.
@@ -10,6 +12,9 @@ The Godot binary is taken from the GODOT environment variable, else `godot_conso
 
 from __future__ import annotations
 
+import functools
+import gzip
+import http.server
 import os
 import re
 import shutil
@@ -18,6 +23,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+WEB_PRESET = "Web"
+WEB_DIR = ROOT / "build" / "web"
+SERVE_HOST = "127.0.0.1"
+SERVE_PORT = 8060
 TIMEOUT_SECONDS = 600
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*m")
 # Lines that mean the project is broken. Warnings are not listed: GDScript warnings that
@@ -90,7 +99,72 @@ def cmd_test() -> int:
     return code
 
 
-COMMANDS = {"check": cmd_check, "test": cmd_test}
+def cmd_export() -> int:
+    if not import_project():
+        return 1
+    if WEB_DIR.exists():
+        shutil.rmtree(WEB_DIR)
+    WEB_DIR.mkdir(parents=True)
+    output_path = (WEB_DIR / "index.html").relative_to(ROOT).as_posix()
+    code, output = run_godot(["--export-release", WEB_PRESET, output_path], capture=True)
+    if not report_errors("export", code, output) or not (WEB_DIR / "index.html").exists():
+        return 1
+    print_sizes()
+    return 0
+
+
+def print_sizes() -> None:
+    """Size of each exported file, and roughly what a gzip-compressing host transfers."""
+    total = total_gzip = 0
+    print(f"{'file':<34}{'size':>12}{'gzip':>12}")
+    for path in sorted(WEB_DIR.iterdir()):
+        if not path.is_file():
+            continue
+        data = path.read_bytes()
+        compressed = len(gzip.compress(data, compresslevel=6))
+        total += len(data)
+        total_gzip += compressed
+        print(f"{path.name:<34}{mib(len(data)):>12}{mib(compressed):>12}")
+    print(f"{'total':<34}{mib(total):>12}{mib(total_gzip):>12}")
+
+
+def mib(size: int) -> str:
+    return f"{size / (1024 * 1024):.2f} MiB"
+
+
+class WebHandler(http.server.SimpleHTTPRequestHandler):
+    """Static server with the MIME types Godot's web export needs and no caching."""
+
+    extensions_map = {
+        **http.server.SimpleHTTPRequestHandler.extensions_map,
+        ".html": "text/html",
+        ".js": "application/javascript",
+        ".wasm": "application/wasm",
+        ".pck": "application/octet-stream",
+        ".png": "image/png",
+        ".svg": "image/svg+xml",
+    }
+
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+
+def cmd_serve() -> int:
+    if not (WEB_DIR / "index.html").exists():
+        print("Nothing to serve: run `python tools/dev.py export` first.")
+        return 1
+    handler = functools.partial(WebHandler, directory=str(WEB_DIR))
+    with http.server.ThreadingHTTPServer((SERVE_HOST, SERVE_PORT), handler) as server:
+        print(f"Serving {WEB_DIR} at http://localhost:{SERVE_PORT}/ (Ctrl+C to stop)", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+    return 0
+
+
+COMMANDS = {"check": cmd_check, "test": cmd_test, "export": cmd_export, "serve": cmd_serve}
 
 
 def main() -> int:
