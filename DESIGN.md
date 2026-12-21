@@ -10,13 +10,24 @@ ends with his birthday party. Original characters, names and art only.
 
 ## Core loop
 Move to dodge → the guitar attacks on its own → beaten enemies drop XP → level up and pick 1 of
-3 upgrades → stronger, but the crowd grows. Bosses break up the run; beating the last one starts
+3 cards → stronger, but the crowd grows. Bosses break up the run; beating the last one starts
 the party.
+
+- **Attack:** Leo starts by shooting music notes at the nearest enemy; sound waves that spread out
+  around him are an upgrade.
+- **Cards:** better guitar, friends joining or getting stronger, and a few silly items (espresso,
+  climbing chalk). Friends take the place of extra weapons.
+- **Bosses:** the game pauses for a second, the name appears huge with a joke line, then the boss
+  fights with a health bar while the crowd keeps coming.
+- **Losing:** back to the start, no continues. Satisfying but not super hard; the difficulty is
+  tuned while building.
+- **Ending:** the fight stops and friends and enemies gather around a cake in the piazza. The lamps
+  turn into party lights and a personal message from Daniel appears.
 
 ## Cast
 | Who | Role | What they do |
 |---|---|---|
-| Leo | player | guitar; climbing and music upgrades |
+| Leo | player | guitar; climbing and music upgrades. Shaggy brown hair with a fringe, moustache, navy fleece with red shoulders and a red chest stripe |
 | Mati | friend, joins mid-run | *(needs details)* |
 | Filippo, Gary, Davide | friends, join mid-run | *(needs details)* |
 | Nick, Krathing, Hannah | enemies | special enemies that turn up in the crowd *(proposed)* |
@@ -31,14 +42,14 @@ Nicknames or first names only, harmless jokes, no photos: the site and the code 
 | Time *(proposed)* | What happens |
 |---|---|
 | 0:00 | Leo alone against a few tortellini |
-| 1:00 | Mati always joins, so he is sure to see her |
-| 1:00 on | Filippo, Gary and Davide turn up as level-up choices; Nick, Krathing and Hannah start appearing |
+| 1:00 | Mati always joins, in every run |
+| 1:00 on | Filippo, Gary and Davide turn up as level-up cards; Nick, Krathing and Hannah start appearing |
 | 3:00 | Boss: Paul and Aspen |
 | 6:00 | Boss: Shuvro |
 | 9:00 | Final boss: Daniel, then the birthday party |
 
-After losing, he can continue from the last boss *(proposed)*: ten minutes is long to repeat, and
-he has to be able to reach the party.
+A hidden shortcut opens the ending directly *(proposed)*. It is needed for testing, and Daniel can
+use it if Leo doesn't win on the day.
 
 ## Controls
 - **Phone first, upright:** drag a thumb anywhere to move. One thumb is enough.
@@ -50,12 +61,18 @@ he has to be able to reach the party.
 2D. `docs/ASSETS.md` (3D models) does not apply.
 
 ## Art style
-**Retro pixel art** (chosen by Daniel, 21 Dec): dark outlines, a small bright palette, purple night
-paving and terracotta porticoes.
+**Retro pixel art**: dark outlines and a small bright palette. Reference pictures are in
+`art_src/look/` (`look_options.png`, `leo_options.png`).
+- **Mood:** night, purple paving, terracotta porticoes with warm lamps.
+- **Place:** an endless piazza. Leo can walk forever in any direction, passing bits of portico, the
+  Neptune fountain and café tables.
+- **People:** big heads, true to how each person looks rather than a caricature (Leo is version A).
+- **Craziness:** calm at first, more absurd every minute (pop-up words, screen shake, giant food),
+  complete brainrot by the final boss.
 - One pixel size everywhere: sprites are never scaled or rotated to odd sizes. Nearest filtering,
   so pixels stay sharp.
-- People are drawn larger than the crowd *(proposed)*, about 24x32 pixels, so hair, glasses and
-  clothes make each friend recognizable. Each gets one exaggerated feature and their own color.
+- People are drawn larger than the crowd, about 32x44 pixels, so hair, glasses and clothes make
+  each friend recognizable. Each gets their own color.
 - Bosses are about twice that size *(proposed)*, with their name on screen.
 - Few animation frames: 2 to 4 for walking.
 
