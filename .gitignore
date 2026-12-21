@@ -29,3 +29,4 @@ test_results.xml
 .DS_Store
 Thumbs.db
 desktop.ini
+__pycache__/
