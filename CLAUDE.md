@@ -1,7 +1,8 @@
 # quick-game
 
-Single-player Godot web game (working title). The game idea isn't decided yet: see
-`DESIGN.md`. Live build: https://dandiaz-ddt.github.io/quick-game/
+**Bologna Survivors**: a small 2D survivors-like web game, a birthday present for Daniel's friend
+Leo, ready to send on **29 December 2026**. Design, cast and status: `DESIGN.md`. The site and the
+repo are public: nicknames and harmless jokes only, never photos. Live build: https://dandiaz-ddt.github.io/quick-game/
 
 ## Fixed decisions
 - **Godot 4.8**, GDScript only, **static typing everywhere** (untyped declarations are errors in
@@ -40,6 +41,9 @@ Single-player Godot web game (working title). The game idea isn't decided yet: s
 | Model report / fix import | `python tools/dev.py assets` / `python tools/dev.py assets --fix` |
 | Web export | `python tools/dev.py export` (to `build/web/`, prints sizes) |
 | Serve the web build | `python tools/dev.py serve` → http://localhost:8060 (`.claude/launch.json` "web-build") |
+| Redraw art / font / sounds | `python tools/art/make_sprites.py` / `make_font.py` / `make_audio.py` (never edit the PNGs and WAVs by hand) |
+| Bot plays whole runs | `godot_console --headless --fixed-fps 60 --path . res://scenes/dev/autopilot.tscn -- runs=1 seed=3` (also `start=` seconds, `level=`, `god=1`) |
+| Pictures of every screen | `godot_console --path . --resolution 648x1092 res://scenes/dev/screenshots.tscn -- folder=<folder> name=phone` |
 | Deploy | merge/push to `main`; watch with `gh run watch` |
 
 On Windows use `godot_console` for terminal output (`godot` is the GUI exe); `tools/dev.py`
@@ -63,6 +67,16 @@ CI runs both and does not deploy if either fails.
 - Web: branch on `OS.has_feature("web")` (no Quit button, fullscreen only from a click).
   Browsers block audio until the first click or key press.
 - Tests: GUT, `tests/unit/test_*.gd` and `tests/integration/test_*.gd`. New logic gets tests.
+
+## How a run is built
+- `scenes/game/run/run.tscn` owns everything in a run; `RunContext` is handed down to the parts that
+  need Leo, the crowd, stats or effects. No global lookups.
+- **The crowd is one manager** (`crowd/crowd.gd`) moving up to 150 enemies in one loop with a
+  `SpatialGrid`. Enemies are pooled sprites, not physics bodies. Shots and pickups are pooled too.
+- **Numbers live in `data/*.tres`** (enemies, friends, cards, waves, bosses), not in scripts.
+- Friend and boss attacks are **child nodes** of the friend or boss; a new attack is a new node.
+- Pixel art: base size 216x312, `PixelScale` makes the picture fill any window with square pixels.
+  Never scale or rotate sprites to odd sizes.
 
 ## GodotPrompter
 Before building a **new** Godot system (movement, camera, state machine, inventory, dialogue,
@@ -90,7 +104,8 @@ Full pipeline and reasoning: `docs/ASSETS.md`.
 
 ## Layout
 `autoload/` save + state singletons · `scenes/main/` screen switcher (menu ↔ settings ↔ game) ·
-`scenes/ui/` menus · `scenes/game/` the game root (placeholder) · `scenes/dev/` dev-only
+`scenes/ui/` menus · `scenes/game/` the game root, `run/` the run, `ui/` HUD and cards, `party/` the
+ending · `data/` all game numbers · `scenes/dev/` dev-only
 tools · `scripts/` shared scripts and Resources · `assets/` imported game assets ·
-`art_src/` editable sources (Godot ignores it) · `tests/` · `tools/` dev scripts (Godot ignores
+`art_src/` editable sources (Godot ignores it) · `tests/` · `tools/` dev scripts, `tools/art/` generators (Godot ignores
 it) · `docs/` · `build/` export output (not in git).
