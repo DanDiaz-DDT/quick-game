@@ -46,6 +46,8 @@ def build():
     frames = range(FRAMES)
     return {
         "people": sheet([[pe.person(s, f) for f in frames] for s in PEOPLE], 48, 60, 57, .55),
+        # At the party nobody is angry any more.
+        "guests": sheet([[pe.person({**s, "angry": False}, f) for f in frames] for s in PEOPLE], 48, 60, 57, .55),
         "bosses": sheet([[pe.person(s, f, 2) for f in frames] for s in BOSSES], 96, 120, 116, .55),
         "crowd": sheet([[th.food(k, f, s) for f in frames] for k, s in CROWD], 48, 44, 41, .8),
         "items": grid(ITEMS, 16), "icons": grid(ICONS, 28),

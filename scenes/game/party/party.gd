@@ -6,7 +6,7 @@ extends Node2D
 signal candles_blown
 signal menu_pressed
 
-const PEOPLE: Texture2D = preload("res://assets/sprites/people.png")
+const PEOPLE: Texture2D = preload("res://assets/sprites/guests.png")
 const CAKE_OUT: Texture2D = preload("res://assets/sprites/cake_out.png")
 const FRAMES: int = 4
 const ROWS: int = 12
@@ -14,6 +14,10 @@ const LEO_ROW: int = 0
 const FEET: Vector2 = Vector2(0.0, -27.0)
 const HOP_SPEED: float = 7.0
 const HOP_HEIGHT: float = 5.0
+## Wider than this (width / height) counts as a computer screen.
+const WIDE: float = 1.2
+## Part of the screen left and right of the guests, used for the texts on a wide screen.
+const SIDE: float = 0.32
 
 ## Half width and half height of the circle of guests.
 @export var ring: Vector2 = Vector2(82.0, 62.0)
@@ -41,6 +45,8 @@ func _ready() -> void:
 	_greeting.hide()
 	_panel.hide()
 	_menu.pressed.connect(menu_pressed.emit)
+	get_viewport().size_changed.connect(_arrange)
+	_arrange()
 	for row: int in ROWS:
 		if row != LEO_ROW:
 			# Starts next to Leo and goes around, leaving the front free for him.
@@ -80,6 +86,24 @@ func _blow_candles() -> void:
 	pop.tween_callback(_panel.show)
 	pop.tween_callback(_menu.grab_focus)
 	candles_blown.emit()
+
+
+## On a phone the texts are above and below the guests, on a wide screen left and right of them.
+func _arrange() -> void:
+	var screen: Vector2 = get_viewport_rect().size
+	if screen.x < screen.y * WIDE:
+		return
+	_greeting.anchor_right = SIDE
+	_greeting.anchor_top = 0.5
+	_greeting.anchor_bottom = 0.5
+	_greeting.offset_top = -_greeting.size.y * 0.5
+	_greeting.offset_bottom = _greeting.size.y * 0.5
+	_panel.anchor_left = 1.0 - SIDE * 0.5
+	_panel.anchor_right = 1.0 - SIDE * 0.5
+	_panel.anchor_top = 0.5
+	_panel.anchor_bottom = 0.5
+	_panel.offset_top = -_panel.size.y * 0.5
+	_panel.offset_bottom = _panel.size.y * 0.5
 
 
 func _add_guest(row: int, at: Vector2) -> void:

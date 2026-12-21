@@ -24,4 +24,5 @@ func show_summary(summary: RunSummary, best_time: float, is_record: bool) -> voi
 	if not lines.is_empty():
 		_line.text = lines[randi() % lines.size()]
 	_stats.text = "Time %s\nLevel %d\nPopped %d" % [RunSummary.clock(summary.time), summary.level, summary.kills]
+	_best.visible = is_record or best_time > 0.0
 	_best.text = "NEW RECORD!" if is_record else "Best %s" % RunSummary.clock(best_time)
