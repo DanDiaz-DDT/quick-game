@@ -16,9 +16,13 @@ PEOPLE = [pe.LEO, pe.MATI, pe.FILIPPO, pe.GARY, pe.DAVIDE, pe.NICK, pe.KRATHING,
 BOSSES = [pe.PAUL, pe.ASPEN, pe.SHUVRO, pe.DANIEL]
 CROWD = [("tortellino", 1), ("spinach", 1), ("mortadella", 1), ("giant", 2)]
 ITEMS = [th.note("#ff5da2"), th.note("#59d0ff"), th.note("#ffe08a"), th.heart(), th.ball(), th.paper(), th.snowball(), th.suitcase(),
-         th.bug(), th.gem("#59d0ff", "#d8f6ff"), th.gem("#7ee06a", "#dcffd2", 3), th.gem("#ff7ad0", "#ffdcf3", 4), th.espresso(), th.pick(), th.star(), th.star("#ff5da2")]
+         th.bug(), th.gem("#59d0ff", "#d8f6ff"), th.gem("#7ee06a", "#dcffd2", 3), th.gem("#ff7ad0", "#ffdcf3", 4), th.espresso(), th.pick(), th.star(), th.star("#ff5da2"),
+         th.big_note("#ff5da2"), th.big_note("#59d0ff"), th.big_note("#ffe08a"), th.spritz(), th.amp_item(), th.guard(), th.snowflake(), th.whistle()]
+MEMES = ["cool", "pigeon", "cat", "strong", "coffee", "pizza"]
+# Double-size friends for their introductions.
+FRIENDS = [pe.MATI, {**pe.FILIPPO, "prop": None}, pe.GARY, pe.DAVIDE]
 ICONS = [th.big_guitar(), th.strings(), th.amp(), th.wave(), th._icon(th.note("#ff5da2").resize((24, 24), 0)), th.shoes(), th.chalk(), th.scaled_icon(th.espresso()),
-         th.scaled_icon(th.pick()), pe.head_icon(pe.MATI), pe.head_icon(pe.FILIPPO), pe.head_icon(pe.GARY), pe.head_icon(pe.DAVIDE), th.lasagna()]
+         th.scaled_icon(th.pick()), pe.head_icon(pe.MATI), pe.head_icon(pe.FILIPPO), pe.head_icon(pe.GARY), pe.head_icon(pe.DAVIDE), th.lasagna(), th.feedback(), th.encore(), th.solo()]
 
 
 def sheet(rows, cw, ch, foot, shadow):
@@ -56,6 +60,24 @@ def text_image(text, color, k):
     return im.resize((im.size[0] * k, im.size[1] * k), 0)
 
 
+def strip(images):
+    """Animation frames of the same size next to each other."""
+    w, h = images[0].size
+    im = new(w * len(images), h)
+    for i, s in enumerate(images):
+        im.paste(s, (i * w, 0))
+    return im
+
+
+def decree():
+    """The red print a stamp leaves on the floor."""
+    word = text_image("VIETATO!", "#ff5d5d", 1)
+    im = new(word.size[0] + 9, 17)
+    ImageDraw.Draw(im).rectangle((0, 0, im.size[0] - 1, 16), outline=th.C("#ff5d5d"), width=2)
+    im.alpha_composite(word, (5, 5))
+    return im
+
+
 def splash():
     """The picture shown while the game loads."""
     im = new(220, 150, th.C("#221534"))
@@ -79,10 +101,13 @@ def build():
         # At the party nobody is angry any more.
         "guests": sheet([[pe.person({**s, "angry": False}, f) for f in frames] for s in PEOPLE], 48, 60, 57, .55),
         "bosses": sheet([[pe.person(s, f, 2) for f in frames] for s in BOSSES], 96, 120, 116, .55),
+        "friends_big": sheet([[pe.person(s, f, 2) for f in frames] for s in FRIENDS], 96, 120, 116, .55),
+        "memes": grid([th.meme(k) for k in MEMES], th.MEME_CELL), "decree": decree(), "stamp": th.stamp(), "snowboard": th.snowboard(), "snowboard_big": th.snowboard(2),
+        "ball_big": th.ball(2), "balcony": th.balcony(), "flag": strip([th.flag(0), th.flag(1)]), "hoop": th.hoop(), "barbell": th.barbell(),
         "crowd": sheet([[th.food(k, f, s) for f in frames] for k, s in CROWD], 48, 44, 41, .8),
         "items": grid(ITEMS, 16), "icons": grid(ICONS, 28),
         "floor": th.floor_tile(), "portico": th.portico(3), "portico_long": th.portico(5), "lamp": th.lamp(), "fountain": th.fountain(), "table": th.table(),
-        "tower_tall": th.tower(150, 26, 4), "tower_short": th.tower(84, 28, -7), "plant": th.plant(), "scooter": th.scooter(), "moka": th.moka(), "cake": th.cake(), "cake_out": th.cake(False), "moon": th.moon(),
+        "tower_tall": th.tower(150, 26, 4), "tower_short": th.tower(84, 28, -7), "plant": th.plant(), "cake": th.cake(), "cake_out": th.cake(False), "moon": th.moon(),
         "glow_lamp": th.glow(44), "glow_leo": th.glow(64, "#ffc478", ((1.0, 14), (0.74, 16), (0.5, 16))),
     }
 

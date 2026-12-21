@@ -6,10 +6,11 @@ SKIN, SKIN2, WHITE, SHOE = C("#f2b98c"), C("#dc9a72"), C("#ffffff"), C("#e9e4f0"
 W, H = 44, 56
 
 LEO = dict(hair="#4f3223", hair2="#7d5133", style="shaggy", top="#3c4a70", top2="#2c3654", accent="#d8463c", wear="fleece", legs="#7486b8", moustache="#3a2217", prop="guitar")
-MATI = dict(hair="#33202e", hair2="#5a3a50", style="long", top="#e0588f", top2="#b63f72", accent="#ffd0e0", wear="heart", legs="#5a6bb0", prop=None)
-FILIPPO = dict(hair="#2f2622", hair2="#5b4a40", style="short", top="#3fae5a", top2="#2c8044", accent="#ffffff", wear="jersey", legs="#f4f4f4", prop="ball")
-GARY = dict(hair="#c8793a", hair2="#e8a15c", style="beanie", hat="#f08c3a", top="#8a6a4a", top2="#6c5038", accent="#f5efe0", wear="apron", legs="#4a4a5e", prop="moka")
-DAVIDE = dict(hair="#3a2a22", hair2="#5b4636", style="helmet", hat="#f2f2f2", top="#4aa3d8", top2="#3279a6", accent="#d8463c", wear="jacket", legs="#3a3f55", prop=None)
+# A comedy dictator: big cap with a pink heart, far too many medals. No real symbols, on purpose.
+MATI = dict(hair="#33202e", hair2="#5a3a50", style="dictator", hat="#4d6b4a", top="#4d6b4a", top2="#38503a", accent="#ff5da2", wear="uniform", legs="#38503a", prop=None)
+FILIPPO = dict(hair="#2f2622", hair2="#5b4a40", style="short", top="#3fae5a", top2="#2c8044", accent="#ffffff", wear="jersey", legs="#f4f4f4", band="#ffffff", prop="ball")
+GARY = dict(hair="#c8793a", hair2="#e8a15c", style="beanie", hat="#f08c3a", top="#7a55c7", top2="#5a3c9c", accent="#ffe08a", wear="tee", legs="#4a4a5e", prop="meme")
+DAVIDE = dict(hair="#3a2a22", hair2="#5b4636", style="helmet", hat="#f2f2f2", top="#4aa3d8", top2="#3279a6", accent="#d8463c", wear="jacket", legs="#3a3f55", goggles=True, prop=None)
 NICK = dict(hair="#d9b45a", hair2="#f0d487", style="cap", hat="#d8463c", top="#f2c14e", top2="#c9962c", accent="#1d1230", wear="tee", legs="#5a5f78", angry=True, prop="board")
 KRATHING = dict(hair="#241c2e", hair2="#453858", style="hood", hat="#7a55c7", top="#7a55c7", top2="#5a3c9c", accent="#c9b3ff", wear="hoodie", legs="#33304a", angry=True, prop="papers")
 HANNAH = dict(hair="#b5562e", hair2="#dd7d4c", style="party", hat="#59d0ff", top="#ff7a59", top2="#d3553a", accent="#ffe08a", wear="tee", legs="#5a3c6e", angry=True, prop="megaphone")
@@ -26,7 +27,7 @@ def _back(p, s):
     if s["style"] == "shaggy":
         for a in ((5, 9, 8, 23), (25, 9, 28, 23), (4, 22, 6, 24), (27, 22, 29, 24)):
             p.R(*a, hair)
-    elif s["style"] in ("long", "party", "pompom"):
+    elif s["style"] in ("long", "party", "pompom", "dictator"):
         p.RR(4, 4, 29, 28, 4, hair)
     elif s["style"] == "hood":
         p.RR(3, -1, 30, 26, 8, C(s["top2"]))
@@ -53,6 +54,12 @@ def _top(p, s):
         p.R(12, 22, 21, 25, top2); p.R(16, 23, 16, 28, C("#c9c2d4"))
     elif wear == "heart":
         p.R(14, 27, 15, 28, acc); p.R(18, 27, 19, 28, acc); p.R(13, 28, 20, 29, acc); p.R(15, 30, 18, 31, acc)
+    elif wear == "uniform":
+        gold = C("#ffd65c")
+        p.L(12, 25, 22, 34, acc, 2)
+        p.R(5, 23, 11, 24, gold); p.R(22, 23, 28, 24, gold); p.R(6, 31, 9, 31, gold); p.R(24, 31, 27, 31, gold)
+        for x, y, c in ((18, 26, "#ff5d5d"), (20, 26, "#59d0ff"), (22, 26, "#7ee06a"), (12, 31, "#ffe08a"), (14, 32, "#59d0ff")):
+            p.R(x, y, x, y + 1, C(c)); p.R(x, y + 2, x, y + 2, gold)
     elif wear == "jersey":
         p.R(16, 26, 18, 26, acc); p.R(18, 27, 18, 31, acc); p.R(6, 31, 9, 32, acc); p.R(24, 31, 27, 32, acc)
     elif wear == "apron":
@@ -80,7 +87,7 @@ def _head(p, s):
             p.R(8 + i, 5, 8 + i, y - (1 if i % 3 == 1 else 0), hair)
         for a in ((9, 2, 7, 8), (13, 1, 11, 7), (18, 1, 20, 7), (23, 2, 25, 8)):
             p.L(*a, hair2)
-    elif st in ("long", "party", "pompom"):
+    elif st in ("long", "party", "pompom", "dictator"):
         p.RR(5, 0, 28, 9, 5, hair); p.R(5, 6, 7, 20, hair); p.R(26, 6, 28, 20, hair)
         for i in range(18):
             p.R(8 + i, 6, 8 + i, 11 - abs(i - 6) // 3, hair)
@@ -99,6 +106,10 @@ def _head(p, s):
         p.R(6, 8, 7, 14, hair); p.R(26, 8, 27, 14, hair); p.RR(5, -1, 28, 8, 5, hat); p.R(8, 7, 25, 9, hair); p.R(2, 6, 6, 8, hat)
     elif st == "hood":
         p.RR(5, 0, 28, 8, 6, C(s["top"])); p.R(4, 6, 6, 20, C(s["top"])); p.R(27, 6, 29, 20, C(s["top"])); p.R(8, 6, 25, 9, hair)
+    elif st == "dictator":
+        gold = C("#ffd65c")
+        p.P([(1, -7), (33, -7), (29, 3), (5, 3)], hat); p.R(2, -8, 31, -7, C(s["top2"])); p.R(5, 2, 28, 4, gold); p.RR(7, 5, 26, 7, 1, INK)
+        h = C(s["accent"]); p.R(14, -5, 15, -5, h); p.R(18, -5, 19, -5, h); p.R(13, -4, 20, -2, h); p.R(14, -1, 19, -1, h); p.R(15, 0, 18, 0, h); p.R(16, 1, 17, 1, h)
     elif st == "party":
         p.P([(17, -9), (24, 3), (10, 3)], hat); p.R(16, -10, 18, -8, C("#ffe08a")); p.R(13, -1, 21, 0, C("#ff5da2"))
     elif st == "pompom":
@@ -108,6 +119,10 @@ def _head(p, s):
         for x in (9, 16, 23):
             p.R(x, -6, x + 1, -3, hat)
         p.R(12, -2, 13, -1, C("#ff5da2")); p.R(20, -2, 21, -1, C("#59d0ff"))
+    if s.get("band"):
+        p.R(6, 8, 27, 10, C(s["band"])); p.R(6, 9, 27, 9, C(s["top"]))
+    if s.get("goggles"):
+        p.R(6, 9, 27, 10, INK); p.RR(8, 7, 25, 12, 2, INK); p.RR(9, 8, 24, 11, 1, C("#ff9a3c")); p.R(11, 9, 14, 9, C("#ffe08a"))
     _face(p, s)
 
 
@@ -143,9 +158,9 @@ def _prop(p, s):
         p.L(19, 34, 33, 23, w, 2); p.R(32, 20, 35, 23, C("#5b3522"))
         p.E(9, 32, 19, 41, g); p.E(15, 30, 22, 37, g); p.E(13, 34, 16, 37, INK); p.R(27, 28, 29, 30, SKIN)
     elif prop == "ball":
-        p.E(24, 35, 32, 43, WHITE); p.R(27, 38, 29, 40, INK); p.R(24, 37, 24, 39, INK); p.R(31, 41, 31, 42, INK)
-    elif prop == "moka":
-        g = C("#b8b4c8"); p.P([(25, 28), (32, 28), (34, 37), (23, 37)], g); p.R(24, 25, 32, 27, C("#8a86a0")); p.R(33, 28, 35, 33, INK); p.R(27, 23, 29, 24, INK)
+        o = C("#f08c3a"); k = C("#7a3a1a"); p.E(23, 33, 33, 43, o); p.R(28, 33, 28, 43, k); p.R(23, 38, 33, 38, k); p.R(25, 35, 26, 36, C("#ffc87a"))
+    elif prop == "meme":
+        p.R(23, 25, 35, 37, WHITE); p.R(24, 26, 34, 36, C("#59d0ff")); p.E(26, 29, 32, 35, C("#ffd65c")); p.R(27, 31, 31, 31, INK); p.R(28, 33, 30, 33, INK)
     elif prop == "board":
         p.R(7, 43, 26, 44, C("#d8463c")); p.R(9, 45, 11, 46, WHITE); p.R(22, 45, 24, 46, WHITE)
     elif prop == "papers":

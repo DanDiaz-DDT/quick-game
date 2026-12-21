@@ -143,6 +143,14 @@ def build():
     save("shot", tone(520, .1, "tri", 20, -.7), .4)
     save("game_over", seq(*[pluck(hz(n), d, .7) for n, d in (("E4", .3), ("D4", .3), ("C4", .3), ("A3", 1.2))]), .65)
     save("heal", seq(tone(660, .08, "sine", 6), tone(880, .16, "sine", 10)), .4)
+    bounce = tone(170, .14, "sine", 20, -.5) + noise(.14, 60, 4) * .4
+    save("bounce", bounce, .6)
+    save("stamp", noise(.24, 20, 7) * .8 + np.pad(kick(), (0, int(SR * .24) - int(SR * .16))) * 1.6, .75)
+    trill = np.arange(int(SR * .3)) / SR
+    save("whistle", tone(2100, .3, "sine", 3) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 28 * trill))), .35)
+    save("snow", noise(.45, 3, 2) * np.sin(np.linspace(0, np.pi, int(SR * .45))), .4)
+    save("laugh", seq(*[np.pad(tone(f, .08, "pulse", 14, -.3), (0, int(SR * .04))) for f in (520, 470, 430, 390)]), .4)
+    save("power", seq(*[tone(hz(n), .07, "square", 5) for n in ("A3", "C#4", "E4", "A4", "C#5")], tone(hz("E5"), .35, "square", 6)), .55)
     print(f"audio: {len(list(OUT.glob('*.wav')))} files, {sum(p.stat().st_size for p in OUT.glob('*.wav')) / 1e6:.1f} MB raw")
 
 
