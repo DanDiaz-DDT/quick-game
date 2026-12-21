@@ -50,7 +50,14 @@ he has to be able to reach the party.
 2D. `docs/ASSETS.md` (3D models) does not apply.
 
 ## Art style
-To be chosen: sticker cartoon, pixel art or notebook doodle.
+**Retro pixel art** (chosen by Daniel, 21 Dec): dark outlines, a small bright palette, purple night
+paving and terracotta porticoes.
+- One pixel size everywhere: sprites are never scaled or rotated to odd sizes. Nearest filtering,
+  so pixels stay sharp.
+- People are drawn larger than the crowd *(proposed)*, about 24x32 pixels, so hair, glasses and
+  clothes make each friend recognizable. Each gets one exaggerated feature and their own color.
+- Bosses are about twice that size *(proposed)*, with their name on screen.
+- Few animation frames: 2 to 4 for walking.
 
 ## Language
 English, with Italian and Bolognese bits for the jokes.
