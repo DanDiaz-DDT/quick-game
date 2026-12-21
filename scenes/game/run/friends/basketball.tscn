@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/run/friends/basketball.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items.png" id="2"]
+
+[node name="Basketball" type="Sprite2D"]
+texture = ExtResource("2")
+hframes = 24
+frame = 4
+script = ExtResource("1")

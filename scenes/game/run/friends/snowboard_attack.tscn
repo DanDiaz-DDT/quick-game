@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/run/friends/snowboard_attack.gd" id="1"]
+
+[node name="SnowboardAttack" type="Node2D"]
+script = ExtResource("1")
+interval = 5.2
+interval_per_level = 0.93
+damage_share = 3.0
+damage_share_per_level = 0.9

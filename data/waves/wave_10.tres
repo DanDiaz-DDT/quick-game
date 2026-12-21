@@ -13,8 +13,8 @@
 [resource]
 script = ExtResource("s")
 start_time = 430.0
-spawn_interval = 0.6
-group_size = 7
-max_alive = 130
+spawn_interval = 0.32
+group_size = 10
+max_alive = 180
 kinds = Array[ExtResource("k")]([ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7")])
 weights = PackedFloat32Array(1, 1, 1.2, 0.05, 0.09, 0.08, 0.07)

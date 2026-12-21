@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/ui/intro/acts/davide_act.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/friends_big.png" id="2"]
+
+[node name="DavideAct" type="Node2D"]
+script = ExtResource("1")
+seconds = 3.0
+wall = Color(0.290, 0.478, 0.690, 1)
+ground = Color(0.957, 0.973, 1.000, 1)
+people = ExtResource("2")

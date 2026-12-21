@@ -16,6 +16,10 @@ const NUMBER_TIME: float = 0.45
 const RING_TIME: float = 0.45
 const PUFF_TIME: float = 0.35
 const RISE: float = 22.0
+const FLASH_TIME: float = 0.14
+const FLASH_COLORS: Array[Color] = [Color(1.0, 0.88, 0.54, 0.8), Color(1.0, 0.48, 0.18, 0.5)]
+## More flashes than this at once would only be a white screen.
+const MAX_FLASHES: int = 24
 const MAX_NUMBERS: int = 18
 
 @export var show_numbers: bool = true
@@ -23,6 +27,7 @@ const MAX_NUMBERS: int = 18
 var _words: Array[Word] = []
 var _rings: Array[Ring] = []
 var _puffs: Array[Puff] = []
+var _flashes: Array[Ring] = []
 var _number_count: int = 0
 
 
@@ -66,6 +71,17 @@ func ring(at: Vector2, radius: float, color: Color) -> void:
 	_rings.append(r)
 
 
+## A quick explosion, for notes that blow up.
+func flash(at: Vector2, radius: float) -> void:
+	if _flashes.size() >= MAX_FLASHES:
+		return
+	var f := Ring.new()
+	f.at = at
+	f.radius = radius
+	f.left = FLASH_TIME
+	_flashes.append(f)
+
+
 func puff(at: Vector2, color: Color) -> void:
 	var p := Puff.new()
 	p.at = at
@@ -96,6 +112,10 @@ func _process(delta: float) -> void:
 		_rings[i].left -= delta
 		if _rings[i].left <= 0.0:
 			_rings.remove_at(i)
+	for i: int in range(_flashes.size() - 1, -1, -1):
+		_flashes[i].left -= delta
+		if _flashes[i].left <= 0.0:
+			_flashes.remove_at(i)
 	for i: int in range(_puffs.size() - 1, -1, -1):
 		_puffs[i].left -= delta
 		if _puffs[i].left <= 0.0:
@@ -104,6 +124,10 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	for f: Ring in _flashes:
+		var part: float = f.left / FLASH_TIME
+		draw_circle(f.at, f.radius, FLASH_COLORS[1])
+		draw_circle(f.at, f.radius * part * 0.7, FLASH_COLORS[0])
 	for p: Puff in _puffs:
 		var t: float = 1.0 - p.left / PUFF_TIME
 		var size: float = roundf(lerpf(5.0, 1.0, t))

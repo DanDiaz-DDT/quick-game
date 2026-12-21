@@ -11,7 +11,7 @@ const MINUTE_TICKS: int = 3600
 const USEC_PER_MSEC: float = 1000.0
 ## Card choices: this share is random, the rest prefers damage and friends like a person would.
 const RANDOM_PICKS: float = 0.35
-const FAVOURITES: Array[StringName] = [&"power_chord", &"louder_amp", &"new_strings", &"sound_wave", &"filippo", &"gary", &"davide", &"mati"]
+const FAVOURITES: Array[StringName] = [&"feedback", &"guitar_solo", &"encore", &"power_chord", &"louder_amp", &"new_strings", &"sound_wave", &"filippo", &"gary", &"davide", &"mati"]
 
 var _run: Run
 var _runs_left: int = 1
@@ -52,6 +52,8 @@ func _ready() -> void:
 
 func _begin() -> void:
 	_run = RUN_SCENE.instantiate()
+	# This tool runs during a pause; the game itself must not.
+	_run.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_run)
 	_run.finished.connect(_on_finished)
 	_run.start(RunOptions.at(_start, _level) if _start > 0.0 else RunOptions.new())

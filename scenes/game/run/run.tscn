@@ -1,4 +1,4 @@
-[gd_scene load_steps=62 format=3]
+[gd_scene load_steps=67 format=3]
 
 [ext_resource type="Script" path="res://scenes/game/run/run.gd" id="1"]
 [ext_resource type="Resource" path="res://data/leo_stats.tres" id="2"]
@@ -58,14 +58,19 @@
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="56"]
 [ext_resource type="PackedScene" path="res://scenes/game/ui/hud/hud.tscn" id="57"]
 [ext_resource type="Script" path="res://scenes/game/ui/touch/touch_stick.gd" id="58"]
-[ext_resource type="PackedScene" path="res://scenes/game/ui/banner/boss_banner.tscn" id="59"]
+[ext_resource type="PackedScene" path="res://scenes/game/ui/intro/intro_screen.tscn" id="59"]
 [ext_resource type="PackedScene" path="res://scenes/game/ui/cards/level_up_screen.tscn" id="60"]
 [ext_resource type="PackedScene" path="res://scenes/game/ui/pause/pause_menu.tscn" id="61"]
+[ext_resource type="Resource" path="res://data/cards/feedback.tres" id="62"]
+[ext_resource type="Resource" path="res://data/cards/encore.tres" id="63"]
+[ext_resource type="Resource" path="res://data/cards/guitar_solo.tres" id="64"]
+[ext_resource type="Script" path="res://scenes/game/run/power_ups/power_ups.gd" id="65"]
+[ext_resource type="Resource" path="res://data/enemies/spinach_tortellino.tres" id="66"]
 
 [node name="Run" type="Node2D"]
 script = ExtResource("1")
 base_stats = ExtResource("2")
-cards = Array[ExtResource("17")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16")])
+cards = Array[ExtResource("17")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16"), ExtResource("62"), ExtResource("63"), ExtResource("64")])
 first_friend = ExtResource("18")
 
 [node name="Floor" type="Sprite2D" parent="."]
@@ -139,10 +144,17 @@ encounters = Array[ExtResource("51")]([ExtResource("48"), ExtResource("49"), Ext
 unique_name_in_owner = true
 script = ExtResource("52")
 tortellino = ExtResource("53")
+runner = ExtResource("66")
 giants = Array[ExtResource("56")]([ExtResource("54"), ExtResource("55")])
 rain_words = PackedStringArray("TORTELLINI RAIN!", "NONNA IS ANGRY!", "NO CREAM!!", "SURROUNDED!")
 giant_words = PackedStringArray("TORTELLONE!", "MORTADELLA MODE!", "XXL PORTION!")
 silly_words = PackedStringArray("BOH!", "ANDIAMO!", "WHY SO MANY?", "AL DENTE!", "MAMMA MIA!")
+stampede_words = PackedStringArray("STAMPEDE!", "SALDI! 50% OFF!", "FREE APERITIVO!", "THE BUS IS HERE!")
+milestone_words = PackedStringArray("GRANDE!", "BRAVISSIMO!", "ROCKSTAR!", "ENCORE!", "MAMMA MIA!")
+
+[node name="PowerUps" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("65")
 
 [node name="Hud" parent="." instance=ExtResource("57")]
 unique_name_in_owner = true
@@ -153,7 +165,7 @@ process_mode = 3
 layer = 5
 script = ExtResource("58")
 
-[node name="BossBanner" parent="." instance=ExtResource("59")]
+[node name="IntroScreen" parent="." instance=ExtResource("59")]
 unique_name_in_owner = true
 
 [node name="LevelUpScreen" parent="." instance=ExtResource("60")]

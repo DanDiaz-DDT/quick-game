@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/card_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"guitar_solo"
+title = "Guitar solo"
+description = "Leo gets carried away: notes in every direction."
+icon = 16
+max_level = 4
+weight = 0.9
+stat = &"solo_level"
+amount = 1.0

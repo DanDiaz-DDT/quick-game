@@ -7,7 +7,7 @@
 script = ExtResource("s")
 id = &"gary"
 title = "Gary"
-description = "Throws boiling moka pots into the crowd."
+description = "Throws memes. They stop, they look, they explode."
 icon = 11
 max_level = 5
 weight = 1.3

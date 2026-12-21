@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/run/friends/decree.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stamp.png" id="2"]
+
+[node name="Decree" type="Sprite2D"]
+texture = ExtResource("2")
+script = ExtResource("1")

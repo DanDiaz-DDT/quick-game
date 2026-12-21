@@ -28,7 +28,7 @@ func damage() -> float:
 
 
 func _physics_process(delta: float) -> void:
-	_wait -= delta
+	_wait -= delta * _ctx.tempo
 	if _wait <= 0.0:
 		_wait = interval * pow(interval_per_level, level - 1)
 		_perform()

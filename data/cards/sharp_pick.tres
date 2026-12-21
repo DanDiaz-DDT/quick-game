@@ -6,9 +6,9 @@
 script = ExtResource("s")
 id = &"sharp_pick"
 title = "Sharp pick"
-description = "Notes fly through one more enemy."
+description = "Notes fly through two more enemies."
 icon = 8
 max_level = 3
 weight = 0.8
 stat = &"note_pierce"
-amount = 1.0
+amount = 2.0

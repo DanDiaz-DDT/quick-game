@@ -1,8 +1,8 @@
 class_name Pickup
 extends Sprite2D
-## XP gem, espresso or guitar pick lying on the ground. Moved by Pickups.
+## XP gem or something special lying on the ground. Moved by Pickups.
 
-enum Kind { GEM, ESPRESSO, MAGNET }
+enum Kind { GEM, ESPRESSO, MAGNET, SPRITZ, AMP }
 
 var kind: Kind = Kind.GEM
 var value: int = 0

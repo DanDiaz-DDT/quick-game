@@ -12,5 +12,8 @@ var notes: ShotField
 var enemy_shots: ShotField
 var effects: Effects
 var sounds: SoundBoard
+var camera: ShakeCamera
 ## Where attacks put temporary nodes such as balls and bombs.
 var stage: Node2D
+## How fast Leo and his friends attack. 1 = normal, more during spritz time (see PowerUps).
+var tempo: float = 1.0

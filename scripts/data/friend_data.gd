@@ -7,4 +7,7 @@ extends Resource
 ## Row in people.png.
 @export var row: int = 1
 @export var attack_scene: PackedScene
+## Said below the name when they join.
 @export var join_line: String = ""
+## The entrance: a scene with an IntroAct.
+@export var intro_act: PackedScene

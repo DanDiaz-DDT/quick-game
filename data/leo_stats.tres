@@ -5,7 +5,13 @@
 [resource]
 script = ExtResource("s")
 max_health = 120.0
-move_speed = 66.0
-pickup_radius = 34.0
-damage = 10.0
-fire_interval = 0.72
+move_speed = 70.0
+pickup_radius = 40.0
+damage = 14.0
+fire_interval = 0.6
+note_count = 2.0
+note_pierce = 1.0
+note_speed = 190.0
+note_range = 165.0
+wave_level = 1.0
+wave_interval = 3.0

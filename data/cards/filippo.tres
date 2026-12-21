@@ -7,7 +7,7 @@
 script = ExtResource("s")
 id = &"filippo"
 title = "Filippo"
-description = "Kicks a football that bounces between enemies."
+description = "A basketball that bounces through the crowd and ends with a dunk."
 icon = 10
 max_level = 5
 weight = 1.3

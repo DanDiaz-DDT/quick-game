@@ -13,7 +13,9 @@ signal final_boss_beaten
 @export var spawn_margin: float = 26.0
 ## Enemy health = 1 + minute * this + minute² * the next one.
 @export var health_per_minute: float = 0.28
-@export var health_per_minute_squared: float = 0.058
+@export var health_per_minute_squared: float = 0.09
+## Hits on Leo get harder by this much every minute.
+@export var danger_per_minute: float = 0.15
 ## While a boss is here, only this share of the usual crowd comes.
 @export_range(0.0, 1.0) var crowd_during_boss: float = 0.55
 @export var boss_distance: float = 120.0
@@ -40,6 +42,10 @@ func setup(context: RunContext, start_time: float) -> void:
 func health_scale() -> float:
 	var minute: float = time / RunSummary.SECONDS_PER_MINUTE
 	return 1.0 + minute * health_per_minute + minute * minute * health_per_minute_squared
+
+
+func danger() -> float:
+	return 1.0 + time / RunSummary.SECONDS_PER_MINUTE * danger_per_minute
 
 
 func boss_is_here() -> bool:
@@ -69,13 +75,14 @@ func _physics_process(delta: float) -> void:
 		_spawn_group(phase)
 
 
-## Called after the entrance banner.
+## Called after the introduction.
 func start_boss_fight() -> void:
 	var side: float = 1.0
 	for scene: PackedScene in _current.bosses:
 		var boss: Boss = scene.instantiate()
 		_ctx.crowd.adopt(boss, _ctx.leo.position + Vector2(side * boss_distance * 0.6, -boss_distance))
 		boss.prepare(_ctx, 1.0)
+		boss.fall_from_sky()
 		_bosses_alive.append(boss)
 		side = -side
 	boss_started.emit(_current, _bosses_alive.duplicate())

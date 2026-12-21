@@ -17,4 +17,4 @@ touch_damage = 13.0
 radius = 17.0
 heaviness = 0.9
 xp = 14
-drops_espresso = true
+drops_special = true

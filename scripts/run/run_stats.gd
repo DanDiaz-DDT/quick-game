@@ -16,11 +16,19 @@ extends Resource
 @export var note_pierce: float = 0.0
 @export var note_speed: float = 150.0
 @export var note_range: float = 150.0
+## Radius of the explosion where a note hits. 0 = notes don't explode.
+@export var note_blast: float = 0.0
 
 @export_group("Sound wave")
 ## 0 = not unlocked yet.
 @export var wave_level: float = 0.0
 @export var wave_interval: float = 3.2
+## How many extra waves follow each wave.
+@export var wave_echo: float = 0.0
+
+@export_group("Guitar solo")
+## 0 = not unlocked yet.
+@export var solo_level: float = 0.0
 
 
 func apply_card(card: CardData) -> void:

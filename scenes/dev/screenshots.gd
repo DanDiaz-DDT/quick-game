@@ -2,11 +2,15 @@ class_name Screenshots
 extends Node
 ## Dev tool: walks through every screen and saves a picture of each.
 ## godot_console --path . --resolution 472x796 res://scenes/dev/screenshots.tscn -- folder=C:/some/folder name=phone
+## With only=intros it saves a few moments of every introduction instead.
 
 const MAIN_SCENE: PackedScene = preload("res://scenes/main/main.tscn")
+## Seconds after the start of an introduction.
+const INTRO_MOMENTS: Array[float] = [0.7, 1.6, 2.5, 3.2]
 
 var _folder: String = "user://"
 var _prefix: String = "shot"
+var _only_intros: bool = false
 var _main: Node
 
 
@@ -18,9 +22,16 @@ func _ready() -> void:
 			_folder = pair[1]
 		elif pair[0] == "name":
 			_prefix = pair[1]
+		elif pair[0] == "only":
+			_only_intros = pair[1] == "intros"
 	_main = MAIN_SCENE.instantiate()
+	# This tool runs during a pause; the game itself must not.
+	_main.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_main)
-	_walk.call_deferred()
+	if _only_intros:
+		_walk_intros.call_deferred()
+	else:
+		_walk.call_deferred()
 
 
 func _walk() -> void:
@@ -41,9 +52,9 @@ func _walk() -> void:
 	(run.get_node("%Hud") as Hud).pause_pressed.emit()
 	await _save("5_pause", 0.3)
 	(run.get_node("%PauseMenu") as PauseMenu).resume_pressed.emit()
-	while not (run.get_node("%BossBanner") as BossBanner).visible:
+	while not (run.get_node("%IntroScreen") as IntroScreen).visible:
 		await get_tree().create_timer(0.1).timeout
-	await _save("6_banner", 1.2)
+	await _save("6_intro", 2.6)
 	await _save("7_boss", 7.0)
 	run.summary.is_test = true
 	run.finished.emit(run.summary)
@@ -58,6 +69,32 @@ func _walk() -> void:
 	await get_tree().create_timer(0.5).timeout
 	Input.parse_input_event(tap)
 	await _save("9_party_light", 5.0)
+	get_tree().quit()
+
+
+func _walk_intros() -> void:
+	(_screen() as MainMenu).secret_requested.emit()
+	(_screen() as TestMenu).start_requested.emit(RunOptions.at(100.0, 5))
+	await get_tree().create_timer(0.5).timeout
+	var run: Run = _run()
+	var intros: IntroScreen = run.get_node("%IntroScreen")
+	get_tree().paused = true
+	for card: CardData in run.cards:
+		if card.friend != null:
+			intros.add_friend(card.friend)
+	for encounter: BossEncounter in (run.get_node("%Director") as Director).encounters:
+		intros.add_boss(encounter)
+	intros.finished.disconnect(run._on_intro_finished)
+	var number: int = 0
+	while intros.has_next():
+		number += 1
+		intros.play_next()
+		var before: float = 0.0
+		for i: int in INTRO_MOMENTS.size():
+			await _save("intro_%d_%d" % [number, i], INTRO_MOMENTS[i] - before)
+			before = INTRO_MOMENTS[i]
+		if intros.visible:
+			intros.close()
 	get_tree().quit()
 
 

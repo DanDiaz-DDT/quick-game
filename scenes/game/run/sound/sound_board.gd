@@ -19,6 +19,12 @@ const SOUNDS: Dictionary[StringName, AudioStream] = {
 	&"dash": preload("res://assets/audio/dash.wav"),
 	&"shot": preload("res://assets/audio/shot.wav"),
 	&"heal": preload("res://assets/audio/heal.wav"),
+	&"bounce": preload("res://assets/audio/bounce.wav"),
+	&"stamp": preload("res://assets/audio/stamp.wav"),
+	&"whistle": preload("res://assets/audio/whistle.wav"),
+	&"snow": preload("res://assets/audio/snow.wav"),
+	&"laugh": preload("res://assets/audio/laugh.wav"),
+	&"power": preload("res://assets/audio/power.wav"),
 	&"game_over": preload("res://assets/audio/game_over.wav"),
 }
 const MSEC: float = 1000.0

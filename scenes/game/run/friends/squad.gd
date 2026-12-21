@@ -8,6 +8,9 @@ const FRIEND_SCENE: PackedScene = preload("res://scenes/game/run/friends/friend.
 ## Places around Leo, in the order friends join. All a bit behind him, so nobody ever hides him.
 const SLOTS: Array[Vector2] = [Vector2(-29, -5), Vector2(29, -5), Vector2(-17, -21), Vector2(17, -21)]
 
+## Friends arrive from outside the picture, on their own side of Leo.
+const ARRIVAL_DISTANCE: float = 190.0
+
 var _ctx: RunContext
 var _friends: Dictionary[StringName, Friend] = {}
 
@@ -31,7 +34,7 @@ func add_or_improve(data: FriendData) -> void:
 		return
 	var friend: Friend = FRIEND_SCENE.instantiate()
 	friend.slot = SLOTS[_friends.size() % SLOTS.size()]
-	friend.position = _ctx.leo.position + friend.slot * 4.0
+	friend.position = _ctx.leo.position + Vector2(signf(friend.slot.x) * ARRIVAL_DISTANCE, friend.slot.y)
 	add_child(friend)
 	friend.setup(data, _ctx)
 	friend.level_up()

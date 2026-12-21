@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/ui/intro/acts/mati_act.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/friends_big.png" id="2"]
+
+[node name="MatiAct" type="Node2D"]
+script = ExtResource("1")
+seconds = 3.4
+wall = Color(0.353, 0.235, 0.431, 1)
+ground = Color(0.541, 0.478, 0.612, 1)
+people = ExtResource("2")

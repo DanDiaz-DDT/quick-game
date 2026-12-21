@@ -1,0 +1,116 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/ui/intro/intro_screen.gd" id="1"]
+
+[node name="IntroScreen" type="CanvasLayer"]
+process_mode = 2
+layer = 15
+script = ExtResource("1")
+
+[node name="Dim" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09, 0.05, 0.16, 0.6)
+
+[node name="Strip" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -140.0
+offset_bottom = 116.0
+mouse_filter = 2
+
+[node name="Edge" type="ColorRect" parent="Strip"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.365, 0.365, 1)
+
+[node name="Dark" type="ColorRect" parent="Strip"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 4.0
+offset_bottom = -4.0
+mouse_filter = 2
+color = Color(0.114, 0.071, 0.188, 1)
+
+[node name="Stage" type="Control" parent="Strip"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 18.0
+offset_bottom = 200.0
+mouse_filter = 2
+
+[node name="Wall" type="ColorRect" parent="Strip/Stage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.227, 0.165, 0.361, 1)
+
+[node name="Ground" type="ColorRect" parent="Strip/Stage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+mouse_filter = 2
+color = Color(0.42, 0.373, 0.533, 1)
+
+[node name="Tag" type="Label" parent="Strip"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 5.0
+offset_right = -6.0
+offset_bottom = 17.0
+text = "BOSS!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name" type="Label" parent="Strip"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 0.0
+offset_top = 201.0
+offset_right = -0.0
+offset_bottom = 226.0
+theme_override_colors/font_color = Color(1, 0.878, 0.541, 1)
+theme_override_font_sizes/font_size = 22
+text = "NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line" type="Label" parent="Strip"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 226.0
+offset_right = -6.0
+offset_bottom = 250.0
+autowrap_mode = 2
+text = "Line"
+horizontal_alignment = 1
+vertical_alignment = 1

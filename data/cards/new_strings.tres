@@ -6,10 +6,10 @@
 script = ExtResource("s")
 id = &"new_strings"
 title = "New strings"
-description = "Play 14% faster."
+description = "Play 20% faster."
 icon = 1
 max_level = 6
 weight = 1.0
 stat = &"fire_interval"
-amount = 0.86
+amount = 0.83
 multiply = true

@@ -71,7 +71,13 @@ func hide_bosses() -> void:
 	_boss_box.hide()
 
 
-## A short line near the bottom, for friends joining and the like.
+## A huge word plus a line that explains it.
+func announce(word: String, hint: String) -> void:
+	big_word(word)
+	toast(hint)
+
+
+## A short line near the bottom.
 func toast(message: String) -> void:
 	_toast.text = message
 	_toast.modulate.a = 1.0

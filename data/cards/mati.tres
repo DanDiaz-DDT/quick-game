@@ -7,7 +7,7 @@
 script = ExtResource("s")
 id = &"mati"
 title = "Mati"
-description = "One more heart, and stronger healing."
+description = "One more guard, more decrees, stronger healing."
 icon = 9
 max_level = 5
 weight = 1.1

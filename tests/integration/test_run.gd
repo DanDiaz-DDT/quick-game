@@ -24,9 +24,15 @@ func _leo() -> Leo:
 	return _run.get_node("%Leo")
 
 
+## Bosses only take a limited amount of damage per second, so their health is set first.
+func _kill(boss: Enemy) -> void:
+	boss.health = 0.0
+	_crowd().hit(boss, 1.0)
+
+
 func _kill_bosses() -> void:
 	for boss: Enemy in _crowd().bosses():
-		_crowd().hit(boss, 999999.0)
+		_kill(boss)
 
 
 func test_enemies_come_by_themselves() -> void:
@@ -88,14 +94,13 @@ func test_mati_joins_when_starting_late() -> void:
 func test_duo_boss_arrives_and_partner_gets_angry() -> void:
 	_run.start(RunOptions.at(179.9, 1))
 	_leo().invincible = true
-	var banner: BossBanner = _run.get_node("%BossBanner")
+	var intro: IntroScreen = _run.get_node("%IntroScreen")
 	await wait_physics_frames(30)
-	assert_true(banner.visible)
-	banner.hide()
-	banner.finished.emit()
+	assert_true(intro.visible)
+	intro.close()
 	var bosses: Array[Enemy] = _crowd().bosses()
 	assert_eq(bosses.size(), 2)
-	_crowd().hit(bosses[0], 999999.0)
+	_kill(bosses[0])
 	assert_true((bosses[1] as Boss).enraged)
 	_kill_bosses()
 	assert_false((_run.get_node("%Director") as Director).boss_is_here())
@@ -105,10 +110,9 @@ func test_beating_the_last_boss_wins() -> void:
 	_run.ending_delay = 0.05
 	_run.start(RunOptions.at(539.9, 1))
 	_leo().invincible = true
-	var banner: BossBanner = _run.get_node("%BossBanner")
+	var intro: IntroScreen = _run.get_node("%IntroScreen")
 	await wait_physics_frames(30)
-	banner.hide()
-	banner.finished.emit()
+	intro.close()
 	_kill_bosses()
 	await wait_for_signal(_run.finished, 2.0)
 	assert_true(_run.summary.won)

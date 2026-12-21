@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/ui/intro/acts/gary_act.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/friends_big.png" id="2"]
+
+[node name="GaryAct" type="Node2D"]
+script = ExtResource("1")
+seconds = 3.6
+wall = Color(0.227, 0.353, 0.471, 1)
+ground = Color(0.478, 0.541, 0.612, 1)
+people = ExtResource("2")

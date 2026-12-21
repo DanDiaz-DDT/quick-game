@@ -140,6 +140,11 @@ func boost_near(center: Vector2, radius: float, seconds: float) -> void:
 			enemy.boost(seconds)
 
 
+func slow_near(center: Vector2, radius: float, seconds: float, speed_share: float) -> void:
+	for enemy: Enemy in in_circle(center, radius):
+		enemy.slow(seconds, speed_share)
+
+
 ## Everyone but the bosses vanishes (used when the final boss falls).
 func clear() -> void:
 	for enemy: Enemy in _enemies:
@@ -172,7 +177,8 @@ func _walk_around(enemy: Enemy) -> void:
 func _touch_leo() -> void:
 	var worst: float = 0.0
 	for enemy: Enemy in in_circle(_ctx.leo.center(), _ctx.leo.radius):
-		worst = maxf(worst, enemy.data.touch_damage)
+		if not enemy.harmless:
+			worst = maxf(worst, enemy.data.touch_damage)
 	if worst > 0.0:
 		leo_touched.emit(worst)
 

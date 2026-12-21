@@ -11,6 +11,7 @@
 [node name="Shuvro" type="Sprite2D"]
 script = ExtResource("boss")
 boss_data = ExtResource("data")
+shortest_fight = 25.0
 enrage_line = "EXTENSION DENIED!"
 enrage_below = 0.45
 

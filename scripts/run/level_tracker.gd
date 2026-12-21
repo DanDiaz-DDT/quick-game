@@ -8,7 +8,7 @@ signal levelled_up(level: int)
 const FIRST_LEVEL_COST: int = 5
 const COST_STEP: int = 5
 ## Later levels get steeper, so the last minutes don't drown in cards.
-const COST_CURVE: float = 0.3
+const COST_CURVE: float = 0.8
 
 var level: int = 1
 var xp: int = 0

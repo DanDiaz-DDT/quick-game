@@ -9,6 +9,7 @@
 [node name="Paul" type="Sprite2D"]
 script = ExtResource("boss")
 boss_data = ExtResource("data")
+shortest_fight = 18.0
 enrage_line = "YOU BROKE MY SUITCASE!"
 enrage_below = 0.35
 

@@ -28,7 +28,8 @@ enum Behaviour { CHASE, CHARGE, THROW, CHEER }
 @export var xp: int = 1
 ## No more than this many at the same time. 0 = no limit.
 @export var max_at_once: int = 0
-@export var drops_espresso: bool = false
+## Always leaves an espresso or a power-up.
+@export var drops_special: bool = false
 
 @export_group("Special")
 ## Seconds between charges, throws or cheers.

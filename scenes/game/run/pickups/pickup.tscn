@@ -5,5 +5,5 @@
 
 [node name="Pickup" type="Sprite2D"]
 texture = ExtResource("2")
-hframes = 16
+hframes = 24
 script = ExtResource("1")

@@ -4,6 +4,8 @@ extends Node2D
 
 signal xp_collected(amount: int)
 signal espresso_collected(health: float)
+signal spritz_collected
+signal amp_collected
 
 const PICKUP_SCENE: PackedScene = preload("res://scenes/game/run/pickups/pickup.tscn")
 const GEM_SMALL: int = 9
@@ -13,13 +15,19 @@ const MEDIUM_FROM: int = 4
 const BIG_FROM: int = 12
 const ITEM_ESPRESSO: int = 12
 const ITEM_MAGNET: int = 13
+const ITEM_SPRITZ: int = 19
+const ITEM_AMP: int = 20
+const SPECIAL_OFFSET: Vector2 = Vector2(8.0, 4.0)
 const FLY_ACCELERATION: float = 520.0
 const FLY_START: float = 60.0
 const CATCH_DISTANCE: float = 9.0
 
 @export var espresso_health: float = 25.0
-@export_range(0.0, 1.0, 0.001) var espresso_chance: float = 0.008
-@export_range(0.0, 1.0, 0.001) var magnet_chance: float = 0.003
+## Chance for each special thing when an ordinary enemy is beaten.
+@export_range(0.0, 1.0, 0.0001) var espresso_chance: float = 0.005
+@export_range(0.0, 1.0, 0.0001) var magnet_chance: float = 0.002
+@export_range(0.0, 1.0, 0.0001) var spritz_chance: float = 0.0012
+@export_range(0.0, 1.0, 0.0001) var amp_chance: float = 0.0018
 ## With more things than this on the ground, the gem furthest away is moved instead of making a new one.
 @export var max_gems: int = 110
 
@@ -35,11 +43,17 @@ func setup(context: RunContext) -> void:
 func drop_from(enemy: Enemy) -> void:
 	var at: Vector2 = enemy.position
 	_drop_gem(at, enemy.data.xp)
-	var luck: float = randf()
-	if enemy.data.drops_espresso or luck < espresso_chance:
-		_drop(Pickup.Kind.ESPRESSO, at + Vector2(8, 4), 0, ITEM_ESPRESSO)
+	var total: float = espresso_chance + magnet_chance + spritz_chance + amp_chance
+	# Giants always drop something special, the others need luck.
+	var luck: float = randf() * (total if enemy.data.drops_special else 1.0)
+	if luck < espresso_chance:
+		_drop(Pickup.Kind.ESPRESSO, at + SPECIAL_OFFSET, 0, ITEM_ESPRESSO)
 	elif luck < espresso_chance + magnet_chance:
-		_drop(Pickup.Kind.MAGNET, at + Vector2(-8, 4), 0, ITEM_MAGNET)
+		_drop(Pickup.Kind.MAGNET, at + SPECIAL_OFFSET, 0, ITEM_MAGNET)
+	elif luck < espresso_chance + magnet_chance + spritz_chance:
+		_drop(Pickup.Kind.SPRITZ, at + SPECIAL_OFFSET, 0, ITEM_SPRITZ)
+	elif luck < total:
+		_drop(Pickup.Kind.AMP, at + SPECIAL_OFFSET, 0, ITEM_AMP)
 
 
 func attract_all() -> void:
@@ -120,3 +134,9 @@ func _collect(item: Pickup) -> void:
 			_ctx.sounds.play(&"card")
 			_ctx.effects.text(_ctx.leo.position + Vector2(0.0, -48.0), "GOLDEN PICK!", Effects.PARTY)
 			attract_all()
+		Pickup.Kind.SPRITZ:
+			_ctx.sounds.play(&"power")
+			spritz_collected.emit()
+		Pickup.Kind.AMP:
+			_ctx.sounds.play(&"power")
+			amp_collected.emit()

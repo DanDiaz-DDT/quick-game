@@ -6,8 +6,10 @@ extends Node2D
 const FRAMES: int = 4
 const FRAME_TIME: float = 0.12
 const CATCH_UP: float = 5.0
+## Never faster than this, so a new friend really runs into the picture.
+const TOP_SPEED: float = 230.0
 const STANDING_SPEED: float = 6.0
-## Teleports back to Leo when further away than this (after a scooter ride, for example).
+## Teleports back to Leo when further away than this (after a snowboard ride, for example).
 const LOST_DISTANCE: float = 260.0
 ## The name is only shown for a while, or five names would cover the fight.
 const NAME_TIME: float = 7.0
@@ -16,7 +18,7 @@ var data: FriendData
 var level: int = 0
 ## Where to walk, relative to Leo.
 var slot: Vector2 = Vector2.ZERO
-## True while the attack moves the friend itself (scooter).
+## True while the attack moves the friend itself (snowboard).
 var busy: bool = false
 
 var _ctx: RunContext
@@ -49,8 +51,8 @@ func center() -> Vector2:
 	return position + Vector2(0.0, -14.0)
 
 
-func set_sprite_visible(shown: bool) -> void:
-	_sprite.visible = shown
+func face(left: bool) -> void:
+	_sprite.flip_h = left
 
 
 func _physics_process(delta: float) -> void:
@@ -60,7 +62,7 @@ func _physics_process(delta: float) -> void:
 	var goal: Vector2 = _ctx.leo.position + slot
 	if position.distance_squared_to(goal) > LOST_DISTANCE * LOST_DISTANCE:
 		position = goal
-	position = position.lerp(goal, 1.0 - exp(-CATCH_UP * delta))
+	position = position.move_toward(goal, minf(position.distance_to(goal) * CATCH_UP, TOP_SPEED) * delta)
 	_animate(delta, (position - before) / delta)
 
 

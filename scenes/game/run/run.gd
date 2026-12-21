@@ -9,6 +9,9 @@ signal music_wanted(track: StringName)
 
 const CARDS_PER_LEVEL: int = 3
 const KILL_XP_SOUND: StringName = &"pop"
+## Everyone close to Leo is pushed away after an introduction, so he never restarts surrounded.
+const RESTART_RADIUS: float = 95.0
+const RESTART_PUSH: float = 260.0
 
 @export var base_stats: RunStats
 @export var cards: Array[CardData] = []
@@ -27,7 +30,6 @@ var _ctx: RunContext = RunContext.new()
 var _levels: LevelTracker = LevelTracker.new()
 var _deck: CardDeck
 var _pending_cards: int = 0
-var _pending_boss: BossEncounter
 var _is_over: bool = false
 
 @onready var _leo: Leo = %Leo
@@ -42,7 +44,8 @@ var _is_over: bool = false
 @onready var _chaos: Chaos = %Chaos
 @onready var _hud: Hud = %Hud
 @onready var _level_up: LevelUpScreen = %LevelUpScreen
-@onready var _banner: BossBanner = %BossBanner
+@onready var _power_ups: PowerUps = %PowerUps
+@onready var _intros: IntroScreen = %IntroScreen
 @onready var _pause_menu: PauseMenu = %PauseMenu
 @onready var _joystick: TouchStick = %TouchStick
 
@@ -55,6 +58,7 @@ func start(options: RunOptions) -> void:
 	_ctx.enemy_shots = %EnemyShots
 	_ctx.effects = %Effects
 	_ctx.sounds = %SoundBoard
+	_ctx.camera = _camera
 	_ctx.stage = %Stage
 	summary.is_test = options.start_time > 0.0
 	summary.time = options.start_time
@@ -67,12 +71,15 @@ func start(options: RunOptions) -> void:
 	_ctx.enemy_shots.setup(_ctx)
 	_pickups.setup(_ctx)
 	_squad.setup(_ctx)
+	_power_ups.setup(_ctx, _guitar)
 	_connect_parts()
 	_piazza.start(randi())
 	_crowd.obstacles = _piazza.obstacles
 	_director.setup(_ctx, options.start_time)
 	_chaos.setup(_ctx, options.start_time)
 	_prepare_level(options.start_level)
+	# Only now: friends who are already here after a late start get no introduction.
+	_squad.friend_joined.connect(_intros.add_friend)
 	music_wanted.emit(_run_track())
 
 
@@ -82,18 +89,21 @@ func _connect_parts() -> void:
 	_ctx.enemy_shots.leo_hit.connect(_leo.take_damage)
 	_pickups.xp_collected.connect(_levels.add)
 	_pickups.espresso_collected.connect(_leo.heal)
+	_pickups.spritz_collected.connect(_power_ups.drink_spritz)
+	_pickups.amp_collected.connect(_power_ups.plug_in_amp)
+	_power_ups.announced.connect(_hud.announce)
 	_leo.hurt.connect(_on_leo_hurt)
 	_leo.died.connect(_on_leo_died)
 	_levels.xp_changed.connect(_hud.show_xp)
 	_levels.levelled_up.connect(_on_levelled_up)
-	_squad.friend_joined.connect(_on_friend_joined)
-	_director.boss_incoming.connect(func(encounter: BossEncounter) -> void: _pending_boss = encounter)
+	_director.boss_incoming.connect(_intros.add_boss)
 	_director.boss_started.connect(_on_boss_started)
 	_director.boss_beaten.connect(_on_boss_beaten)
 	_director.final_boss_beaten.connect(_on_won)
 	_chaos.word_wanted.connect(_hud.big_word)
 	_level_up.card_picked.connect(_on_card_picked)
-	_banner.finished.connect(_on_banner_finished)
+	_intros.sound_wanted.connect(_ctx.sounds.play)
+	_intros.finished.connect(_on_intro_finished)
 	_hud.pause_pressed.connect(_open_pause)
 	_pause_menu.resume_pressed.connect(_close_pause)
 	_pause_menu.menu_pressed.connect(menu_requested.emit)
@@ -120,14 +130,15 @@ func _physics_process(delta: float) -> void:
 	if _is_over:
 		return
 	summary.time = _director.time
+	_leo.danger = _director.danger()
 	_hud.show_time(summary.time)
-	_floor.disco = _chaos.disco(summary.time)
+	_floor.disco = 1.0 if _power_ups.is_fever else _chaos.disco(summary.time)
 	_chaos.advance(delta, summary.time, _director.health_scale(), _director.boss_is_here())
 	if summary.time >= first_friend_time and not _squad.has_friend(first_friend.id):
 		_first_friend_joins()
 	# Only one of these can open per tick; the other waits until the game runs again.
-	if _pending_boss != null:
-		_show_banner()
+	if _intros.has_next():
+		_show_intro()
 	elif _pending_cards > 0:
 		_show_cards()
 
@@ -190,29 +201,22 @@ func _first_friend_joins() -> void:
 			_apply(card)
 
 
-func _on_friend_joined(friend: FriendData) -> void:
-	_hud.toast(friend.join_line)
-	_ctx.sounds.play(&"level_up")
+# --- Introductions and bosses ---
 
-
-# --- Bosses ---
-
-func _show_banner() -> void:
-	var rows := PackedInt32Array()
-	for scene: PackedScene in _pending_boss.bosses:
-		var boss: Boss = scene.instantiate()
-		rows.append(boss.boss_data.row)
-		boss.free()
+func _show_intro() -> void:
 	_set_paused(true)
-	_ctx.sounds.play(&"boss")
-	music_wanted.emit(&"boss")
-	_banner.open(_pending_boss, rows)
+	if _intros.play_next():
+		_ctx.sounds.play(&"boss")
+		music_wanted.emit(&"boss")
+	else:
+		_ctx.sounds.play(&"level_up")
 
 
-func _on_banner_finished() -> void:
-	_pending_boss = null
+func _on_intro_finished(is_boss: bool) -> void:
 	_set_paused(false)
-	_director.start_boss_fight()
+	_crowd.hit_circle(_leo.center(), RESTART_RADIUS, 0.0, RESTART_PUSH)
+	if is_boss:
+		_director.start_boss_fight()
 
 
 func _on_boss_started(encounter: BossEncounter, bosses: Array[Boss]) -> void:
@@ -236,6 +240,7 @@ func _run_track() -> StringName:
 func _on_enemy_died(enemy: Enemy) -> void:
 	summary.kills += 1
 	_hud.show_kills(summary.kills)
+	_chaos.count_kill(summary.kills)
 	_pickups.drop_from(enemy)
 	_ctx.effects.puff(enemy.center(), enemy.data.puff_color)
 	_ctx.sounds.play(&"boom" if enemy.is_boss else KILL_XP_SOUND)

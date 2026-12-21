@@ -6,11 +6,13 @@ signal leo_hit(damage: float)
 
 const SHOT_SCENE: PackedScene = preload("res://scenes/game/run/shots/shot.tscn")
 const PUSH: float = 55.0
+## Part of the damage that everyone around the hit gets when a note explodes.
+const BLAST_SHARE: float = 0.6
 
 ## True: hits Leo. False: hits the crowd.
 @export var hostile: bool = false
 @export var shot_radius: float = 4.0
-@export var max_shots: int = 140
+@export var max_shots: int = 200
 
 var _ctx: RunContext
 var _shots: Array[Shot] = []
@@ -21,7 +23,7 @@ func setup(context: RunContext) -> void:
 	_ctx = context
 
 
-func fire(from: Vector2, velocity: Vector2, damage: float, item: int, life: float, pierce: int = 0) -> void:
+func fire(from: Vector2, velocity: Vector2, damage: float, item: int, life: float, pierce: int = 0, blast: float = 0.0) -> void:
 	if _shots.size() >= max_shots:
 		return
 	var shot: Shot = _pool.pop_back() if not _pool.is_empty() else SHOT_SCENE.instantiate()
@@ -32,6 +34,7 @@ func fire(from: Vector2, velocity: Vector2, damage: float, item: int, life: floa
 	shot.damage = damage
 	shot.life = life
 	shot.pierce = pierce
+	shot.blast = blast
 	shot.frame = item
 	shot.already_hit.clear()
 	shot.visible = true
@@ -70,6 +73,9 @@ func _check_crowd(shot: Shot) -> void:
 			continue
 		shot.already_hit[enemy] = true
 		_ctx.crowd.hit(enemy, shot.damage, shot.velocity.normalized() * PUSH)
+		if shot.blast > 0.0:
+			_ctx.crowd.hit_circle(shot.position, shot.blast, shot.damage * BLAST_SHARE, PUSH, shot.already_hit)
+			_ctx.effects.flash(shot.position, shot.blast)
 		shot.pierce -= 1
 		if shot.pierce < 0:
 			shot.life = 0.0
