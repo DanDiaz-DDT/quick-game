@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/run/bosses/boss.gd" id="boss"]
+[ext_resource type="Resource" path="res://data/bosses/daniel.tres" id="data"]
+[ext_resource type="PackedScene" path="res://scenes/game/run/crowd/name_tag.tscn" id="tag"]
+[ext_resource type="Script" path="res://scenes/game/run/bosses/teleport_attack.gd" id="teleport_attack"]
+[ext_resource type="Script" path="res://scenes/game/run/bosses/shoot_attack.gd" id="shoot_attack"]
+[ext_resource type="Script" path="res://scenes/game/run/bosses/summon_attack.gd" id="summon_attack"]
+[ext_resource type="Resource" path="res://data/enemies/spinach_tortellino.tres" id="spinach_tortellino"]
+[ext_resource type="Script" path="res://scenes/game/run/bosses/deadline_attack.gd" id="deadline_attack"]
+
+[node name="Daniel" type="Sprite2D"]
+script = ExtResource("boss")
+boss_data = ExtResource("data")
+enrage_line = "OK, NO MORE NICE CODE."
+enrage_below = 0.5
+
+[node name="NameTag" parent="." instance=ExtResource("tag")]
+offset_top = -126.0
+offset_bottom = -114.0
+text = "DANIEL"
+
+[node name="Glitch" type="Node" parent="."]
+script = ExtResource("teleport_attack")
+first_wait = 2.0
+interval = 4.8
+
+[node name="Bugs" type="Node" parent="."]
+script = ExtResource("shoot_attack")
+first_wait = 1.2
+interval = 3.0
+damage = 11.0
+item = 8
+speed = 82.0
+shots = 5
+spread = 60.0
+
+[node name="Spiral" type="Node" parent="."]
+script = ExtResource("shoot_attack")
+first_wait = 5.5
+interval = 8.0
+damage = 11.0
+item = 8
+speed = 64.0
+shots = 3
+spread = 360.0
+bursts = 14
+burst_gap = 0.13
+turn = 17.0
+
+[node name="CtrlV" type="Node" parent="."]
+script = ExtResource("summon_attack")
+first_wait = 9.0
+interval = 13.0
+helpers = ExtResource("spinach_tortellino")
+count = 10
+health_scale = 3.0
+shout = "CTRL+C  CTRL+V"
+
+[node name="CodeReview" type="Node" parent="."]
+script = ExtResource("deadline_attack")
+only_enraged = true
+first_wait = 1.5
+interval = 5.0
+damage = 18.0
+circles = 4
+enraged_circles = 5
+shouts = PackedStringArray("CODE REVIEW!", "404!", "ERROR!")

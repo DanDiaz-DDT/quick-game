@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BossEncounter" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_encounter.gd" id="s"]
+[ext_resource type="PackedScene" path="res://scenes/game/run/bosses/daniel.tscn" id="1"]
+
+[resource]
+script = ExtResource("s")
+time = 540.0
+title = "DANIEL"
+joke = "He made this game. He knows the code."
+bosses = Array[PackedScene]([ExtResource("1")])
+is_final = true

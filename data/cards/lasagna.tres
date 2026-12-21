@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/card_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"lasagna"
+title = "Nonna's lasagna"
+description = "+25 health. You can't say no."
+icon = 13
+max_level = 4
+weight = 0.8
+stat = &"max_health"
+amount = 25.0

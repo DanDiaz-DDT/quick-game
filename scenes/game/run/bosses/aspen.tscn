@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/run/bosses/boss.gd" id="boss"]
+[ext_resource type="Resource" path="res://data/bosses/aspen.tres" id="data"]
+[ext_resource type="PackedScene" path="res://scenes/game/run/crowd/name_tag.tscn" id="tag"]
+[ext_resource type="Script" path="res://scenes/game/run/bosses/shoot_attack.gd" id="shoot_attack"]
+
+[node name="Aspen" type="Sprite2D"]
+script = ExtResource("boss")
+boss_data = ExtResource("data")
+enrage_line = "THAT WAS MY FRIEND!"
+enrage_below = 0.35
+
+[node name="NameTag" parent="." instance=ExtResource("tag")]
+offset_top = -126.0
+offset_bottom = -114.0
+text = "ASPEN"
+
+[node name="Snowballs" type="Node" parent="."]
+script = ExtResource("shoot_attack")
+first_wait = 1.5
+interval = 3.0
+damage = 7.0
+item = 6
+speed = 74.0
+shots = 4
+spread = 55.0
+
+[node name="SnowRing" type="Node" parent="."]
+script = ExtResource("shoot_attack")
+first_wait = 4.5
+interval = 6.5
+damage = 7.0
+item = 6
+speed = 52.0
+shots = 10
+spread = 360.0
+
+[node name="Blizzard" type="Node" parent="."]
+script = ExtResource("shoot_attack")
+only_enraged = true
+first_wait = 1.0
+interval = 5.0
+damage = 7.0
+item = 6
+speed = 66.0
+shots = 2
+spread = 180.0
+bursts = 10
+burst_gap = 0.14
+turn = 22.0

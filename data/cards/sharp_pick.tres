@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/card_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"sharp_pick"
+title = "Sharp pick"
+description = "Notes fly through one more enemy."
+icon = 8
+max_level = 3
+weight = 0.8
+stat = &"note_pierce"
+amount = 1.0

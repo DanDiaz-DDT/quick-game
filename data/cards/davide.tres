@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/card_data.gd" id="s"]
+[ext_resource type="Resource" path="res://data/friends/davide.tres" id="1"]
+
+[resource]
+script = ExtResource("s")
+id = &"davide"
+title = "Davide"
+description = "Rides his scooter straight through them."
+icon = 12
+max_level = 5
+weight = 1.3
+friend = ExtResource("1")

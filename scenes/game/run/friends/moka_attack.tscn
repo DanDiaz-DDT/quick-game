@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/run/friends/moka_attack.gd" id="1"]
+
+[node name="MokaAttack" type="Node2D"]
+script = ExtResource("1")
+interval = 3.4
+interval_per_level = 0.92
+damage_share = 2.4
+damage_share_per_level = 0.7

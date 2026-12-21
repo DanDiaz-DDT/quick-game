@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/card_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"chalk_bag"
+title = "Chalk bag"
+description = "Better grip: grab gems from further away."
+icon = 6
+max_level = 4
+weight = 0.7
+stat = &"pickup_radius"
+amount = 1.35
+multiply = true

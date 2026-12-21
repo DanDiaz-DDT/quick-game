@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/card_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"louder_amp"
+title = "Bigger amp"
+description = "Notes hit 25% harder."
+icon = 2
+max_level = 6
+weight = 1.0
+stat = &"damage"
+amount = 1.25
+multiply = true

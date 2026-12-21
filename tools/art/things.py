@@ -201,14 +201,16 @@ def glow(r, color="#ffc45c", steps=((1.0, 16), (0.72, 20), (0.44, 26))):
     return im
 
 
-def cake():
+def cake(lit=True):
     p = Pen(56, 50); pk, cr, wh = C("#ff9ab5"), C("#fff0d0"), C("#e9e4f0")
     p.E(0, 38, 55, 49, wh); p.R(4, 24, 51, 42, cr); p.E(4, 36, 51, 46, cr); p.R(4, 30, 51, 32, C("#d8463c")); p.E(4, 18, 51, 30, pk)
     for x in range(4, 50, 6):
         p.R(x, 25, x + 3, 28 + (x // 6) % 3, pk)
     p.R(14, 13, 41, 21, cr); p.E(14, 8, 41, 17, pk)
     for i, x in enumerate((18, 24, 30, 36)):
-        p.R(x, 2, x + 1, 11, C(("#59d0ff", "#ffe08a", "#59d0ff", "#ffe08a")[i])); p.R(x, -1, x + 1, 1, C("#ff9a3c"))
+        p.R(x, 2, x + 1, 11, C(("#59d0ff", "#ffe08a", "#59d0ff", "#ffe08a")[i]))
+        if lit:
+            p.R(x, -1, x + 1, 1, C("#ff9a3c"))
     return outline(p.im)
 
 
@@ -258,3 +260,18 @@ def scaled_icon(im):
     if max(im.size) <= 14:
         im = im.resize((im.size[0] * 2, im.size[1] * 2), 0)
     return _icon(im)
+
+
+def lasagna():
+    p = Pen(24, 20); p.P([(2, 6), (18, 6), (23, 11), (7, 11)], C("#ffd98a")); p.R(7, 11, 22, 18, C("#e8952e"))
+    for y, c in ((12, "#d8463c"), (14, "#fff0d0"), (16, "#d8463c")):
+        p.R(7, y, 22, y, C(c))
+    p.P([(2, 6), (7, 11), (7, 18), (2, 13)], C("#c9742a")); p.R(8, 7, 9, 7, C("#d8463c")); p.R(14, 8, 16, 8, C("#d8463c")); p.R(9, 1, 9, 3, WHITE); p.R(14, 0, 14, 3, WHITE)
+    return _icon(outline(p.im))
+
+
+def moon():
+    p = Pen(30, 30); p.E(0, 0, 29, 29, C("#ffe9a0")); p.E(4, 3, 27, 26, C("#fff6cf"))
+    for x, y, r in ((9, 9, 3), (19, 16, 4), (11, 20, 2), (21, 7, 2)):
+        p.E(x - r, y - r, x + r, y + r, C("#f0d487"))
+    return p.im

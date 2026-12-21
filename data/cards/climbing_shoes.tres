@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/card_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"climbing_shoes"
+title = "Climbing shoes"
+description = "Walk 9% faster."
+icon = 5
+max_level = 4
+weight = 0.8
+stat = &"move_speed"
+amount = 1.09
+multiply = true

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/card_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"power_chord"
+title = "Power chord"
+description = "One more note every time you play."
+icon = 4
+max_level = 4
+weight = 0.8
+stat = &"note_count"
+amount = 1.0

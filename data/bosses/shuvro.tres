@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses.png" id="1"]
+
+[resource]
+script = ExtResource("s")
+display_name = "SHUVRO"
+behaviour = 0
+sheet = ExtResource("1")
+sheet_rows = 4
+row = 2
+foot_line = 116
+puff_color = Color(0.639, 0.157, 0.235, 1)
+max_health = 4200.0
+speed = 24.0
+touch_damage = 16.0
+radius = 18.0
+heaviness = 1.0
+xp = 70
+drops_espresso = true

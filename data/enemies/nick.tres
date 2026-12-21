@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/people.png" id="1"]
+
+[resource]
+script = ExtResource("s")
+display_name = "NICK"
+behaviour = 1
+sheet = ExtResource("1")
+sheet_rows = 12
+row = 5
+foot_line = 57
+puff_color = Color(0.949, 0.757, 0.306, 1)
+max_health = 48.0
+speed = 34.0
+touch_damage = 12.0
+radius = 9.0
+heaviness = 0.5
+xp = 6
+max_at_once = 4
+special_interval = 3.4

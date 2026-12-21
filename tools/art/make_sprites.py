@@ -18,7 +18,7 @@ CROWD = [("tortellino", 1), ("spinach", 1), ("mortadella", 1), ("giant", 2)]
 ITEMS = [th.note("#ff5da2"), th.note("#59d0ff"), th.note("#ffe08a"), th.heart(), th.ball(), th.paper(), th.snowball(), th.suitcase(),
          th.bug(), th.gem("#59d0ff", "#d8f6ff"), th.gem("#7ee06a", "#dcffd2", 3), th.gem("#ff7ad0", "#ffdcf3", 4), th.espresso(), th.pick(), th.star(), th.star("#ff5da2")]
 ICONS = [th.big_guitar(), th.strings(), th.amp(), th.wave(), th._icon(th.note("#ff5da2").resize((24, 24), 0)), th.shoes(), th.chalk(), th.scaled_icon(th.espresso()),
-         th.scaled_icon(th.pick()), pe.head_icon(pe.MATI), pe.head_icon(pe.FILIPPO), pe.head_icon(pe.GARY), pe.head_icon(pe.DAVIDE)]
+         th.scaled_icon(th.pick()), pe.head_icon(pe.MATI), pe.head_icon(pe.FILIPPO), pe.head_icon(pe.GARY), pe.head_icon(pe.DAVIDE), th.lasagna()]
 
 
 def sheet(rows, cw, ch, foot, shadow):
@@ -50,7 +50,7 @@ def build():
         "crowd": sheet([[th.food(k, f, s) for f in frames] for k, s in CROWD], 48, 44, 41, .8),
         "items": grid(ITEMS, 16), "icons": grid(ICONS, 28),
         "floor": th.floor_tile(), "portico": th.portico(3), "portico_long": th.portico(5), "lamp": th.lamp(), "fountain": th.fountain(), "table": th.table(),
-        "tower_tall": th.tower(150, 26, 4), "tower_short": th.tower(84, 28, -7), "plant": th.plant(), "scooter": th.scooter(), "moka": th.moka(2), "cake": th.cake(),
+        "tower_tall": th.tower(150, 26, 4), "tower_short": th.tower(84, 28, -7), "plant": th.plant(), "scooter": th.scooter(), "moka": th.moka(), "cake": th.cake(), "cake_out": th.cake(False), "moon": th.moon(),
         "glow_lamp": th.glow(44), "glow_leo": th.glow(64, "#ffc478", ((1.0, 14), (0.74, 16), (0.5, 16))),
     }
 

@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/run/leo/leo.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/people.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/glow_leo.png" id="3"]
+[ext_resource type="Script" path="res://scenes/game/run/camera/shake_camera.gd" id="4"]
+[ext_resource type="Script" path="res://scenes/game/run/guitar/guitar.gd" id="5"]
+
+[sub_resource type="CircleShape2D" id="Feet"]
+radius = 6.0
+
+[node name="Leo" type="CharacterBody2D"]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="Glow" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -10)
+texture = ExtResource("3")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+offset = Vector2(0, -27)
+hframes = 4
+vframes = 12
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("Feet")
+
+[node name="Guitar" type="Node2D" parent="."]
+position = Vector2(0, -18)
+script = ExtResource("5")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(0, -16)
+script = ExtResource("4")

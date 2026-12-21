@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/run/bosses/boss.gd" id="boss"]
+[ext_resource type="Resource" path="res://data/bosses/paul.tres" id="data"]
+[ext_resource type="PackedScene" path="res://scenes/game/run/crowd/name_tag.tscn" id="tag"]
+[ext_resource type="Script" path="res://scenes/game/run/bosses/dash_attack.gd" id="dash_attack"]
+[ext_resource type="Script" path="res://scenes/game/run/bosses/shoot_attack.gd" id="shoot_attack"]
+
+[node name="Paul" type="Sprite2D"]
+script = ExtResource("boss")
+boss_data = ExtResource("data")
+enrage_line = "YOU BROKE MY SUITCASE!"
+enrage_below = 0.35
+
+[node name="NameTag" parent="." instance=ExtResource("tag")]
+offset_top = -126.0
+offset_bottom = -114.0
+text = "PAUL"
+
+[node name="Dash" type="Node" parent="."]
+script = ExtResource("dash_attack")
+first_wait = 2.0
+interval = 4.2
+damage = 16.0
+
+[node name="Suitcases" type="Node" parent="."]
+script = ExtResource("shoot_attack")
+first_wait = 3.6
+interval = 5.0
+damage = 8.0
+item = 7
+speed = 62.0
+shots = 3
+spread = 36.0
+
+[node name="AngryRing" type="Node" parent="."]
+script = ExtResource("shoot_attack")
+only_enraged = true
+first_wait = 1.0
+interval = 4.5
+damage = 8.0
+item = 7
+speed = 55.0
+shots = 8
+spread = 360.0

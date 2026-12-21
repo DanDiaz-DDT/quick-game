@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/card_data.gd" id="s"]
+[ext_resource type="Resource" path="res://data/friends/mati.tres" id="1"]
+
+[resource]
+script = ExtResource("s")
+id = &"mati"
+title = "Mati"
+description = "One more heart, and stronger healing."
+icon = 9
+max_level = 5
+weight = 1.1
+friend = ExtResource("1")

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses.png" id="1"]
+
+[resource]
+script = ExtResource("s")
+display_name = "ASPEN"
+behaviour = 0
+sheet = ExtResource("1")
+sheet_rows = 4
+row = 1
+foot_line = 116
+puff_color = Color(0.659, 0.863, 0.961, 1)
+max_health = 760.0
+speed = 22.0
+touch_damage = 10.0
+radius = 17.0
+heaviness = 1.0
+xp = 30
+drops_espresso = true

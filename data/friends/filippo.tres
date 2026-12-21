@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FriendData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/friend_data.gd" id="s"]
+[ext_resource type="PackedScene" path="res://scenes/game/run/friends/football_attack.tscn" id="1"]
+
+[resource]
+script = ExtResource("s")
+id = &"filippo"
+display_name = "FILIPPO"
+row = 2
+attack_scene = ExtResource("1")
+join_line = "Filippo joined! Mind the ball."

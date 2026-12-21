@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/card_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"guitar_shield"
+title = "Block with guitar"
+description = "Every hit hurts a bit less. Sorry, guitar."
+icon = 0
+max_level = 3
+weight = 0.7
+stat = &"armor"
+amount = 1.5

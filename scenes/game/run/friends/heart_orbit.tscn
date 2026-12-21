@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/run/friends/heart_orbit.gd" id="1"]
+
+[node name="HeartOrbit" type="Node2D"]
+script = ExtResource("1")
+interval = 5.0
+interval_per_level = 1.0
+damage_share = 0.55
+damage_share_per_level = 0.18

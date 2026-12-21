@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RunStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/run/run_stats.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+max_health = 100.0
+move_speed = 66.0
+pickup_radius = 34.0
+damage = 10.0
+fire_interval = 0.72

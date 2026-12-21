@@ -1,17 +1,16 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scenes/game/game_root.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/game/run/run.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/game/ui/game_over/game_over.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/game/party/party.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/game/music/music_player.tscn" id="5"]
 
 [node name="GameRoot" type="Node"]
 script = ExtResource("1_game")
+run_scene = ExtResource("2")
+game_over_scene = ExtResource("3")
+party_scene = ExtResource("4")
 
-[node name="PlaceholderLabel" type="Label" parent="."]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "The game goes here.
-Press Esc or P (Start on a gamepad) to return to the menu."
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="MusicPlayer" parent="." instance=ExtResource("5")]
+unique_name_in_owner = true

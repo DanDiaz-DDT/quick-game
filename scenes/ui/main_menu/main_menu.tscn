@@ -1,6 +1,17 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/main_menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scenes/ui/main_menu/walker.gd" id="walk"]
+[ext_resource type="PackedScene" path="res://scenes/game/music/music_player.tscn" id="music"]
+[ext_resource type="Texture2D" path="res://assets/sprites/floor.png" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/portico_long.png" id="portico_long"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tower_tall.png" id="tower_tall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tower_short.png" id="tower_short"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lamp.png" id="lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/glow_lamp.png" id="glow_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/people.png" id="people"]
+[ext_resource type="Texture2D" path="res://assets/sprites/crowd.png" id="crowd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/moon.png" id="moon"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -11,40 +22,191 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="MusicPlayer" parent="." instance=ExtResource("music")]
+unique_name_in_owner = true
+
+[node name="Moon" type="TextureButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -48.0
+offset_top = 10.0
+offset_right = -14.0
+offset_bottom = 44.0
+focus_mode = 0
+texture_normal = ExtResource("moon")
+stretch_mode = 3
+
+[node name="Stage" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Tall" type="Sprite2D" parent="Stage"]
+position = Vector2(-70, 0)
+texture = ExtResource("tower_tall")
+offset = Vector2(0, -76)
+
+[node name="Short" type="Sprite2D" parent="Stage"]
+position = Vector2(-34, 0)
+texture = ExtResource("tower_short")
+offset = Vector2(0, -43)
+
+[node name="PorticoLeft" type="Sprite2D" parent="Stage"]
+position = Vector2(-196, 0)
+texture = ExtResource("portico_long")
+offset = Vector2(0, -37)
+
+[node name="PorticoRight" type="Sprite2D" parent="Stage"]
+position = Vector2(90, 0)
+texture = ExtResource("portico_long")
+offset = Vector2(0, -37)
+
+[node name="PorticoFar" type="Sprite2D" parent="Stage"]
+position = Vector2(268, 0)
+texture = ExtResource("portico_long")
+offset = Vector2(0, -37)
+
+[node name="Floor" type="Sprite2D" parent="Stage"]
+texture_repeat = 2
+position = Vector2(0, 40)
+texture = ExtResource("floor")
+region_enabled = true
+region_rect = Rect2(0, 0, 1344, 80)
+
+[node name="GlowLeft" type="Sprite2D" parent="Stage"]
+position = Vector2(-78, 6)
+texture = ExtResource("glow_lamp")
+offset = Vector2(0, 0)
+
+[node name="GlowRight" type="Sprite2D" parent="Stage"]
+position = Vector2(78, 6)
+texture = ExtResource("glow_lamp")
+offset = Vector2(0, 0)
+
+[node name="LampLeft" type="Sprite2D" parent="Stage"]
+position = Vector2(-78, 6)
+texture = ExtResource("lamp")
+offset = Vector2(0, -23)
+
+[node name="LampRight" type="Sprite2D" parent="Stage"]
+position = Vector2(78, 6)
+texture = ExtResource("lamp")
+offset = Vector2(0, -23)
+
+[node name="Tortellino" type="Sprite2D" parent="Stage"]
+position = Vector2(-180, 16)
+texture = ExtResource("crowd")
+offset = Vector2(0, -19)
+hframes = 4
+vframes = 4
+frame = 0
+script = ExtResource("walk")
+speed = 24.0
+
+[node name="Spinach" type="Sprite2D" parent="Stage"]
+position = Vector2(60, 20)
+texture = ExtResource("crowd")
+offset = Vector2(0, -19)
+hframes = 4
+vframes = 4
+frame = 4
+script = ExtResource("walk")
+speed = 33.0
+
+[node name="Mortadella" type="Sprite2D" parent="Stage"]
+position = Vector2(200, 14)
+texture = ExtResource("crowd")
+offset = Vector2(0, -19)
+hframes = 4
+vframes = 4
+frame = 8
+script = ExtResource("walk")
+speed = 18.0
+
+[node name="Leo" type="Sprite2D" parent="Stage"]
+position = Vector2(0, 46)
+texture = ExtResource("people")
+offset = Vector2(0, -27)
+hframes = 4
+vframes = 12
+
+[node name="Late" type="Sprite2D" parent="Stage"]
+position = Vector2(-60, 52)
+texture = ExtResource("crowd")
+offset = Vector2(0, -19)
+hframes = 4
+vframes = 4
+frame = 0
+script = ExtResource("walk")
+speed = 38.0
+
+[node name="Center" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_top = 26.0
+offset_bottom = -90.0
+mouse_filter = 2
+alignment = 1
 
 [node name="Items" type="VBoxContainer" parent="Center"]
-custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
-theme_override_constants/separation = 16
+mouse_filter = 2
+theme_override_constants/separation = 6
 
-[node name="Title" type="Label" parent="Center/Items"]
+[node name="Title" type="VBoxContainer" parent="Center/Items"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -4
+
+[node name="Top" type="Label" parent="Center/Items/Title"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.878, 0.541, 1)
+theme_override_colors/font_shadow_color = Color(0.114, 0.071, 0.188, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 33
+text = "BOLOGNA"
+horizontal_alignment = 1
+
+[node name="Bottom" type="Label" parent="Center/Items/Title"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.42, 0.36, 1)
+theme_override_colors/font_shadow_color = Color(0.114, 0.071, 0.188, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 33
+text = "SURVIVORS"
+horizontal_alignment = 1
+
+[node name="Best" type="Label" parent="Center/Items"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Game title"
+theme_override_colors/font_color = Color(0.72, 0.95, 1, 1)
+text = "Best 0:00"
 horizontal_alignment = 1
 
 [node name="PlayButton" type="Button" parent="Center/Items"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 56)
+custom_minimum_size = Vector2(120, 32)
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Play"
 
 [node name="SettingsButton" type="Button" parent="Center/Items"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 56)
+custom_minimum_size = Vector2(120, 32)
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Settings"
 
 [node name="QuitButton" type="Button" parent="Center/Items"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 56)
+custom_minimum_size = Vector2(120, 32)
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Quit"
