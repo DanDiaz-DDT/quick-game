@@ -64,6 +64,14 @@ CI runs both and does not deploy if either fails.
   Browsers block audio until the first click or key press.
 - Tests: GUT, `tests/unit/test_*.gd` and `tests/integration/test_*.gd`. New logic gets tests.
 
+## GodotPrompter
+Before building a **new** Godot system (movement, camera, state machine, inventory, dialogue,
+save format, UI flow, shader…), load the matching `godot-prompter:*` skill and follow it. This
+applies to subagents too, which don't get the plugin's session notes. `godot-prompter:using-godot-prompter`
+has the index. Not needed for changes inside a system the project already has, bug fixes,
+docs or tooling. Say which pattern you picked and which alternative you rejected before
+building; open design questions go to Daniel first (`godot-prompter:godot-grill`).
+
 ## Assets and web budgets
 Full pipeline and reasoning: `docs/ASSETS.md`.
 - 3D models: raw downloads in `art_src/incoming/` (not in git), cleaned with
