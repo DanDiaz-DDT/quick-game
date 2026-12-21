@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("s")
-max_health = 100.0
+max_health = 120.0
 move_speed = 66.0
 pickup_radius = 34.0
 damage = 10.0

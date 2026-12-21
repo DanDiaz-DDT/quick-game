@@ -8,6 +8,8 @@ signal health_changed(enemy: Enemy)
 const FRAMES: int = 4
 const FRAME_TIME: float = 0.15
 const FLASH_TIME: float = 0.08
+## Time without a flash after a flash, so a boss under constant fire doesn't stay white.
+const FLASH_REST: float = 0.2
 const FLASH_COLOR: Color = Color(5.0, 5.0, 5.0)
 const BOOST_COLOR: Color = Color(1.35, 1.0, 0.8)
 const BOOST_SPEED: float = 1.6
@@ -45,7 +47,7 @@ func setup(enemy_data: EnemyData, health_scale: float = 1.0) -> void:
 	modulate = Color.WHITE
 	_knockback = Vector2.ZERO
 	_boost_left = 0.0
-	_flash_left = 0.0
+	_flash_left = -FLASH_REST
 	_anim = randf() * FRAMES
 
 
@@ -68,7 +70,8 @@ func tick(delta: float, leo_position: Vector2) -> void:
 func take_damage(amount: float, push: Vector2) -> void:
 	health -= amount
 	_knockback += push * (1.0 - data.heaviness)
-	_flash_left = FLASH_TIME
+	if _flash_left <= -FLASH_REST:
+		_flash_left = FLASH_TIME
 	health_changed.emit(self)
 
 
@@ -86,8 +89,8 @@ func _animate(delta: float, to_leo: Vector2) -> void:
 	_anim = fmod(_anim + delta / FRAME_TIME, float(FRAMES))
 	frame = data.row * FRAMES + int(_anim)
 	flip_h = to_leo.x < 0.0
+	_flash_left = maxf(_flash_left - delta, -FLASH_REST)
 	if _flash_left > 0.0:
-		_flash_left -= delta
 		modulate = FLASH_COLOR
 	else:
 		modulate = BOOST_COLOR if _boost_left > 0.0 else Color.WHITE

@@ -13,7 +13,7 @@ signal final_boss_beaten
 @export var spawn_margin: float = 26.0
 ## Enemy health = 1 + minute * this + minute² * the next one.
 @export var health_per_minute: float = 0.28
-@export var health_per_minute_squared: float = 0.075
+@export var health_per_minute_squared: float = 0.058
 ## While a boss is here, only this share of the usual crowd comes.
 @export_range(0.0, 1.0) var crowd_during_boss: float = 0.55
 @export var boss_distance: float = 120.0

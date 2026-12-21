@@ -10,7 +10,13 @@ var _current_screen: Node
 
 
 func _ready() -> void:
+	get_window().size_changed.connect(_fit_picture)
+	_fit_picture()
 	_show_main_menu()
+
+
+func _fit_picture() -> void:
+	PixelScale.fit(get_window())
 
 
 func _show_main_menu() -> void:

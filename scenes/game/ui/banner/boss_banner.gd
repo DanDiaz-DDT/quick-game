@@ -22,6 +22,8 @@ var _shown_for: float = 0.0
 
 func _ready() -> void:
 	hide()
+	# The background catches taps, so they skip the entrance instead of moving Leo.
+	(%Dim as Control).gui_input.connect(_skip_on)
 
 
 func open(encounter: BossEncounter, rows: PackedInt32Array) -> void:
@@ -54,6 +56,10 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	_skip_on(event)
+
+
+func _skip_on(event: InputEvent) -> void:
 	if visible and _shown_for > SKIP_AFTER and event.is_pressed() and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		_close()

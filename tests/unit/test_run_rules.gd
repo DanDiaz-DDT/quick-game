@@ -104,3 +104,17 @@ func test_waves_have_a_weight_for_every_kind() -> void:
 		assert_eq(phase.kinds.size(), phase.weights.size(), file)
 		assert_gt(phase.start_time, last_start, file)
 		last_start = phase.start_time
+
+
+func test_picture_fills_the_screen_with_square_pixels() -> void:
+	for screen: Vector2i in [Vector2i(1170, 1992), Vector2i(780, 1328), Vector2i(1920, 950), Vector2i(2560, 1300), Vector2i(828, 1500)]:
+		var picture: Vector2i = PixelScale.picture_size(screen)
+		assert_gte(picture.x, PixelScale.DESIGN_SIZE.x)
+		assert_gte(picture.y, PixelScale.DESIGN_SIZE.y)
+		var scale: int = mini(floori(float(screen.x) / picture.x), floori(float(screen.y) / picture.y))
+		assert_lt(screen.x - picture.x * scale, scale, "bar on the side at %s" % screen)
+		assert_lt(screen.y - picture.y * scale, scale, "bar at the top at %s" % screen)
+
+
+func test_tiny_window_keeps_the_design_size() -> void:
+	assert_eq(PixelScale.picture_size(Vector2i(100, 100)), PixelScale.DESIGN_SIZE)

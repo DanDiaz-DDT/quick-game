@@ -42,6 +42,36 @@ def grid(images, cell):
     return im
 
 
+def text_image(text, color, k):
+    """Writes a line with the game's own font (see make_font.py), k times enlarged."""
+    import make_font as mf
+    cols = []
+    for ch in text:
+        cols += [0, 0, 0] if ch == " " else mf.columns(ch) + [0]
+    im = new(len(cols), 8)
+    for x, bits in enumerate(cols):
+        for y in range(8):
+            if bits >> y & 1:
+                im.putpixel((x, y), th.C(color))
+    return im.resize((im.size[0] * k, im.size[1] * k), 0)
+
+
+def splash():
+    """The picture shown while the game loads."""
+    im = new(220, 150, th.C("#221534"))
+    im.alpha_composite(pe.person(pe.LEO, 0, 1), ((220 - pe.person(pe.LEO).size[0]) // 2, 0))
+    for text, color, k, y in (("BOLOGNA", "#ffe08a", 3, 66), ("SURVIVORS", "#ff6b5c", 3, 92), ("un momento...", "#b8f2ff", 1, 130)):
+        line = text_image(text, color, k)
+        im.alpha_composite(line, ((220 - line.size[0]) // 2, y))
+    return im.resize((660, 450), 0)
+
+
+def icon():
+    im = new(32, 32, th.C("#d8463c"))
+    im.alpha_composite(pe.head_icon(pe.LEO), (2, 3))
+    return im.resize((256, 256), 0)
+
+
 def build():
     frames = range(FRAMES)
     return {
@@ -62,6 +92,8 @@ if __name__ == "__main__":
     made = build()
     for name, im in made.items():
         im.save(OUT / f"{name}.png", optimize=True)
+    splash().convert("RGB").save("assets/ui/splash.png", optimize=True)
+    icon().convert("RGB").save("icon.png", optimize=True)
     print(f"{len(made)} images, {sum(p.stat().st_size for p in OUT.glob('*.png')) / 1024:.0f} KB")
     if len(sys.argv) > 1:
         bg = Image.new("RGBA", (1500, 1500), (87, 69, 105, 255)); x = y = 8; line = 0

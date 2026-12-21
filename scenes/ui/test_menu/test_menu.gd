@@ -7,9 +7,9 @@ signal start_requested(options: RunOptions)
 signal back_requested
 
 ## How strong Leo usually is at each boss, as his level.
-@export var level_at_boss_1: int = 9
-@export var level_at_boss_2: int = 17
-@export var level_at_boss_3: int = 26
+@export var level_at_boss_1: int = 11
+@export var level_at_boss_2: int = 21
+@export var level_at_boss_3: int = 31
 
 @onready var _start: Button = %StartButton
 @onready var _mati: Button = %MatiButton

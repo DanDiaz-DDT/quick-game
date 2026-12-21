@@ -149,6 +149,7 @@ unique_name_in_owner = true
 
 [node name="TouchStick" type="CanvasLayer" parent="."]
 unique_name_in_owner = true
+process_mode = 3
 layer = 5
 script = ExtResource("58")
 

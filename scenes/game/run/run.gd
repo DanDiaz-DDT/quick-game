@@ -141,6 +141,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _notification(what: int) -> void:
 	# Someone switched to another tab or app: don't let Leo get eaten meanwhile.
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT and is_node_ready() and not _is_over and not get_tree().paused:
+		_joystick.release()
 		_open_pause()
 
 
@@ -286,6 +287,5 @@ func _close_pause() -> void:
 
 
 func _set_paused(paused: bool) -> void:
-	_joystick.release()
 	get_tree().paused = paused
 	GameState.set_state(GameState.State.PAUSED if paused else GameState.State.PLAYING)

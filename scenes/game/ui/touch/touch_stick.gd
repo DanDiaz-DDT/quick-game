@@ -2,6 +2,8 @@ class_name TouchStick
 extends CanvasLayer
 ## Thumb control: touch anywhere and a stick appears there. It presses the normal move_* actions,
 ## so Leo doesn't know whether a thumb, a keyboard or a gamepad moves him.
+## Also runs while the game is paused (process_mode Always): the thumb may stay down during a
+## boss entrance, and lifting it to pick a card is noticed too.
 
 const MOVES: Array[StringName] = [&"move_left", &"move_right", &"move_up", &"move_down"]
 const SIZE: float = 64.0
@@ -15,7 +17,7 @@ func _ready() -> void:
 	_build()
 
 
-## Lets go of everything. Needed when the game pauses while the thumb is still down.
+## Lets go of everything. Needed when the player switches to another app with the thumb down.
 func release() -> void:
 	for move: StringName in MOVES:
 		Input.action_release(move)
