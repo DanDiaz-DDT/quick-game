@@ -32,3 +32,4 @@ Add a row whenever you learn a new mapping. Use the 2D or 3D variant that matche
 | timer, "after 2 seconds do X" | `Timer` node or `await get_tree().create_timer(2.0).timeout` | Use a `Timer` node when it repeats or must be paused. |
 | sound effects / music | `AudioStreamPlayer` (UI/music), `AudioStreamPlayer2D/3D` (positional), audio buses | Volume settings map to bus volumes in dB. |
 | 3D model from Blender | `.glb` import → scene with `MeshInstance3D` | Check import settings (scale, collisions, LODs). |
+| "the vampire game", "like Vampire Survivors" | survivors-like (also "bullet heaven") | Top-down 2D, weapons fire on their own, enemy waves, XP pickups, pick 1 of 3 upgrades per level. Genre only: our own characters, names and art. |
