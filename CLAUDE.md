@@ -43,7 +43,7 @@ repo are public: nicknames and harmless jokes only, never photos. Live build: ht
 | Serve the web build | `python tools/dev.py serve` → http://localhost:8060 (`.claude/launch.json` "web-build") |
 | Redraw art / font / sounds | `python tools/art/make_sprites.py` / `make_font.py` / `make_audio.py` (never edit the PNGs and WAVs by hand) |
 | Bot plays whole runs | `godot_console --headless --fixed-fps 60 --path . res://scenes/dev/autopilot.tscn -- runs=1 seed=3` (also `start=` seconds, `level=`, `god=1`) |
-| Pictures of every screen | `godot_console --path . --resolution 648x1092 res://scenes/dev/screenshots.tscn -- folder=<folder> name=phone` |
+| Pictures of every screen | `godot_console --path . --resolution 648x1092 res://scenes/dev/screenshots.tscn -- folder=<folder> name=phone` (add `only=intros` for the introductions) |
 | Deploy | merge/push to `main`; watch with `gh run watch` |
 
 On Windows use `godot_console` for terminal output (`godot` is the GUI exe); `tools/dev.py`
@@ -71,10 +71,13 @@ CI runs both and does not deploy if either fails.
 ## How a run is built
 - `scenes/game/run/run.tscn` owns everything in a run; `RunContext` is handed down to the parts that
   need Leo, the crowd, stats or effects. No global lookups.
-- **The crowd is one manager** (`crowd/crowd.gd`) moving up to 150 enemies in one loop with a
+- **The crowd is one manager** (`crowd/crowd.gd`) moving up to 200 enemies in one loop with a
   `SpatialGrid`. Enemies are pooled sprites, not physics bodies. Shots and pickups are pooled too.
 - **Numbers live in `data/*.tres`** (enemies, friends, cards, waves, bosses), not in scripts.
 - Friend and boss attacks are **child nodes** of the friend or boss; a new attack is a new node.
+- **Introductions** (`scenes/game/ui/intro/`): `IntroScreen` queues them and pauses the game; every friend and
+  boss has a small `IntroAct` scene in `acts/`, picked in their `.tres`. New character = new act.
+- **Power-ups** change `RunContext.tempo` or call the guitar (`run/power_ups/`); drop chances are in `pickups.gd`.
 - Pixel art: base size 216x312, `PixelScale` makes the picture fill any window with square pixels.
   Never scale or rotate sprites to odd sizes.
 

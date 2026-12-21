@@ -33,3 +33,6 @@ Add a row whenever you learn a new mapping. Use the 2D or 3D variant that matche
 | sound effects / music | `AudioStreamPlayer` (UI/music), `AudioStreamPlayer2D/3D` (positional), audio buses | Volume settings map to bus volumes in dB. |
 | 3D model from Blender | `.glb` import → scene with `MeshInstance3D` | Check import settings (scale, collisions, LODs). |
 | "the vampire game", "like Vampire Survivors" | survivors-like (also "bullet heaven") | Top-down 2D, weapons fire on their own, enemy waves, XP pickups, pick 1 of 3 upgrades per level. Genre only: our own characters, names and art. |
+| "AOE attack", "hits everyone around" | area damage: `Crowd.hit_circle(center, radius, damage, push)` | Leo's sound wave, stamps, dunks and exploding notes all use it. |
+| "little animation when someone joins / appears" | introduction: an `IntroAct` scene played by `IntroScreen` (tweens while the tree is paused) | Short, skippable with a tap; one act per character in `scenes/game/ui/intro/acts/`. |
+| "more satisfying", "kill more" | power curve: more spawns and lower time-to-kill, plus juice | Change waves, stats and cards together, then check with the bot (`autopilot.tscn`). |
