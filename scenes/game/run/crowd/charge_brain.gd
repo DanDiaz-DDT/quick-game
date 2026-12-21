@@ -1,6 +1,6 @@
 class_name ChargeBrain
 extends EnemyBrain
-## Nick: comes close, shakes for a moment as a warning, then shoots past on his skateboard.
+## Nick: comes close, shakes for a moment as a warning, then shoots past on a skateboard.
 
 const START_DISTANCE: float = 110.0
 const WARN_TIME: float = 0.65

@@ -7,7 +7,7 @@
 script = ExtResource("s")
 id = &"davide"
 title = "Davide"
-description = "Rides his scooter straight through them."
+description = "Rides a scooter straight through them."
 icon = 12
 max_level = 5
 weight = 1.3

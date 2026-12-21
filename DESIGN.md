@@ -38,11 +38,11 @@ Everything in the third column was chosen by Claude while building the demo *(pr
 | Mati | friend, always joins at 1:00 | hearts circle around Leo, hurt enemies and heal him a little |
 | Filippo | friend, by card | kicks a football that bounces from enemy to enemy |
 | Gary | friend, by card | throws boiling moka pots that explode |
-| Davide | friend, by card | drives his scooter straight through the crowd |
-| Nick | special enemy | shakes as a warning, then shoots past on his skateboard |
+| Davide | friend, by card | drives a scooter straight through the crowd |
+| Nick | special enemy | shakes as a warning, then shoots past on a skateboard |
 | Krathing | special enemy | keeps a distance and throws exam papers |
 | Hannah | special enemy | stays behind the crowd and cheers with a megaphone: everyone near her runs faster |
-| Paul and Aspen | boss 1, a duo | Paul charges with his suitcase along a red line and throws suitcases; Aspen throws snowballs. Beat one and the other gets angry |
+| Paul and Aspen | boss 1, a duo | Paul charges with a suitcase along a red line and throws suitcases; Aspen throws snowballs. Beat one and the other gets angry |
 | Shuvro | boss 2 | "11:59 PM!" circles that explode on the deadline, paper fans, calls helpers for a group project |
 | Daniel | final boss | glitches to another place, shoots bugs and spirals, copies and pastes a crowd |
 | Tortellini, mortadelle | the crowd | small, weak and many; giant versions later in the run |

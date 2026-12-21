@@ -1,6 +1,6 @@
 class_name TeleportAttack
 extends BossAttack
-## Daniel glitches to another place near Leo. A ring shows where he will appear.
+## Daniel glitches to another place near Leo. A ring shows where the glitch ends.
 
 const GLITCH: Color = Color("59ffc4")
 const WARN_RADIUS: float = 30.0

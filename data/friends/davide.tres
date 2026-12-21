@@ -9,4 +9,4 @@ id = &"davide"
 display_name = "DAVIDE"
 row = 4
 attack_scene = ExtResource("1")
-join_line = "Davide joined! He parked in the crowd."
+join_line = "Davide joined! Parked in the crowd."
