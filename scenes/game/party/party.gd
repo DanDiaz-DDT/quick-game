@@ -14,10 +14,12 @@ const LEO_ROW: int = 0
 const FEET: Vector2 = Vector2(0.0, -27.0)
 const HOP_SPEED: float = 7.0
 const HOP_HEIGHT: float = 5.0
-## Wider than this (width / height) counts as a computer screen.
-const WIDE: float = 1.2
-## Part of the screen left and right of the guests, used for the texts on a wide screen.
-const SIDE: float = 0.32
+## Half the width of a guest, and the space between guests, texts and the screen edge.
+const GUEST_HALF: float = 22.0
+const GAP: float = 6.0
+## The texts only go beside the guests when there is this much room on each side.
+const COLUMN_MIN: float = 150.0
+const COLUMN_MAX: float = 204.0
 
 ## Half width and half height of the circle of guests.
 @export var ring: Vector2 = Vector2(82.0, 62.0)
@@ -28,6 +30,8 @@ const SIDE: float = 0.32
 var _guests: Array[Sprite2D] = []
 var _time: float = 0.0
 var _started: bool = false
+## Where the scene puts the texts: above and below the guests, for phones.
+var _phone_places: Dictionary[Control, PackedFloat32Array] = {}
 
 @onready var _people: Node2D = %People
 @onready var _cake: Sprite2D = %Cake
@@ -42,6 +46,8 @@ var _started: bool = false
 
 func _ready() -> void:
 	_floor.follow(Vector2.ZERO)
+	for text: Control in [_greeting, _panel]:
+		_phone_places[text] = _place_of(text)
 	_greeting.hide()
 	_panel.hide()
 	_menu.pressed.connect(menu_pressed.emit)
@@ -90,20 +96,36 @@ func _blow_candles() -> void:
 
 ## On a phone the texts are above and below the guests, on a wide screen left and right of them.
 func _arrange() -> void:
-	var screen: Vector2 = get_viewport_rect().size
-	if screen.x < screen.y * WIDE:
+	var middle: float = get_viewport_rect().size.x * 0.5
+	var room: float = middle - ring.x - GUEST_HALF - GAP * 2.0
+	if room < COLUMN_MIN:
+		for text: Control in _phone_places:
+			_put(text, _phone_places[text])
+			text.grow_vertical = Control.GROW_DIRECTION_BEGIN if text == _panel else Control.GROW_DIRECTION_END
 		return
-	_greeting.anchor_right = SIDE
-	_greeting.anchor_top = 0.5
-	_greeting.anchor_bottom = 0.5
-	_greeting.offset_top = -_greeting.size.y * 0.5
-	_greeting.offset_bottom = _greeting.size.y * 0.5
-	_panel.anchor_left = 1.0 - SIDE * 0.5
-	_panel.anchor_right = 1.0 - SIDE * 0.5
-	_panel.anchor_top = 0.5
-	_panel.anchor_bottom = 0.5
-	_panel.offset_top = -_panel.size.y * 0.5
-	_panel.offset_bottom = _panel.size.y * 0.5
+	var width: float = minf(room, COLUMN_MAX)
+	var near: float = ring.x + GUEST_HALF + GAP
+	_put(_greeting, PackedFloat32Array([0.5, 0.5, 0.5, 0.5, -near - width, 0.0, -near, 0.0]))
+	_put(_panel, PackedFloat32Array([0.5, 0.5, 0.5, 0.5, near, 0.0, near + width, 0.0]))
+	for text: Control in _phone_places:
+		text.grow_vertical = Control.GROW_DIRECTION_BOTH
+
+
+## Four anchors, then four offsets: left, top, right, bottom.
+func _place_of(text: Control) -> PackedFloat32Array:
+	var place := PackedFloat32Array()
+	for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		place.append(text.get_anchor(side))
+	for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		place.append(text.get_offset(side))
+	return place
+
+
+func _put(text: Control, place: PackedFloat32Array) -> void:
+	for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		text.set_anchor(side, place[side], true, false)
+	for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		text.set_offset(side, place[side + 4])
 
 
 func _add_guest(row: int, at: Vector2) -> void:
