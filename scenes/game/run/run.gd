@@ -4,10 +4,11 @@ extends Node2D
 ## parts: they report with signals, and it tells the others what to do.
 
 signal finished(summary: RunSummary)
+## Daniel is down. The run may still go on.
+signal daniel_beaten(summary: RunSummary)
 signal menu_requested
 signal music_wanted(track: StringName)
 
-const CARDS_PER_LEVEL: int = 3
 const KILL_XP_SOUND: StringName = &"pop"
 ## Everyone close to Leo is pushed away after an introduction, so he never restarts surrounded.
 const RESTART_RADIUS: float = 95.0
@@ -21,16 +22,14 @@ const RESTART_PUSH: float = 260.0
 @export var late_music_from: float = 330.0
 ## Seconds between the end of the fight and the next screen.
 @export var ending_delay: float = 2.2
-## Health given when every card is maxed out.
-@export var consolation_health: float = 20.0
+## Nothing hurts Leo for this long after the player decides to go on.
+@export var second_wind: float = 3.0
 
 var summary: RunSummary = RunSummary.new()
 
 var _ctx: RunContext = RunContext.new()
-var _levels: LevelTracker = LevelTracker.new()
-var _deck: CardDeck
-var _pending_cards: int = 0
 var _is_over: bool = false
+var _won_at: float = 0.0
 
 @onready var _leo: Leo = %Leo
 @onready var _guitar: Guitar = $World/Leo/Guitar
@@ -40,12 +39,15 @@ var _is_over: bool = false
 @onready var _piazza: Piazza = %Piazza
 @onready var _floor: PiazzaFloor = %Floor
 @onready var _pickups: Pickups = %Pickups
+@onready var _growth: Growth = %Growth
 @onready var _director: Director = %Director
 @onready var _chaos: Chaos = %Chaos
 @onready var _hud: Hud = %Hud
 @onready var _level_up: LevelUpScreen = %LevelUpScreen
 @onready var _power_ups: PowerUps = %PowerUps
 @onready var _intros: IntroScreen = %IntroScreen
+@onready var _minimap: Minimap = %Minimap
+@onready var _victory: VictoryScreen = %VictoryScreen
 @onready var _pause_menu: PauseMenu = %PauseMenu
 @onready var _joystick: TouchStick = %TouchStick
 
@@ -62,8 +64,6 @@ func start(options: RunOptions) -> void:
 	_ctx.stage = %Stage
 	summary.is_test = options.start_time > 0.0
 	summary.time = options.start_time
-	_deck = CardDeck.new(cards)
-	_deck.set_blocked(first_friend.id, true)
 	_leo.setup(_ctx.stats)
 	_guitar.setup(_ctx)
 	_crowd.setup(_ctx)
@@ -71,15 +71,20 @@ func start(options: RunOptions) -> void:
 	_ctx.enemy_shots.setup(_ctx)
 	_pickups.setup(_ctx)
 	_squad.setup(_ctx)
+	_growth.setup(_ctx, _squad, cards, first_friend)
 	_power_ups.setup(_ctx, _guitar)
 	_connect_parts()
 	_piazza.start(randi())
 	_crowd.obstacles = _piazza.obstacles
 	_director.setup(_ctx, options.start_time)
 	_chaos.setup(_ctx, options.start_time)
+	_minimap.setup(_ctx, _piazza, _pickups)
 	_prepare_level(options.start_level)
 	# Only now: friends who are already here after a late start get no introduction.
 	_squad.friend_joined.connect(_intros.add_friend)
+	if options.is_endless:
+		summary.won = true
+		_start_endless()
 	music_wanted.emit(_run_track())
 
 
@@ -87,16 +92,16 @@ func _connect_parts() -> void:
 	_crowd.enemy_died.connect(_on_enemy_died)
 	_crowd.leo_touched.connect(_leo.take_damage)
 	_ctx.enemy_shots.leo_hit.connect(_leo.take_damage)
-	_pickups.xp_collected.connect(_levels.add)
+	_pickups.xp_collected.connect(_growth.levels.add)
 	_pickups.espresso_collected.connect(_leo.heal)
 	_pickups.spritz_collected.connect(_power_ups.drink_spritz)
 	_pickups.amp_collected.connect(_power_ups.plug_in_amp)
 	_power_ups.announced.connect(_hud.announce)
 	_leo.hurt.connect(_on_leo_hurt)
 	_leo.died.connect(_on_leo_died)
-	_levels.xp_changed.connect(_hud.show_xp)
-	_levels.levelled_up.connect(_on_levelled_up)
-	_director.boss_incoming.connect(_intros.add_boss)
+	_growth.levels.xp_changed.connect(_hud.show_xp)
+	_growth.level_changed.connect(_on_level_changed)
+	_director.boss_incoming.connect(_on_boss_incoming)
 	_director.boss_started.connect(_on_boss_started)
 	_director.boss_beaten.connect(_on_boss_beaten)
 	_director.final_boss_beaten.connect(_on_won)
@@ -106,22 +111,18 @@ func _connect_parts() -> void:
 	_intros.finished.connect(_on_intro_finished)
 	_hud.pause_pressed.connect(_open_pause)
 	_pause_menu.resume_pressed.connect(_close_pause)
-	_pause_menu.menu_pressed.connect(menu_requested.emit)
+	_pause_menu.menu_pressed.connect(_on_quit_pressed)
+	_victory.party_pressed.connect(_finish)
+	_victory.more_pressed.connect(_keep_playing)
 
 
-## Starting later (test menu) gives random cards, as if the run had been played until here.
 func _prepare_level(level: int) -> void:
 	if summary.time > first_friend_time:
-		_first_friend_joins()
-	while _levels.level < level:
-		_levels.level += 1
-		var hand: Array[CardData] = _deck.draw(1)
-		if not hand.is_empty():
-			_apply(hand[0])
-	_leo.heal(_ctx.stats.max_health)
-	summary.level = _levels.level
-	_hud.show_level(_levels.level)
-	_hud.show_xp(0, _levels.needed())
+		_growth.first_friend_joins()
+	_growth.start_at(level)
+	summary.level = _growth.levels.level
+	_hud.show_level(summary.level)
+	_hud.show_xp(0, _growth.levels.needed())
 
 
 func _physics_process(delta: float) -> void:
@@ -135,12 +136,12 @@ func _physics_process(delta: float) -> void:
 	_floor.disco = 1.0 if _power_ups.is_fever else _chaos.disco(summary.time)
 	_chaos.advance(delta, summary.time, _director.health_scale(), _director.boss_is_here())
 	if summary.time >= first_friend_time and not _squad.has_friend(first_friend.id):
-		_first_friend_joins()
+		_growth.first_friend_joins()
 	# Only one of these can open per tick; the other waits until the game runs again.
 	if _intros.has_next():
 		_show_intro()
-	elif _pending_cards > 0:
-		_show_cards()
+	elif _growth.has_cards_waiting() and _growth.deal(_level_up):
+		_set_paused(true)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -156,49 +157,17 @@ func _notification(what: int) -> void:
 		_open_pause()
 
 
-# --- Levels, cards and friends ---
+# --- Levels and cards ---
 
-func _on_levelled_up(level: int) -> void:
+func _on_level_changed(level: int) -> void:
 	summary.level = level
-	_pending_cards += 1
 	_hud.show_level(level)
-
-
-func _show_cards() -> void:
-	_pending_cards -= 1
-	var hand: Array[CardData] = _deck.draw(CARDS_PER_LEVEL)
-	if hand.is_empty():
-		_leo.heal(consolation_health)
-		return
-	var taken := PackedInt32Array()
-	for card: CardData in hand:
-		taken.append(_deck.level_of(card))
-	_set_paused(true)
-	_ctx.sounds.play(&"level_up")
-	_level_up.open(_levels.level - _pending_cards, hand, taken)
 
 
 func _on_card_picked(card: CardData) -> void:
 	_ctx.sounds.play(&"card")
-	_apply(card)
+	_growth.apply(card)
 	_set_paused(false)
-
-
-func _apply(card: CardData) -> void:
-	_deck.take(card)
-	if card.friend != null:
-		_squad.add_or_improve(card.friend)
-		return
-	var old_max: float = _ctx.stats.max_health
-	_ctx.stats.apply_card(card)
-	_leo.heal(maxf(_ctx.stats.max_health - old_max, 0.0))
-
-
-func _first_friend_joins() -> void:
-	_deck.set_blocked(first_friend.id, false)
-	for card: CardData in cards:
-		if card.friend == first_friend:
-			_apply(card)
 
 
 # --- Introductions and bosses ---
@@ -217,6 +186,17 @@ func _on_intro_finished(is_boss: bool) -> void:
 	_crowd.hit_circle(_leo.center(), RESTART_RADIUS, 0.0, RESTART_PUSH)
 	if is_boss:
 		_director.start_boss_fight()
+
+
+## After Daniel everybody has been introduced already, so they just fall out of the sky.
+func _on_boss_incoming(encounter: BossEncounter) -> void:
+	if not _director.is_endless:
+		_intros.add_boss(encounter)
+		return
+	_hud.announce("THEY'RE BACK!", encounter.title)
+	_ctx.sounds.play(&"boss")
+	music_wanted.emit(&"boss")
+	_director.start_boss_fight()
 
 
 func _on_boss_started(encounter: BossEncounter, bosses: Array[Boss]) -> void:
@@ -257,25 +237,53 @@ func _on_leo_hurt(_amount: float) -> void:
 
 func _on_leo_died() -> void:
 	_ctx.sounds.play(&"game_over")
-	_end(false)
+	if _director.is_endless:
+		_hud.announce("CHE LEGGENDA!", "%s longer than Daniel" % RunSummary.clock(_director.time - _won_at))
+	_is_over = true
+	_director.running = false
+	_leo.set_physics_process(false)
+	_guitar.set_physics_process(false)
+	_after_delay(_finish)
 
 
 func _on_won() -> void:
 	summary.time = _director.time
-	_leo.invincible = true
+	summary.won = true
+	_is_over = true
+	_leo.protect(ending_delay + second_wind)
 	_ctx.enemy_shots.clear()
 	_crowd.clear()
 	_hud.big_word("HAI VINTO!")
-	_end(true)
+	daniel_beaten.emit(summary)
+	_after_delay(_ask_what_next)
 
 
-func _end(won: bool) -> void:
-	_is_over = true
-	_director.running = false
-	summary.won = won
-	_leo.set_physics_process(won)
-	_guitar.set_physics_process(won)
-	get_tree().create_timer(ending_delay, false).timeout.connect(finished.emit.bind(summary))
+## The party now, or later?
+func _ask_what_next() -> void:
+	_joystick.release()
+	_set_paused(true)
+	_victory.open(summary)
+
+
+func _keep_playing() -> void:
+	_set_paused(false)
+	_is_over = false
+	_start_endless()
+	_hud.announce("ANCORA!", "How long can you last?")
+
+
+func _start_endless() -> void:
+	_won_at = _director.time
+	_director.start_endless()
+
+
+func _after_delay(action: Callable) -> void:
+	get_tree().create_timer(ending_delay, false).timeout.connect(action)
+
+
+func _finish() -> void:
+	_set_paused(false)
+	finished.emit(summary)
 
 
 # --- Pause ---
@@ -284,7 +292,15 @@ func _open_pause() -> void:
 	if get_tree().paused:
 		return
 	_set_paused(true)
-	_pause_menu.open()
+	_pause_menu.open(summary.won)
+
+
+## Whoever has beaten Daniel never leaves without the party.
+func _on_quit_pressed() -> void:
+	if summary.won:
+		_finish()
+	else:
+		menu_requested.emit()
 
 
 func _close_pause() -> void:

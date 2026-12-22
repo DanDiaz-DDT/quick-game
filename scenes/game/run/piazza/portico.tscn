@@ -9,6 +9,7 @@ size = Vector2(106, 52)
 
 [node name="Portico" type="Node2D"]
 script = ExtResource("1")
+map_icon = 4
 
 [node name="Glow0" type="Sprite2D" parent="."]
 z_index = -1

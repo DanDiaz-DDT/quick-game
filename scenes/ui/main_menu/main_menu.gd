@@ -3,6 +3,7 @@ extends Control
 ## Title screen. It only emits requests; Main decides what happens next.
 
 signal play_requested
+signal leaderboard_requested
 signal settings_requested
 signal quit_requested
 ## Tapping the moon a few times opens the test menu.
@@ -18,6 +19,7 @@ var _moon_taps: int = 0
 
 @onready var _best: Label = %Best
 @onready var _play_button: Button = %PlayButton
+@onready var _leaderboard_button: Button = %LeaderboardButton
 @onready var _settings_button: Button = %SettingsButton
 @onready var _quit_button: Button = %QuitButton
 @onready var _moon: TextureButton = %Moon
@@ -28,6 +30,7 @@ func _ready() -> void:
 	# There is nothing to quit to in a browser tab.
 	_quit_button.visible = not GameState.is_web()
 	_play_button.pressed.connect(play_requested.emit)
+	_leaderboard_button.pressed.connect(leaderboard_requested.emit)
 	_settings_button.pressed.connect(settings_requested.emit)
 	_quit_button.pressed.connect(quit_requested.emit)
 	_moon.pressed.connect(_on_moon_pressed)

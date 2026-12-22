@@ -7,6 +7,7 @@ const SECONDS_PER_MINUTE: int = 60
 var time: float = 0.0
 var kills: int = 0
 var level: int = 1
+## True as soon as Daniel is beaten, also when the player goes on and loses later.
 var won: bool = false
 ## Runs started from the test menu never count as records.
 var is_test: bool = false

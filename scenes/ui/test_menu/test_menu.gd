@@ -10,12 +10,14 @@ signal back_requested
 @export var level_at_boss_1: int = 17
 @export var level_at_boss_2: int = 29
 @export var level_at_boss_3: int = 37
+@export var level_after_daniel: int = 41
 
 @onready var _start: Button = %StartButton
 @onready var _mati: Button = %MatiButton
 @onready var _boss_1: Button = %Boss1Button
 @onready var _boss_2: Button = %Boss2Button
 @onready var _boss_3: Button = %Boss3Button
+@onready var _endless: Button = %EndlessButton
 @onready var _party: Button = %PartyButton
 @onready var _back: Button = %BackButton
 
@@ -26,6 +28,7 @@ func _ready() -> void:
 	_boss_1.pressed.connect(func() -> void: start_requested.emit(RunOptions.at(172.0, level_at_boss_1)))
 	_boss_2.pressed.connect(func() -> void: start_requested.emit(RunOptions.at(352.0, level_at_boss_2)))
 	_boss_3.pressed.connect(func() -> void: start_requested.emit(RunOptions.at(532.0, level_at_boss_3)))
+	_endless.pressed.connect(func() -> void: start_requested.emit(RunOptions.after_daniel(570.0, level_after_daniel)))
 	_party.pressed.connect(func() -> void: start_requested.emit(RunOptions.party()))
 	_back.pressed.connect(back_requested.emit)
 	_start.grab_focus()

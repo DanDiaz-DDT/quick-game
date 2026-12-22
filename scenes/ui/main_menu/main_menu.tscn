@@ -192,21 +192,33 @@ horizontal_alignment = 1
 
 [node name="PlayButton" type="Button" parent="Center/Items"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(120, 32)
+custom_minimum_size = Vector2(120, 30)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Play"
 
-[node name="SettingsButton" type="Button" parent="Center/Items"]
+[node name="LeaderboardButton" type="Button" parent="Center/Items"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(120, 32)
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Leaderboard"
+
+[node name="More" type="HBoxContainer" parent="Center/Items"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 6
+
+[node name="SettingsButton" type="Button" parent="Center/Items/More"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 30)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Settings"
 
-[node name="QuitButton" type="Button" parent="Center/Items"]
+[node name="QuitButton" type="Button" parent="Center/Items/More"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(120, 32)
+custom_minimum_size = Vector2(57, 30)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Quit"

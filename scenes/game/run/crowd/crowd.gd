@@ -34,6 +34,11 @@ func alive_count() -> int:
 	return _enemies.size()
 
 
+## The whole crowd, bosses included. Only for looking, please.
+func everyone() -> Array[Enemy]:
+	return _enemies
+
+
 func count_of(data: EnemyData) -> int:
 	var count: int = 0
 	for enemy: Enemy in _enemies:

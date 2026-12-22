@@ -9,6 +9,7 @@ size = Vector2(134, 54)
 
 [node name="Palace" type="Node2D"]
 script = ExtResource("1")
+map_icon = 3
 
 [node name="Glow0" type="Sprite2D" parent="."]
 z_index = -1

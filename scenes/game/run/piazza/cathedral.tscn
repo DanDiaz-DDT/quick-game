@@ -9,6 +9,7 @@ size = Vector2(174, 96)
 
 [node name="Cathedral" type="Node2D"]
 script = ExtResource("1")
+map_icon = 0
 obstacle_radius = 64.0
 obstacle_offset = Vector2(0, -62)
 

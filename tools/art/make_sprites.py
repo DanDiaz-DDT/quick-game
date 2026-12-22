@@ -5,6 +5,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import buildings as bu  # noqa: E402
 import crowd as cr  # noqa: E402
+import map_icons as mi  # noqa: E402
 import people as pe  # noqa: E402
 import things as th  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
@@ -110,7 +111,7 @@ def build():
         "floor": bu.floor_tile(), "portico": bu.arcade(3, "#b0583f", 2), "portico_long": bu.arcade(5, "#cf8a4a", 3), "palace": bu.arcade(4, "#a8503c", 3, 26, merlons=True, clock=True),
         "cathedral": bu.cathedral(), "fountain": bu.neptune(), "lamp": th.lamp(), "table": th.table(),
         "tower_tall": bu.tower(156, 24, 3, 4), "tower_short": bu.tower(96, 26, -9, 8, "#a55f3e", 3), "plant": th.plant(), "cake": th.cake(), "cake_out": th.cake(False), "moon": th.moon(),
-        "glow_lamp": th.glow(44), "glow_leo": th.glow(64, "#ffc478", ((1.0, 14), (0.74, 16), (0.5, 16))),
+        "map_icons": mi.strip(), "glow_lamp": th.glow(44), "glow_leo": th.glow(64, "#ffc478", ((1.0, 14), (0.74, 16), (0.5, 16))),
     }
 
 

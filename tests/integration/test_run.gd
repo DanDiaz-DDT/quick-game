@@ -122,15 +122,3 @@ func test_duo_boss_arrives_and_partner_gets_angry() -> void:
 	assert_true(effects._words.any(func(word: Effects.Word) -> bool: return word.text == "NEJ! MY LOVE!"))
 	_kill_bosses()
 	assert_false((_run.get_node("%Director") as Director).boss_is_here())
-
-
-func test_beating_the_last_boss_wins() -> void:
-	_run.ending_delay = 0.05
-	_run.start(RunOptions.at(539.9, 1))
-	_leo().invincible = true
-	var intro: IntroScreen = _run.get_node("%IntroScreen")
-	await wait_physics_frames(30)
-	intro.close()
-	_kill_bosses()
-	await wait_for_signal(_run.finished, 2.0)
-	assert_true(_run.summary.won)

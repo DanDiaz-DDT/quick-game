@@ -56,6 +56,11 @@ func drop_from(enemy: Enemy) -> void:
 		_drop(Pickup.Kind.AMP, at + SPECIAL_OFFSET, 0, ITEM_AMP)
 
 
+## Things worth walking to: everything but the XP gems.
+func specials() -> Array[Pickup]:
+	return _items.filter(func(item: Pickup) -> bool: return item.kind != Pickup.Kind.GEM)
+
+
 func attract_all() -> void:
 	for item: Pickup in _items:
 		item.flying = true

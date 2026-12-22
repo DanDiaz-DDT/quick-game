@@ -18,6 +18,8 @@ var _runs_left: int = 1
 var _start: float = 0.0
 var _level: int = 1
 var _god: bool = false
+## endless=1 keeps playing after Daniel; endless=2 also starts right after him (with start= and level=).
+var _endless: int = 0
 var _speed_log: bool = false
 var _ticks: int = 0
 var _worst_ms: float = 0.0
@@ -44,6 +46,7 @@ func _ready() -> void:
 			"start": _start = pair[1].to_float()
 			"level": _level = pair[1].to_int()
 			"god": _god = pair[1] == "1"
+			"endless": _endless = pair[1].to_int()
 			"seed": seed(pair[1].to_int())
 			"shots": _shot_folder = pair[1]
 			"every": _shot_every = pair[1].to_int()
@@ -56,7 +59,10 @@ func _begin() -> void:
 	_run.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_run)
 	_run.finished.connect(_on_finished)
-	_run.start(RunOptions.at(_start, _level) if _start > 0.0 else RunOptions.new())
+	if _endless == 2:
+		_run.start(RunOptions.after_daniel(_start, _level))
+	else:
+		_run.start(RunOptions.at(_start, _level) if _start > 0.0 else RunOptions.new())
 	_run.get_node("%Leo").invincible = _god
 	(_run.get_node("%Leo") as Leo).hurt.connect(func(amount: float) -> void: _hurt += amount)
 	(_run.get_node("%Director") as Director).boss_started.connect(func(_e: BossEncounter, _b: Array[Boss]) -> void: _boss_since = _run.summary.time)
@@ -88,6 +94,11 @@ func _physics_process(_delta: float) -> void:
 		return
 	if screen.visible:
 		_pick_card(screen)
+		return
+	var victory: VictoryScreen = _run.get_node("%VictoryScreen")
+	if victory.visible:
+		print("    Daniel beaten at %s" % RunSummary.clock(_run.summary.time))
+		(victory.get_node("%MoreButton" if _endless > 0 else "%PartyButton") as Button).pressed.emit()
 		return
 	if get_tree().paused:
 		return

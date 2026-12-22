@@ -8,6 +8,7 @@ size = Vector2(90, 26)
 
 [node name="Fountain" type="Node2D"]
 script = ExtResource("1")
+map_icon = 1
 obstacle_radius = 42.0
 obstacle_offset = Vector2(0, -30)
 

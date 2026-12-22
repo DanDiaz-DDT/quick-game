@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/settings/settings.tscn" id="3_settings"]
 [ext_resource type="PackedScene" path="res://scenes/game/game_root.tscn" id="4_game"]
 [ext_resource type="PackedScene" path="res://scenes/ui/test_menu/test_menu.tscn" id="5_test"]
+[ext_resource type="PackedScene" path="res://scenes/ui/leaderboard/leaderboard_screen.tscn" id="6_board"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -12,3 +13,4 @@ main_menu_scene = ExtResource("2_menu")
 settings_scene = ExtResource("3_settings")
 game_root_scene = ExtResource("4_game")
 test_menu_scene = ExtResource("5_test")
+leaderboard_scene = ExtResource("6_board")

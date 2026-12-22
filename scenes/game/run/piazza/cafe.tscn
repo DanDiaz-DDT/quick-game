@@ -23,6 +23,7 @@ size = Vector2(14, 8)
 [node name="Cafe" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1")
+map_icon = 6
 
 [node name="Glow0" type="Sprite2D" parent="."]
 z_index = -1

@@ -51,6 +51,14 @@ func follow(point: Vector2) -> void:
 	_collect_obstacles()
 
 
+## Everything standing near Leo, for the minimap.
+func sights() -> Array[Landmark]:
+	var found: Array[Landmark] = []
+	for list: Array in _chunks.values():
+		found.append_array(list)
+	return found
+
+
 func _build(chunk: Vector2i) -> void:
 	var middle: Vector2 = Vector2(chunk) * chunk_size
 	var made: Array[Landmark] = []

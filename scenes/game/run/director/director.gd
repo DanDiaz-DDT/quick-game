@@ -20,14 +20,28 @@ signal final_boss_beaten
 @export_range(0.0, 1.0) var crowd_during_boss: float = 0.55
 @export var boss_distance: float = 120.0
 
+@export_group("Endless")
+## Boss fights after Daniel, in this order. The last one repeats forever.
+@export var endless_encounters: Array[BossEncounter] = []
+## Seconds between two boss arrivals, and the shortest rest after a fight.
+@export var endless_gap: float = 120.0
+@export var endless_rest: float = 40.0
+## Boss health in the first endless fight, and how much is added every fight.
+@export var endless_first_health: float = 1.5
+@export var endless_health_step: float = 0.5
+
 var time: float = 0.0
 var running: bool = false
+var is_endless: bool = false
 
 var _ctx: RunContext
 var _spawn_left: float = 0.5
 var _next_encounter: int = 0
 var _current: BossEncounter
 var _bosses_alive: Array[Boss] = []
+var _endless_fights: int = 0
+var _next_endless_time: float = 0.0
+var _boss_health: float = 1.0
 
 
 func setup(context: RunContext, start_time: float) -> void:
@@ -37,6 +51,13 @@ func setup(context: RunContext, start_time: float) -> void:
 		_next_encounter += 1
 	_ctx.crowd.enemy_died.connect(_on_enemy_died)
 	running = true
+
+
+## Daniel is beaten and the player wants more.
+func start_endless() -> void:
+	is_endless = true
+	running = true
+	_next_endless_time = time + endless_gap
 
 
 func health_scale() -> float:
@@ -64,10 +85,10 @@ func _physics_process(delta: float) -> void:
 	if not running:
 		return
 	time += delta
-	if _current == null and _next_encounter < encounters.size() and time >= encounters[_next_encounter].time:
-		_current = encounters[_next_encounter]
-		_next_encounter += 1
-		boss_incoming.emit(_current)
+	if _current == null:
+		_current = _due_encounter()
+		if _current != null:
+			boss_incoming.emit(_current)
 	_spawn_left -= delta
 	if _spawn_left <= 0.0:
 		var phase: WavePhase = current_phase()
@@ -75,16 +96,37 @@ func _physics_process(delta: float) -> void:
 		_spawn_group(phase)
 
 
+## The boss fight that should start now, or null.
+func _due_encounter() -> BossEncounter:
+	if is_endless:
+		if time < _next_endless_time:
+			return null
+		var fight: BossEncounter = endless_encounters[mini(_endless_fights, endless_encounters.size() - 1)]
+		_boss_health = endless_first_health + endless_health_step * _endless_fights
+		_endless_fights += 1
+		_next_endless_time = time + endless_gap
+		return fight
+	if _next_encounter < encounters.size() and time >= encounters[_next_encounter].time:
+		_next_encounter += 1
+		return encounters[_next_encounter - 1]
+	return null
+
+
+## Where boss number [param index] lands, seen from Leo: left and right above him, then below him.
+func _boss_place(index: int) -> Vector2:
+	var side: float = 1.0 if index % 2 == 0 else -1.0
+	var above: float = -1.0 if index < 2 else 1.0
+	return Vector2(side * boss_distance * 0.6, above * boss_distance)
+
+
 ## Called after the introduction.
 func start_boss_fight() -> void:
-	var side: float = 1.0
 	for scene: PackedScene in _current.bosses:
 		var boss: Boss = scene.instantiate()
-		_ctx.crowd.adopt(boss, _ctx.leo.position + Vector2(side * boss_distance * 0.6, -boss_distance))
-		boss.prepare(_ctx, 1.0)
+		_ctx.crowd.adopt(boss, _ctx.leo.position + _boss_place(_bosses_alive.size()))
+		boss.prepare(_ctx, _boss_health)
 		boss.fall_from_sky()
 		_bosses_alive.append(boss)
-		side = -side
 	boss_started.emit(_current, _bosses_alive.duplicate())
 
 
@@ -134,11 +176,14 @@ func _on_enemy_died(enemy: Enemy) -> void:
 	_bosses_alive.erase(boss)
 	if not _bosses_alive.is_empty():
 		for partner: Boss in _bosses_alive:
-			partner.lose_partner()
+			# Only Paul and Aspen are a duo; Shuvro does not care about anyone.
+			if boss.partner_line != "" and partner.partner_line != "":
+				partner.lose_partner()
 		return
 	var beaten: BossEncounter = _current
 	_current = null
+	_next_endless_time = maxf(_next_endless_time, time + endless_rest)
 	boss_beaten.emit(beaten)
-	if beaten.is_final:
+	if beaten.is_final and not is_endless:
 		running = false
 		final_boss_beaten.emit()

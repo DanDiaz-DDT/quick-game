@@ -5,6 +5,7 @@ extends Node
 @export var settings_scene: PackedScene
 @export var game_root_scene: PackedScene
 @export var test_menu_scene: PackedScene
+@export var leaderboard_scene: PackedScene
 
 var _current_screen: Node
 
@@ -25,6 +26,7 @@ func _show_main_menu() -> void:
 	var menu := _swap_to(main_menu_scene) as MainMenu
 	menu.play_requested.connect(func() -> void: _show_game(RunOptions.new()))
 	menu.secret_requested.connect(_show_test_menu)
+	menu.leaderboard_requested.connect(_show_leaderboard)
 	menu.settings_requested.connect(_show_settings)
 	menu.quit_requested.connect(_quit)
 	GameState.set_state(GameState.State.MENU)
@@ -33,6 +35,11 @@ func _show_main_menu() -> void:
 func _show_settings() -> void:
 	var settings_menu := _swap_to(settings_scene) as SettingsMenu
 	settings_menu.back_requested.connect(_show_main_menu)
+
+
+func _show_leaderboard() -> void:
+	var leaderboard := _swap_to(leaderboard_scene) as LeaderboardScreen
+	leaderboard.back_requested.connect(_show_main_menu)
 
 
 func _show_test_menu() -> void:

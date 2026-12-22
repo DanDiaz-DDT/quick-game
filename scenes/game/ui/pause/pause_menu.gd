@@ -17,7 +17,9 @@ func _ready() -> void:
 	_sound.pressed.connect(_toggle_sound)
 
 
-func open() -> void:
+## With [param to_party] the last button leads to the party instead of the title screen.
+func open(to_party: bool = false) -> void:
+	_menu.text = "Go to the party" if to_party else "Quit to title"
 	_show_sound()
 	show()
 	_resume.grab_focus()

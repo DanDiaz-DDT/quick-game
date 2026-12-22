@@ -2,7 +2,8 @@ class_name Screenshots
 extends Node
 ## Dev tool: walks through every screen and saves a picture of each.
 ## godot_console --path . --resolution 472x796 res://scenes/dev/screenshots.tscn -- folder=C:/some/folder name=phone
-## With only=intros it saves a few moments of every introduction instead.
+## With only=intros it saves a few moments of every introduction instead, with only=scores the screens
+## around the leaderboard and endless mode.
 
 const MAIN_SCENE: PackedScene = preload("res://scenes/main/main.tscn")
 ## Seconds after the start of an introduction.
@@ -10,7 +11,7 @@ const INTRO_MOMENTS: Array[float] = [0.7, 1.6, 2.5, 3.2, 4.3]
 
 var _folder: String = "user://"
 var _prefix: String = "shot"
-var _only_intros: bool = false
+var _only: String = ""
 var _main: Node
 
 
@@ -23,13 +24,15 @@ func _ready() -> void:
 		elif pair[0] == "name":
 			_prefix = pair[1]
 		elif pair[0] == "only":
-			_only_intros = pair[1] == "intros"
+			_only = pair[1]
 	_main = MAIN_SCENE.instantiate()
 	# This tool runs during a pause; the game itself must not.
 	_main.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_main)
-	if _only_intros:
+	if _only == "intros":
 		_walk_intros.call_deferred()
+	elif _only == "scores":
+		_walk_scores.call_deferred()
 	else:
 		_walk.call_deferred()
 
@@ -70,6 +73,64 @@ func _walk() -> void:
 	Input.parse_input_event(tap)
 	await _save("9_party_light", 5.0)
 	get_tree().quit()
+
+
+func _walk_scores() -> void:
+	(_screen() as MainMenu).leaderboard_requested.emit()
+	var board: LeaderboardScreen = _screen()
+	board._client.board_received.disconnect(board.show_board)
+	board._client.failed.disconnect(board._on_failed)
+	board.show_board(_sample_board())
+	await _save("s1_leaderboard", 0.3)
+	board._open_name_entry()
+	var entry: NameEntry = board.get_child(-1)
+	for letter: String in "LEO":
+		entry._type(letter)
+	await _save("s2_name", 0.3)
+	board.back_requested.emit()
+	(_screen() as MainMenu).secret_requested.emit()
+	await _save("s3_test_menu", 0.3)
+	(_screen() as TestMenu).start_requested.emit(RunOptions.after_daniel(570.0, 41))
+	var run: Run = _run()
+	run.get_node("%Leo").invincible = true
+	(run.get_node("%Pickups") as Pickups).set_physics_process(false)
+	await _save("s4_endless", 6.0)
+	var director: Director = run.get_node("%Director")
+	for fight: int in 4:
+		director._endless_fights = [0, 1, 4, 6][fight]
+		director.time = director._next_endless_time
+		await get_tree().create_timer(1.5).timeout
+		var side: float = 200.0
+		for boss: Enemy in (run.get_node("%Crowd") as Crowd).bosses():
+			boss.position = run.get_node("%Leo").position + Vector2(side, -side * 1.6)
+			side = -side * 1.4
+		await _save("s5_bosses_%d" % fight, 0.3)
+		for boss: Enemy in (run.get_node("%Crowd") as Crowd).bosses():
+			boss.health = 0.0
+			(boss as Boss)._damage_room = 10.0
+			(run.get_node("%Crowd") as Crowd).hit(boss, 1.0)
+		await get_tree().create_timer(0.3).timeout
+	run._on_won()
+	await _save("s6_victory", 3.4)
+	run._victory.more_pressed.emit()
+	run._victory.hide()
+	run._open_pause()
+	await _save("s7_pause", 0.3)
+	run.summary.won = false
+	run._pause_menu.hide()
+	run._finish()
+	var over: GameOver = (_screen() as GameRoot)._screen
+	over.show_rank(_sample_board().comparison())
+	await _save("s8_game_over", 0.3)
+	get_tree().quit()
+
+
+## Invented players, only for the pictures.
+func _sample_board() -> ScoreBoard:
+	var rows: Array[Dictionary] = []
+	for player: Array in [["GARY", 1204.0, 58, 34718], ["MATI", 1033.5, 54, 28035], ["LEO", 871.0, 50, 21749], ["FILIPPO", 702.0, 44, 15068], ["DAVIDE", 583.0, 41, 12880], ["NICK", 565.0, 38, 10415], ["PIGEON FAN", 361.0, 28, 5442], ["NONNA", 122.0, 13, 1027]]:
+		rows.append({"rank": rows.size() + 1, "name": player[0], "time": player[1], "level": player[2], "kills": player[3], "me": player[0] == "LEO"})
+	return ScoreBoard.from_data({"total": rows.size(), "rows": rows})
 
 
 func _walk_intros() -> void:
