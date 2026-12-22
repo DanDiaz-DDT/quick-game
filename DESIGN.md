@@ -3,11 +3,10 @@
 A birthday present for Leo, ready to send on **29 December 2026**. Items marked *(proposed)* are
 Claude's suggestions that Daniel hasn't confirmed yet.
 
-**Status (21 December 2026):** Daniel played the first demo and likes the loop, the style and the
-character designs. The second version is on the branch `feature/power-and-intros`: a stronger Leo,
-more chaos, new attacks for all four friends, and an introduction for every friend and boss. Not
-published. Everybody is drawn from photos except Aspen (from a
-description). The birthday message is in.
+**Status (22 December 2026):** second version published: a stronger Leo, more chaos, new attacks and
+an introduction for every friend and boss. Everybody is drawn from photos except Aspen (from a
+description), the lines are Daniel's or approved by him, and the birthday message is in. Still to do:
+a play-through on a real iPhone.
 
 ## Concept
 A 2D survivors-like. Leo runs around under Bologna's porticoes while his guitar attacks by
