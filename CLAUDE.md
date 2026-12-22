@@ -14,7 +14,8 @@ repo are public: nicknames and harmless jokes only, never photos. Live build: ht
 - **GitHub Pages**, built and deployed by GitHub Actions on every push to `main`. Build output
   is never committed. DNS is on Cloudflare; the custom subdomain lives in exactly one place, the
   repo variable `CUSTOM_DOMAIN` (empty = github.io URL; see `docs/CUSTOM_DOMAIN.md`).
-- Single player, no backend, no accounts. Saves go to `user://` (browser storage) through the
+- Single player, no accounts. The only online part is the leaderboard (`server/leaderboard/`, Cloudflare
+  Pages + D1); the game must work without it. Its address must never contain a private name. Saves go to `user://` (browser storage) through the
   `SaveSystem` autoload.
 
 ## Working with Daniel
@@ -42,8 +43,8 @@ repo are public: nicknames and harmless jokes only, never photos. Live build: ht
 | Web export | `python tools/dev.py export` (to `build/web/`, prints sizes) |
 | Serve the web build | `python tools/dev.py serve` → http://localhost:8060 (`.claude/launch.json` "web-build") |
 | Redraw art / font / sounds | `python tools/art/make_sprites.py` / `make_font.py` / `make_audio.py` (never edit the PNGs and WAVs by hand) |
-| Bot plays whole runs | `godot_console --headless --fixed-fps 60 --path . res://scenes/dev/autopilot.tscn -- runs=1 seed=3` (also `start=` seconds, `level=`, `god=1`) |
-| Pictures of every screen | `godot_console --path . --resolution 648x1092 res://scenes/dev/screenshots.tscn -- folder=<folder> name=phone` (add `only=intros` for the introductions) |
+| Bot plays whole runs | `godot_console --headless --fixed-fps 60 --path . res://scenes/dev/autopilot.tscn -- runs=1 seed=3` (also `start=` seconds, `level=`, `god=1`, `endless=1` to play on after Daniel, `endless=2` to start there) |
+| Pictures of every screen | `godot_console --path . --resolution 648x1092 res://scenes/dev/screenshots.tscn -- folder=<folder> name=phone` (add `only=intros` for the introductions, `only=scores` for leaderboard and endless) |
 | Deploy | merge/push to `main`; watch with `gh run watch` |
 
 On Windows use `godot_console` for terminal output (`godot` is the GUI exe); `tools/dev.py`
@@ -78,6 +79,10 @@ CI runs both and does not deploy if either fails.
 - **Introductions** (`scenes/game/ui/intro/`): `IntroScreen` queues them and pauses the game; every friend and
   boss has a small `IntroAct` scene in `acts/`, picked in their `.tres`. New character = new act.
 - **Power-ups** change `RunContext.tempo` or call the guitar (`run/power_ups/`); drop chances are in `pickups.gd`.
+- **Minimap** (`ui/minimap/`): paints one small `Image`; a building shows up through `map_icon` in its scene.
+- **After Daniel** `summary.won` stays true whatever happens next, and `GameRoot` always shows the party.
+- **Leaderboard**: `ScoreProfile` (this phone's best run, in the save file), `LeaderboardClient` (requests), screens in
+  `scenes/ui/`. Tests set `service_url = ""` and their own `save_path`; they never go online.
 - Pixel art: base size 216x312, `PixelScale` makes the picture fill any window with square pixels.
   Never scale or rotate sprites to odd sizes.
 
@@ -110,5 +115,5 @@ Full pipeline and reasoning: `docs/ASSETS.md`.
 `scenes/ui/` menus · `scenes/game/` the game root, `run/` the run, `ui/` HUD and cards, `party/` the
 ending · `data/` all game numbers · `scenes/dev/` dev-only
 tools · `scripts/` shared scripts and Resources · `assets/` imported game assets ·
-`art_src/` editable sources (Godot ignores it) · `tests/` · `tools/` dev scripts, `tools/art/` generators (Godot ignores
+`server/` the online leaderboard (Godot ignores it) · `art_src/` editable sources (Godot ignores it) · `tests/` · `tools/` dev scripts, `tools/art/` generators (Godot ignores
 it) · `docs/` · `build/` export output (not in git).

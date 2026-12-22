@@ -70,7 +70,9 @@ Nicknames or first names only, harmless jokes, no photos: the site and the code 
 | 1:00 on | Filippo, Gary and Davide turn up as level-up cards (they can come earlier too). Nick appears from 1:35, Krathing from 2:15, Hannah from 3:45 |
 | 3:00 | Boss: Paul and Aspen |
 | 6:00 | Boss: Shuvro |
-| 9:00 | Final boss: Daniel, then the birthday party |
+| 9:00 | Final boss: Daniel, then the birthday party or endless mode |
+
+**Endless mode:** see "Minimap, endless mode and leaderboard" below.
 
 **Secret test menu:** tap the moon on the title screen five times. It jumps to any boss or straight
 to the party; those runs don't count for the best time. Daniel can also use it if Leo doesn't win
@@ -109,9 +111,9 @@ English, with Italian and Bolognese bits for the jokes.
 
 ## Scope for v1
 **In:** one map, the cast above, 17 cards (13 upgrades and 4 friends), the birthday ending, music and sound effects,
-best time saved.
+best time saved, minimap, endless mode and the online leaderboard (asked for on 22 December).
 
-**Out:** character select, more maps, permanent upgrades between runs, online scores.
+**Out:** character select, more maps, permanent upgrades between runs.
 
 **If time runs short, cut in this order** *(proposed)*: number of upgrades, special attacks of
 Nick/Krathing/Hannah, Shuvro's own attack pattern, run length. Never cut: Mati, the Daniel
@@ -128,6 +130,26 @@ Each one ends with something to play and Daniel's ok.
 | 4 | Better animations, style and effects | 26 Dec |
 | 5 | Birthday message, final music and sounds | 27 Dec |
 | 6 | Only testing and balancing, on a real iPhone | 28 Dec |
+
+## Minimap, endless mode and leaderboard
+Decided with Daniel on 22 December 2026, after a friend who is new to games lost sight of the bosses.
+
+| Decision | Choice | Why |
+|---|---|---|
+| Minimap place | top right, under the pause button and the boss bar | a thumb never covers it |
+| Minimap content | Leo, bosses, the whole crowd, special enemies, power-ups, buildings | Daniel's pick |
+| Finding bosses | a big arrow with the name at the edge of the screen for every boss out of sight | works for people who don't look at the map |
+| Minimap technique | one small painted picture, 8 times per second | a second camera would draw the game twice on a phone |
+| After Daniel | choose: party now, or keep playing. The party always comes at the end, also after losing or quitting | Leo can't miss the birthday message |
+| Endless bosses | one every 2 minutes: Paul and Aspen, Shuvro, Daniel; then two groups together; then everybody. Stronger every time, no introductions | "total chaos" |
+| Ranking | time survived, then enemies beaten; one entry per phone, the best run | easy to understand |
+| Names | typed once after the first run, 10 letters, own letter buttons; rude words refused | phone keyboards are unreliable inside browser games |
+| Old scores | stay in the list for the birthday | Leo sees what to beat |
+| Service | Cloudflare Pages function and database, `server/leaderboard/` | free, Daniel's own account |
+
+Without internet the game works as before; the best run is sent the next time. The service refuses
+impossible runs, but a browser game can always be cheated: wrong entries are removed by hand.
+Endless difficulty: the bot lasts between 14 and 25 minutes.
 
 ## The piazza
 Piazza Maggiore, endless (Daniel's pick). Every run starts between San Petronio, half marble and half
