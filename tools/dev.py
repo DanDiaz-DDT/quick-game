@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import functools
 import gzip
+import hashlib
 import http.server
 import os
 import re
@@ -30,6 +31,7 @@ WEB_DIR = ROOT / "build" / "web"
 SERVE_HOST = "127.0.0.1"
 SERVE_PORT = 8060
 TIMEOUT_SECONDS = 600
+FINGERPRINT_LENGTH = 10
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*m")
 # Lines that mean the project is broken. Warnings are not listed: GDScript warnings that
 # matter (e.g. untyped declarations) are configured as errors in project.godot.
@@ -135,8 +137,39 @@ def cmd_export() -> int:
     code, output = run_godot(["--export-release", WEB_PRESET, output_path], capture=True)
     if not report_errors("export", code, output) or not (WEB_DIR / "index.html").exists():
         return 1
+    if not version_game_files():
+        return 1
     print_sizes()
     return 0
+
+
+def version_game_files() -> bool:
+    """Put a fingerprint in the name of the game file and the address of the loader script.
+
+    GitHub Pages lets browsers keep files for 10 minutes. With names that never change, a phone could
+    load the new page together with the old game.
+    """
+    page = WEB_DIR / "index.html"
+    pack = WEB_DIR / "index.pck"
+    pack_name = f"index-{fingerprint(pack)}.pck"
+    replacements = {
+        '"index.pck":': f'"{pack_name}":',
+        '"executable":"index",': f'"executable":"index","mainPack":"{pack_name}",',
+        'src="index.js"': f'src="index.js?v={fingerprint(WEB_DIR / "index.js")}"',
+    }
+    html = page.read_text(encoding="utf-8")
+    for old, new in replacements.items():
+        if html.count(old) != 1:
+            print(f"FAILED: expected {old} exactly once in index.html (did Godot's web page change?)")
+            return False
+        html = html.replace(old, new)
+    page.write_text(html, encoding="utf-8", newline="\n")
+    pack.rename(WEB_DIR / pack_name)
+    return True
+
+
+def fingerprint(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:FINGERPRINT_LENGTH]
 
 
 def print_sizes() -> None:
