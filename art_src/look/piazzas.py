@@ -487,12 +487,19 @@ class Scene:
 CROWD = [("leo", 108, 330), ("mati", 74, 352), ("tortellino", 40, 296), ("spinach", 176, 306), ("mortadella", 160, 366), ("tortellino", 58, 404), ("giant", 188, 404), ("spinach", 110, 408), ("tortellino", 22, 362)]
 
 
-def maggiore():
-    s = Scene(slabs("", ("#7d5a70", "#875f74", "#74536b", "#80566a"), "#a88c9c", "#5a3f58"))
+STONE = ("#7d5a70", "#875f74", "#74536b", "#80566a")
+
+
+def maggiore(crowd=None):
+    s = Scene(slabs("", STONE, "#a88c9c", "#5a3f58"))
     s.glow(26, 262, 48, "#ffc45c").glow(190, 262, 48, "#ffc45c").glow(108, 330, 60, "#ffc45c")
     s.add(cathedral(), 112, 142).add(neptune(), 104, 268).add(th.lamp(), 26, 264).add(th.lamp(), 190, 264)
     s.add(arcade(4, "#b0583f", 3, 26, merlons=True), 34, 494).add(tower(156, 24, 3, 4), 158, 556).add(tower(96, 26, -9, 8, "#a55f3e", 3), 196, 540)
-    return s.actors(CROWD).done()
+    if crowd is None:
+        return s.actors(CROWD).done()
+    for im, x, y in crowd:
+        s.add(im, x, y)
+    return s.actors(CROWD[:2]).done()
 
 
 def stefano():
