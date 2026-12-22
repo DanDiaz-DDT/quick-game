@@ -1,6 +1,6 @@
 class_name MatiAct
 extends IntroAct
-## Mati appears on a balcony and gives a very important speech to the tortellini.
+## Mati appears on a balcony and gives Leo a very important order.
 
 const BALCONY: Texture2D = preload("res://assets/sprites/balcony.png")
 const FLAG: Texture2D = preload("res://assets/sprites/flag.png")
@@ -35,8 +35,8 @@ func _perform() -> void:
 	sound_wanted.emit(&"whistle")
 	_after(0.4, func() -> void:
 		create_tween().tween_property(_mati, ^"position:y", STANDING_Y, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT))
-	_after(0.85, _order.bind("CITIZENS!"))
-	_after(1.8, _order.bind("NO CREAM IN CARBONARA!"))
+	_after(0.85, _order.bind("LEONARDO!"))
+	_after(1.8, _order.bind("RUB MY FEET!"))
 
 
 func _order(words: String) -> void:

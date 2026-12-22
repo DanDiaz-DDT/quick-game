@@ -45,7 +45,7 @@ two columns was made up by Claude *(proposed)*.
 | Who | Role | What they do | Introduction |
 |---|---|---|---|
 | Leo | player | guitar; climbing and music upgrades. Shaggy brown hair with a fringe, moustache, navy fleece with red shoulders and a red chest stripe | none |
-| Mati | friend, always joins at 1:00 | a comedy dictator: tortellini guards march around Leo, and with every order ("VIETATO!", "I DECIDE!") a giant stamp falls on the crowd. Heals Leo a little | speech from a balcony: "NO CREAM IN CARBONARA!" |
+| Mati | friend, always joins at 1:00 | a comedy dictator: tortellini guards march around Leo, and with every shout ("PUSSY POWER!", "I'M A BADDIE!", Daniel's lines) a giant stamp falls on the crowd. Heals Leo a little | from a balcony: "LEONARDO! RUB MY FEET!" (Daniel's line) |
 | Filippo | friend, by card | a basketball that hops from enemy to enemy and ends with a dunk | dribbles in and scores from far away |
 | Gary | friend, by card | throws memes: "Do you know that meme?" Everyone near stops to look, then it explodes. The six memes are our own drawings | covers the wall with memes |
 | Davide | friend, by card | carves through the crowd on a snowboard and leaves deep snow that slows everyone | comes down a mountain and does a 360 |
