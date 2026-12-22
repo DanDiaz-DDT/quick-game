@@ -78,6 +78,10 @@ def report_errors(step: str, code: int, output: str) -> bool:
 
 
 def import_project() -> bool:
+    if not (ROOT / ".godot" / "imported").exists():
+        # Fresh checkout (GitHub): the project theme is loaded before its font is imported, which
+        # prints errors once. This warm-up imports everything; the import below must be clean.
+        run_godot(["--import"], capture=True)
     code, output = run_godot(["--import"], capture=True)
     return report_errors("import", code, output)
 
