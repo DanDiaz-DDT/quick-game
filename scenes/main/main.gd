@@ -10,7 +10,9 @@ var _current_screen: Node
 
 
 func _ready() -> void:
-	get_window().size_changed.connect(_fit_picture)
+	# Checked every frame, also while paused: `size_changed` stays silent when the window grows or
+	# shrinks but the picture inside keeps its size.
+	get_tree().process_frame.connect(_fit_picture)
 	_fit_picture()
 	_show_main_menu()
 
