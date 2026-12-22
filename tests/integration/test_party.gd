@@ -21,6 +21,8 @@ func _check_fit(party: Party, window: Vector2i) -> void:
 	for text: Control in [party._greeting, party._panel]:
 		assert_true(screen.encloses(text.get_rect()), "%s at %s: %s in %s" % [text.name, window, text.get_rect(), screen.size])
 	assert_false(party._greeting.get_rect().intersects(party._panel.get_rect()), "texts overlap at %s" % window)
+	var guests := Rect2(screen.get_center() - Vector2(party.ring.x, Party.GUESTS_TOP), Vector2(party.ring.x * 2.0, Party.GUESTS_TOP))
+	assert_false(party._greeting.get_rect().intersects(guests), "greeting covers a guest at %s: %s, guests %s" % [window, party._greeting.get_rect(), guests])
 
 
 func test_the_message_fits_every_screen() -> void:

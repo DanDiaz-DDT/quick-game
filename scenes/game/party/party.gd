@@ -17,6 +17,12 @@ const HOP_HEIGHT: float = 5.0
 ## Half the width of a guest, and the space between guests, texts and the screen edge.
 const GUEST_HALF: float = 22.0
 const GAP: float = 6.0
+## From the middle of the screen up to the hair of the top guest.
+const GUESTS_TOP: float = 116.0
+## Space the greeting needs above the guests when it is on two lines.
+const GREETING_SPACE: float = 68.0
+## Space between the words when the greeting is on one line.
+const WORD_SPACE: int = 8
 ## The texts only go beside the guests when there is this much room on each side.
 const COLUMN_MIN: float = 150.0
 const COLUMN_MAX: float = 204.0
@@ -39,7 +45,7 @@ var _phone_places: Dictionary[Control, PackedFloat32Array] = {}
 @onready var _confetti: Confetti = %Confetti
 @onready var _floor: PiazzaFloor = %Floor
 @onready var _prompt: Label = %Prompt
-@onready var _greeting: Control = %Greeting
+@onready var _greeting: BoxContainer = %Greeting
 @onready var _panel: Control = %MessagePanel
 @onready var _menu: Button = %MenuButton
 
@@ -98,10 +104,17 @@ func _blow_candles() -> void:
 func _arrange() -> void:
 	var middle: float = get_viewport_rect().size.x * 0.5
 	var room: float = middle - ring.x - GUEST_HALF - GAP * 2.0
+	# One line on a short screen, or the name would cover the faces.
+	var one_line: bool = room < COLUMN_MIN and get_viewport_rect().size.y * 0.5 - GUESTS_TOP < GREETING_SPACE
+	_greeting.vertical = not one_line
+	_greeting.add_theme_constant_override(&"separation", WORD_SPACE if one_line else 0)
 	if room < COLUMN_MIN:
 		for text: Control in _phone_places:
 			_put(text, _phone_places[text])
 			text.grow_vertical = Control.GROW_DIRECTION_BEGIN if text == _panel else Control.GROW_DIRECTION_END
+		if one_line:
+			_greeting.offset_top = 0.0
+			_greeting.offset_bottom = 0.0
 		return
 	var width: float = minf(room, COLUMN_MAX)
 	var near: float = ring.x + GUEST_HALF + GAP

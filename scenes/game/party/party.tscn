@@ -47,7 +47,7 @@ script = ExtResource("5")
 [node name="Ui" type="CanvasLayer" parent="."]
 layer = 10
 
-[node name="Greeting" type="VBoxContainer" parent="Ui"]
+[node name="Greeting" type="BoxContainer" parent="Ui"]
 unique_name_in_owner = true
 anchors_preset = 10
 anchor_right = 1.0
@@ -56,6 +56,7 @@ offset_bottom = 64.0
 mouse_filter = 2
 theme_override_constants/separation = 0
 alignment = 1
+vertical = true
 
 [node name="Top" type="Label" parent="Ui/Greeting"]
 layout_mode = 2
