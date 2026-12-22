@@ -1,0 +1,10 @@
+{
+  // The leaderboard of Bologna Survivors: one Cloudflare Pages project and one D1 database.
+  // Pages and not a plain Worker, because a workers.dev address contains the account's name.
+  "name": "quick-game-scores",
+  "pages_build_output_dir": "public",
+  "compatibility_date": "2026-09-01",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "quick-game-scores", "database_id": "74b14076-e0a0-44c5-8231-623ee72ccf0a" }
+  ]
+}

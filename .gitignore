@@ -30,3 +30,7 @@ test_results.xml
 Thumbs.db
 desktop.ini
 __pycache__/
+
+# Cloudflare tool
+.wrangler/
+node_modules/
