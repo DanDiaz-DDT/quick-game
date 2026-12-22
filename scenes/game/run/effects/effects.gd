@@ -52,8 +52,11 @@ class Puff:
 	var left: float
 
 
+## Floating words. A message with several lines is stacked upwards from `at`.
 func text(at: Vector2, message: String, color: Color) -> void:
-	_add_word(at, message, color, WORD_TIME, false)
+	var lines: PackedStringArray = message.split("\n")
+	for i: int in lines.size():
+		_add_word(at - Vector2(0.0, (lines.size() - 1 - i) * FONT_SIZE), lines[i], color, WORD_TIME, false)
 
 
 func last_words(enemy: Enemy) -> void:

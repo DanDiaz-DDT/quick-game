@@ -14,6 +14,9 @@ const GLITCH_TIME: float = 0.7
 const GLITCH_SIZE: float = 14.0
 const GLITCH_COLORS: Array[Color] = [Color(1.0, 0.2, 0.55, 0.65), Color(0.2, 0.9, 1.0, 0.65)]
 const HEAD_ROOM: float = -146.0
+## Bleeped, because the page is public.
+const CATCHPHRASE: String = "ARE YOU F@#%ING\nR@#%&*ED, MAN?"
+const CATCHPHRASE_WAIT: float = 1.2
 
 var _lines: Array[Label] = []
 var _daniel: Sprite2D
@@ -60,6 +63,15 @@ func _settle() -> void:
 	_daniel.show()
 	_say("IT WORKS ON MY MACHINE.", Vector2(0.0, HEAD_ROOM))
 	_hop(_daniel, 6.0, 0.2)
+	sound_wanted.emit(&"stamp")
+	_after(CATCHPHRASE_WAIT, _ask)
+
+
+func _ask() -> void:
+	_say(CATCHPHRASE, Vector2(0.0, HEAD_ROOM))
+	_bubble.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hop(_daniel, 6.0, 0.2)
+	shake_wanted.emit()
 	sound_wanted.emit(&"stamp")
 
 

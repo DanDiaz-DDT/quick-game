@@ -113,7 +113,7 @@ theme_override_constants/separation = 6
 [node name="Message" type="Label" parent="Ui/MessagePanel/Box"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "[ Your birthday message for Leo goes here ]"
+text = "Happy birthday, Seghe man. I hope you enjoyed the game and have a great birthday."
 horizontal_alignment = 1
 autowrap_mode = 2
 

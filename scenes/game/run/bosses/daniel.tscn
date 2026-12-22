@@ -25,6 +25,7 @@ text = "DANIEL"
 script = ExtResource("teleport_attack")
 first_wait = 2.0
 interval = 4.8
+shouts = PackedStringArray("ARE YOU F@#%ING\nR@#%&*ED, MAN?", "git push --force", "it works on my PC", "ctrl + Z")
 
 [node name="Bugs" type="Node" parent="."]
 script = ExtResource("shoot_attack")

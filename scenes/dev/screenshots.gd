@@ -6,7 +6,7 @@ extends Node
 
 const MAIN_SCENE: PackedScene = preload("res://scenes/main/main.tscn")
 ## Seconds after the start of an introduction.
-const INTRO_MOMENTS: Array[float] = [0.7, 1.6, 2.5, 3.2]
+const INTRO_MOMENTS: Array[float] = [0.7, 1.6, 2.5, 3.2, 4.3]
 
 var _folder: String = "user://"
 var _prefix: String = "shot"

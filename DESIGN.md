@@ -7,7 +7,7 @@ Claude's suggestions that Daniel hasn't confirmed yet.
 character designs. The second version is on the branch `feature/power-and-intros`: a stronger Leo,
 more chaos, new attacks for all four friends, and an introduction for every friend and boss. Not
 published. Everybody is drawn from photos except Aspen (from a
-description). Still placeholders: some joke lines, the birthday message.
+description). The birthday message is in.
 
 ## Concept
 A 2D survivors-like. Leo runs around under Bologna's porticoes while his guitar attacks by
@@ -54,7 +54,7 @@ two columns was made up by Claude *(proposed)*.
 | Hannah | special enemy | stays behind the crowd and cheers with a megaphone: everyone near her runs faster (Daniel left the choice open) | none |
 | Paul and Aspen | boss 1, a duo from the choir (Daniel's idea); Paul is French, Aspen Swedish | they sing: streams, chords and rings of notes, a duet together, and Aspen taps her cane so circles explode around Leo. Beat one and the other shouts "NON, MON AMOUR!" / "NEJ! MY LOVE!" and gets angry | "BONJOUR!", "HEJ!" and a duet: "BEST COUPLE IN ERASMUS" (they are not a couple, that is the joke) |
 | Shuvro | boss 2 | rich, and the main character (Daniel's idea): spotlights that explode, banknotes, tortellini bodyguards ("SECURITY!"), a storm of coins when angry ("DO YOU KNOW WHO I AM?!") | walks in under a spotlight while cameras flash: "NICE GAME." "I'LL BUY IT." |
-| Daniel | final boss | glitches to another place, shoots bugs and spirals, copies and pastes a crowd | types himself into the game: "IT WORKS ON MY MACHINE." |
+| Daniel | final boss | glitches to another place, shoots bugs and spirals, copies and pastes a crowd | types himself into the game: "IT WORKS ON MY MACHINE.", then his catchphrase, bleeped because the site is public |
 | Tortellini, mortadelle | the crowd | small, weak and many; giant versions later in the run | none |
 
 Mati's dictator is generic on purpose: hearts, medals and a silly hat, no real person, symbols or
