@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://scenes/game/run/bosses/shoot_attack.gd" id="shoot_attack"]
 [ext_resource type="Script" path="res://scenes/game/run/bosses/summon_attack.gd" id="summon_attack"]
 [ext_resource type="Resource" path="res://data/enemies/spinach_tortellino.tres" id="spinach_tortellino"]
-[ext_resource type="Script" path="res://scenes/game/run/bosses/deadline_attack.gd" id="deadline_attack"]
+[ext_resource type="Script" path="res://scenes/game/run/bosses/circle_attack.gd" id="circle_attack"]
 
 [node name="Daniel" type="Sprite2D"]
 script = ExtResource("boss")
@@ -59,7 +59,7 @@ health_scale = 3.0
 shout = "CTRL+C  CTRL+V"
 
 [node name="CodeReview" type="Node" parent="."]
-script = ExtResource("deadline_attack")
+script = ExtResource("circle_attack")
 only_enraged = true
 first_wait = 1.5
 interval = 5.0

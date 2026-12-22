@@ -1,7 +1,7 @@
-class_name DeadlineAttack
+class_name CircleAttack
 extends BossAttack
 ## Circles appear around Leo and explode when their time runs out.
-## Shuvro: "11:59 PM!" Aspen: taps her cane.
+## Aspen taps her cane, Shuvro gets his spotlights, Daniel reviews code.
 
 const CIRCLE_SCENE: PackedScene = preload("res://scenes/game/run/bosses/danger_circle.tscn")
 
@@ -11,7 +11,7 @@ const CIRCLE_SCENE: PackedScene = preload("res://scenes/game/run/bosses/danger_c
 @export var warn_time: float = 1.35
 ## How far from Leo the circles may appear. The first one is always right on him.
 @export var scatter: float = 80.0
-@export var shouts: PackedStringArray = PackedStringArray(["11:59 PM!", "DUE TODAY!", "NO EXTENSIONS!"])
+@export var shouts: PackedStringArray = PackedStringArray()
 
 
 func _perform() -> void:

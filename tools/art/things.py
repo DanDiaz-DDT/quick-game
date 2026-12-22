@@ -19,9 +19,9 @@ def food(kind, frame=0, scale=1):
     for x, up in ((6, lift[0]), (12, lift[1])):
         p.R(x, 13, x, 16 - up, INK); p.R(x - 1, 16 - up, x, 16 - up, INK)
     p.oy = 1 - bob
-    if kind in ("tortellino", "spinach"):
-        a, b = (C("#ffd65c"), C("#b8641e")) if kind == "tortellino" else (C("#9ed85c"), C("#4f7f2a"))
-        hi = C("#fff0a8") if kind == "tortellino" else C("#d2f29a")
+    if kind in ("tortellino", "spinach", "bodyguard"):
+        a, b = (C("#ffd65c"), C("#b8641e")) if kind != "spinach" else (C("#9ed85c"), C("#4f7f2a"))
+        hi = C("#fff0a8") if kind != "spinach" else C("#d2f29a")
         p.E(5, 0, 14, 8, a); p.E(0, 4, 19, 14, a); p.L(6, 5, 13, 5, b); p.R(3, 7, 4, 7, hi); p.R(8, 1, 10, 1, hi)
     else:
         p.E(2, 0, 17, 14, C("#f28fa8")); p.R(5, 2, 7, 2, C("#ffc2cf"))
@@ -32,6 +32,11 @@ def food(kind, frame=0, scale=1):
                 p.R(x, y, x, y, C("#8fcf6a"))
     for x in (6, 12):
         p.R(x, 8, x + 1, 9, INK)
+    if kind == "bodyguard":
+        # A black suit, sunglasses and no sense of humour.
+        p.P([(1, 10), (19, 10), (17, 15), (3, 15)], C("#23202e")); p.P([(8, 10), (12, 10), (10, 14)], WHITE); p.R(9, 11, 10, 13, C("#d8463c"))
+        p.R(4, 6, 8, 8, INK); p.R(11, 6, 15, 8, INK); p.R(3, 6, 16, 6, INK); p.R(5, 7, 5, 7, C("#8a83a8")); p.R(12, 7, 12, 7, C("#8a83a8")); p.R(18, 7, 18, 9, WHITE)
+        return outline(outline(p.im))
     p.L(4, 6, 7, 7, INK); p.L(15, 6, 12, 7, INK); p.L(8, 12, 11, 12, INK)
     im = outline(p.im)
     return outline(im) if scale > 1 else im
@@ -89,8 +94,8 @@ def guard():
     return outline(p.im)
 
 
-def snowflake():
-    p = Pen(9, 9); w = C("#d8f6ff"); p.R(4, 0, 4, 8, w); p.R(0, 4, 8, 4, w); p.L(1, 1, 7, 7, w); p.L(7, 1, 1, 7, w)
+def coin():
+    p = Pen(11, 11); p.E(0, 0, 10, 10, C("#ffb52e")); p.E(1, 1, 9, 9, C("#ffe08a")); p.P([(5, 2), (9, 5), (5, 9), (2, 5)], C("#d8782e")); p.R(3, 2, 4, 2, WHITE)
     return outline(p.im)
 
 
@@ -99,8 +104,9 @@ def whistle():
     return outline(p.im)
 
 
-def paper(color="#ffffff"):
-    p = Pen(8, 10); p.R(0, 0, 7, 9, C(color)); p.R(2, 2, 5, 2, C("#8a83a8")); p.R(2, 4, 5, 4, C("#8a83a8")); p.R(2, 6, 3, 7, C("#d8463c"))
+def banknote():
+    p = Pen(14, 9); g = C("#2f7a43"); p.R(0, 0, 13, 8, C("#8fdc86")); p.R(1, 1, 12, 1, g); p.R(1, 7, 12, 7, g); p.R(1, 1, 1, 7, g); p.R(12, 1, 12, 7, g)
+    p.RR(5, 2, 8, 6, 1, WHITE); p.R(6, 3, 7, 5, C("#ffb52e"))
     return outline(p.im)
 
 

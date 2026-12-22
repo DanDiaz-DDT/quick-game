@@ -14,10 +14,10 @@ SHADOW = (20, 10, 35, 110)
 # Row order here is the row number used by the game's .tres files.
 PEOPLE = [pe.LEO, pe.MATI, pe.FILIPPO, pe.GARY, pe.DAVIDE, pe.NICK, pe.KRATHING, pe.HANNAH, pe.PAUL, pe.ASPEN, pe.SHUVRO, pe.DANIEL]
 BOSSES = [pe.PAUL, pe.ASPEN, pe.SHUVRO, pe.DANIEL]
-CROWD = [("tortellino", 1), ("spinach", 1), ("mortadella", 1), ("giant", 2)]
-ITEMS = [th.note("#ff5da2"), th.note("#59d0ff"), th.note("#ffe08a"), th.heart(), th.ball(), th.paper(), th.choir_note("#ffffff", "#e0384c"), th.choir_note("#f0d8ff", "#9a3cf0"),
+CROWD = [("tortellino", 1), ("spinach", 1), ("mortadella", 1), ("giant", 2), ("bodyguard", 2)]
+ITEMS = [th.note("#ff5da2"), th.note("#59d0ff"), th.note("#ffe08a"), th.heart(), th.ball(), th.banknote(), th.choir_note("#ffffff", "#e0384c"), th.choir_note("#f0d8ff", "#9a3cf0"),
          th.bug(), th.gem("#59d0ff", "#d8f6ff"), th.gem("#7ee06a", "#dcffd2", 3), th.gem("#ff7ad0", "#ffdcf3", 4), th.espresso(), th.pick(), th.star(), th.star("#ff5da2"),
-         th.big_note("#ff5da2"), th.big_note("#59d0ff"), th.big_note("#ffe08a"), th.spritz(), th.amp_item(), th.guard(), th.snowflake(), th.whistle(), th.bottle()]
+         th.big_note("#ff5da2"), th.big_note("#59d0ff"), th.big_note("#ffe08a"), th.spritz(), th.amp_item(), th.guard(), th.coin(), th.whistle(), th.bottle()]
 MEMES = ["cool", "pigeon", "cat", "strong", "coffee", "pizza"]
 # Double-size friends for their introductions.
 FRIENDS = [pe.MATI, {**pe.FILIPPO, "prop": None}, pe.GARY, pe.DAVIDE]

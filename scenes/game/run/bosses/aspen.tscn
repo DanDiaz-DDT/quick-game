@@ -4,7 +4,7 @@
 [ext_resource type="Resource" path="res://data/bosses/aspen.tres" id="data"]
 [ext_resource type="PackedScene" path="res://scenes/game/run/crowd/name_tag.tscn" id="tag"]
 [ext_resource type="Script" path="res://scenes/game/run/bosses/shoot_attack.gd" id="shoot_attack"]
-[ext_resource type="Script" path="res://scenes/game/run/bosses/deadline_attack.gd" id="deadline_attack"]
+[ext_resource type="Script" path="res://scenes/game/run/bosses/circle_attack.gd" id="circle_attack"]
 
 [node name="Aspen" type="Sprite2D"]
 script = ExtResource("boss")
@@ -30,7 +30,7 @@ shots = 4
 spread = 55.0
 
 [node name="Cane" type="Node" parent="."]
-script = ExtResource("deadline_attack")
+script = ExtResource("circle_attack")
 first_wait = 3.0
 interval = 6.0
 damage = 12.0

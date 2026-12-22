@@ -1,71 +1,93 @@
 class_name ShuvroAct
 extends IntroAct
-## One minute to midnight. The group project is due, and Shuvro would like to have a word.
+## Shuvro is the main character: spotlight, red carpet, cameras. He likes the game, so he buys it.
 
 const ROW: int = 2
-const PAPER: int = 5
-const PAPERS: int = 16
-const PAPER_SPEED: float = 95.0
-const PAPER_SWING: float = 9.0
+const BANKNOTE: int = 5
+const COIN: int = 22
+const LIGHT: Color = Color(1.0, 0.95, 0.75, 0.2)
+const FLOOR_LIGHT: Color = Color(1.0, 0.95, 0.75, 0.3)
+const LAMP: Vector2 = Vector2(0.0, -200.0)
+const LIGHT_SIZE: Vector2 = Vector2(46.0, 9.0)
+const POINTS: int = 24
+const WALK_TIME: float = 1.4
+const FLASHES: int = 9
+const FLASH_GAP: float = 0.15
+const FLASH_TIME: float = 0.12
+const FLASH_SIZE: float = 9.0
+const FLASH_ROOM: Rect2 = Rect2(-0.9, -120.0, 1.8, 70.0)
+const LOOK_AT: float = 1.6
+const BUY_AT: float = 2.6
+const HEAD_ROOM: float = -136.0
+const MONEY: int = 26
+const MONEY_SPEED: float = 95.0
+const MONEY_SWING: float = 9.0
 const SKY: float = 190.0
-const TIMES: Array[String] = ["23:56", "23:57", "23:58", "23:59"]
-const FIRST_TICK: float = 0.3
-const TICK: float = 0.35
-const CLOCK_SIZE: int = 33
-const CLOCK_PLACE: Vector2 = Vector2(0.0, -96.0)
-const CLOCK_TOP: Vector2 = Vector2(0.0, -146.0)
-const DROP_TIME: float = 0.3
-const LATE_COLOR: Color = Color("ff5d5d")
-const BLINK: float = 0.36
-const TALK: Vector2 = Vector2(0.0, -8.0)
 
-var _clock: Label
-var _papers: Array[Sprite2D] = []
+var _shuvro: Sprite2D
+var _money: Array[Sprite2D] = []
 var _starts: PackedVector2Array = PackedVector2Array()
-var _is_late: bool = false
+var _flash_at: Vector2 = Vector2.ZERO
+var _flash_left: float = 0.0
+var _rain_time: float = 0.0
 
 
 func _perform() -> void:
-	_clock = _add_text(TIMES[0], GOLD, CLOCK_SIZE)
-	_clock.z_index = 1
-	_place(_clock, CLOCK_PLACE)
-	for i: int in TIMES.size():
-		_after(FIRST_TICK + i * TICK, _show_time.bind(TIMES[i]))
-	_after(FIRST_TICK + TIMES.size() * TICK, _arrive)
+	_shuvro = _add_actor(ROW, -half_width - OFF_STAGE)
+	_walk_to(_shuvro, 0.0, WALK_TIME)
+	for i: int in FLASHES:
+		_after(i * FLASH_GAP, _flash)
+	_after(LOOK_AT, _talk.bind("NICE GAME."))
+	_after(BUY_AT, _buy)
 
 
-func _show_time(time: String) -> void:
-	_clock.text = time
-	var y: float = _clock.position.y
-	_clock.position.y = y - 3.0
-	create_tween().tween_property(_clock, ^"position:y", y, 0.1)
+func _talk(words: String) -> void:
+	_say(words, Vector2(0.0, HEAD_ROOM))
+	_hop(_shuvro, 5.0, 0.2)
+
+
+## Someone in the crowd takes a picture.
+func _flash() -> void:
+	_flash_at = Vector2(randf_range(FLASH_ROOM.position.x, FLASH_ROOM.end.x) * half_width, randf_range(FLASH_ROOM.position.y, FLASH_ROOM.end.y)).round()
+	_flash_left = FLASH_TIME
 	sound_wanted.emit(&"hit")
 
 
-func _arrive() -> void:
-	_is_late = true
-	_clock.text = "LATE!"
-	_clock.add_theme_color_override(&"font_color", LATE_COLOR)
-	_place(_clock, CLOCK_TOP)
-	for i: int in PAPERS:
-		_starts.append(Vector2(randf_range(-half_width, half_width), randf_range(0.0, SKY)))
-		_papers.append(_add_picture(ITEMS, Vector2(0.0, -SKY), ITEM_FRAMES, PAPER, 2))
-	var shuvro: Sprite2D = _add_actor(ROW, 0.0)
-	shuvro.position.y = -SKY
-	var tween: Tween = create_tween()
-	tween.tween_property(shuvro, ^"position:y", 0.0, DROP_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tween.tween_callback(func() -> void:
-		shake_wanted.emit()
-		sound_wanted.emit(&"boom"))
-	_after(DROP_TIME + 0.4, func() -> void:
-		_say("WHERE IS YOUR PART?", TALK)
-		_hop(shuvro, 6.0, 0.2))
+func _buy() -> void:
+	_talk("I'LL BUY IT.")
+	shake_wanted.emit()
+	sound_wanted.emit(&"power")
+	for i: int in MONEY:
+		_starts.append(Vector2(randf_range(-half_width, half_width), -randf_range(0.0, SKY)))
+		var piece: Sprite2D = _add_picture(ITEMS, Vector2(0.0, -SKY), ITEM_FRAMES, COIN if i % 3 == 0 else BANKNOTE, 2)
+		# Behind him, so nobody misses his face.
+		move_child(piece, 0)
+		_money.append(piece)
 
 
-func _animate() -> void:
-	if not _is_late:
+func _process(delta: float) -> void:
+	super(delta)
+	_flash_left -= delta
+	queue_redraw()
+	if _money.is_empty():
 		return
-	_clock.visible = fmod(_time, BLINK) > BLINK * 0.3
-	for i: int in _papers.size():
-		var fall: float = fmod(_starts[i].y + _time * PAPER_SPEED * (1.0 + (i % 3) * 0.25), SKY)
-		_papers[i].position = Vector2(_starts[i].x + sin(_time * 3.0 + i) * PAPER_SWING, fall - SKY).round()
+	_rain_time += delta
+	for i: int in _money.size():
+		var way: float = _starts[i].y + _rain_time * MONEY_SPEED * (1.0 + (i % 3) * 0.25)
+		var fall: float = fmod(way, SKY) if way > 0.0 else 0.0
+		_money[i].visible = way > 0.0
+		_money[i].position = Vector2(_starts[i].x + sin(_rain_time * 3.0 + i) * MONEY_SWING, fall - SKY).round()
+
+
+## The spotlight follows him everywhere.
+func _draw() -> void:
+	var x: float = roundf(_shuvro.position.x)
+	draw_colored_polygon(PackedVector2Array([LAMP + Vector2(-4.0, 0.0), LAMP + Vector2(4.0, 0.0), Vector2(x + LIGHT_SIZE.x, 0.0), Vector2(x - LIGHT_SIZE.x, 0.0)]), LIGHT)
+	var pool := PackedVector2Array()
+	for i: int in POINTS:
+		pool.append(Vector2(x, 0.0) + Vector2.from_angle(TAU * i / POINTS) * LIGHT_SIZE)
+	draw_colored_polygon(pool, FLOOR_LIGHT)
+	if _flash_left > 0.0:
+		draw_rect(Rect2(_flash_at - Vector2(FLASH_SIZE, 1.0), Vector2(FLASH_SIZE * 2.0, 2.0)), Color.WHITE)
+		draw_rect(Rect2(_flash_at - Vector2(1.0, FLASH_SIZE), Vector2(2.0, FLASH_SIZE * 2.0)), Color.WHITE)
+		draw_rect(Rect2(_flash_at - Vector2(4.0, 4.0), Vector2(8.0, 8.0)), Color.WHITE)

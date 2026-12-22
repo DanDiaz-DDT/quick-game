@@ -8,6 +8,6 @@
 script = ExtResource("s")
 time = 360.0
 title = "SHUVRO"
-joke = "The group project is due tonight."
+joke = "THE MAIN CHARACTER"
 intro_act = ExtResource("act")
 bosses = Array[PackedScene]([ExtResource("1")])
