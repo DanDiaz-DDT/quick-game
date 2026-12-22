@@ -7,7 +7,7 @@ signal sound_wanted(sound: StringName)
 signal shake_wanted
 
 const ITEMS: Texture2D = preload("res://assets/sprites/items.png")
-const ITEM_FRAMES: int = 24
+const ITEM_FRAMES: int = 25
 ## People sheets are 4 by 4 pictures; the offset puts the feet on the floor.
 const ACTOR_FRAMES: int = 4
 const ACTOR_OFFSET: Vector2 = Vector2(0.0, -56.0)

@@ -1,6 +1,6 @@
 class_name Shot
 extends Sprite2D
-## A flying note, exam paper, snowball... Moved by ShotField.
+## A flying note, bottle, snowball... Moved by ShotField.
 
 var velocity: Vector2 = Vector2.ZERO
 var damage: float = 0.0

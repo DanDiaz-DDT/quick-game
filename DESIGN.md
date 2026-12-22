@@ -49,9 +49,9 @@ two columns was made up by Claude *(proposed)*.
 | Filippo | friend, by card | a basketball that hops from enemy to enemy and ends with a dunk | dribbles in and scores from far away |
 | Gary | friend, by card | throws memes: "Do you know that meme?", "Are you farting?", "Will you fart?", "FART FART FART FART!", "I love this meme!" (Daniel's lines). Everyone near stops to look, then it explodes. The six memes are our own drawings | covers the wall with memes |
 | Davide | friend, by card | carves through the crowd on a snowboard and leaves deep snow that slows everyone | comes down a mountain and does a 360 |
-| Nick | special enemy | shakes as a warning, then shoots past on a skateboard | none |
-| Krathing | special enemy | keeps a distance and throws exam papers | none |
-| Hannah | special enemy | stays behind the crowd and cheers with a megaphone: everyone near her runs faster | none |
+| Nick | special enemy | pulls his fist back as a warning, then punches. Shouts "SCHEISSE!" when beaten (Daniel's idea) | none |
+| Krathing | special enemy | keeps a distance and throws bottles (Daniel's idea) | none |
+| Hannah | special enemy | stays behind the crowd and cheers with a megaphone: everyone near her runs faster (Daniel left the choice open) | none |
 | Paul and Aspen | boss 1, a duo | Paul charges with a suitcase along a red line and throws suitcases; Aspen throws snowballs. Beat one and the other gets angry | they lift a barbell together: "STRONGEST COUPLE IN ERASMUS" |
 | Shuvro | boss 2 | "11:59 PM!" circles that explode on the deadline, paper fans, calls helpers for a group project | the clock reaches midnight: "WHERE IS YOUR PART?" |
 | Daniel | final boss | glitches to another place, shoots bugs and spirals, copies and pastes a crowd | types himself into the game: "IT WORKS ON MY MACHINE." |

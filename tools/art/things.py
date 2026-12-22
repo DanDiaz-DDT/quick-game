@@ -104,6 +104,11 @@ def paper(color="#ffffff"):
     return outline(p.im)
 
 
+def bottle():
+    p = Pen(6, 13); p.R(2, 0, 3, 1, C("#ffd65c")); p.R(2, 2, 3, 4, C("#3fae5a")); p.RR(0, 5, 5, 12, 1, C("#3fae5a")); p.R(0, 7, 5, 10, WHITE); p.R(2, 8, 3, 9, C("#d8463c")); p.R(1, 5, 1, 6, C("#a8f0b4"))
+    return outline(p.im)
+
+
 def snowball():
     p = Pen(8, 8); p.E(0, 0, 7, 7, WHITE); p.R(2, 6, 5, 6, C("#a8dcf5")); p.R(6, 4, 6, 5, C("#a8dcf5"))
     return outline(p.im)

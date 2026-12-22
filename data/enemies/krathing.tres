@@ -20,5 +20,5 @@ heaviness = 0.3
 xp = 6
 max_at_once = 4
 special_interval = 2.6
-throw_item = 5
+throw_item = 24
 throw_damage = 8.0

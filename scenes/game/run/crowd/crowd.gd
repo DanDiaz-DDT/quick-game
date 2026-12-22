@@ -174,6 +174,11 @@ func _walk_around(enemy: Enemy) -> void:
 			enemy.position = Vector2(circle.x, circle.y) + away.normalized() * circle.z
 
 
+## For enemies with their own way of hitting him.
+func hurt_leo(damage: float) -> void:
+	leo_touched.emit(damage)
+
+
 func _touch_leo() -> void:
 	var worst: float = 0.0
 	for enemy: Enemy in in_circle(_ctx.leo.center(), _ctx.leo.radius):

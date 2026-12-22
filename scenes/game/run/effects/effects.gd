@@ -56,6 +56,11 @@ func text(at: Vector2, message: String, color: Color) -> void:
 	_add_word(at, message, color, WORD_TIME, false)
 
 
+func last_words(enemy: Enemy) -> void:
+	if enemy.data.last_words != "":
+		text(enemy.position + Vector2(0.0, -40.0), enemy.data.last_words, PARTY)
+
+
 func damage_number(at: Vector2, amount: float) -> void:
 	if show_numbers and _number_count < MAX_NUMBERS:
 		_number_count += 1

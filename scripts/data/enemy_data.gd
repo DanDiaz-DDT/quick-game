@@ -2,7 +2,7 @@ class_name EnemyData
 extends Resource
 ## Everything that makes one kind of enemy different from another. Edit the .tres files in data/enemies.
 
-enum Behaviour { CHASE, CHARGE, THROW, CHEER }
+enum Behaviour { CHASE, PUNCH, THROW, CHEER }
 
 @export var display_name: String = ""
 @export var behaviour: Behaviour = Behaviour.CHASE
@@ -32,9 +32,12 @@ enum Behaviour { CHASE, CHARGE, THROW, CHEER }
 @export var drops_special: bool = false
 
 @export_group("Special")
-## Seconds between charges, throws or cheers.
+## Seconds between punches, throws or cheers.
 @export var special_interval: float = 3.0
 ## Number of the picture in items.png used for thrown things.
 @export var throw_item: int = 5
 @export var throw_damage: float = 8.0
+@export var punch_damage: float = 14.0
 @export var line: String = ""
+## Shouted when he or she is beaten.
+@export var last_words: String = ""

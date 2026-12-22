@@ -1,6 +1,6 @@
 class_name ThrowBrain
 extends EnemyBrain
-## Krathing: keeps a distance and throws exam papers.
+## Krathing: keeps a distance and throws bottles.
 
 const KEEP_DISTANCE: float = 92.0
 const SLACK: float = 14.0

@@ -5,7 +5,7 @@ extends FriendAttack
 
 const DECREE_SCENE: PackedScene = preload("res://scenes/game/run/friends/decree.tscn")
 const ITEMS: Texture2D = preload("res://assets/sprites/items.png")
-const ITEM_FRAMES: int = 24
+const ITEM_FRAMES: int = 25
 const GUARD_FRAME: int = 21
 const ORDERS: Array[String] = ["PUSSY POWER!", "GIVE ME SWEETS!"]
 const SPIN: float = 2.4

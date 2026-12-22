@@ -16,8 +16,8 @@ func steer(enemy: Enemy, to_leo: Vector2, _delta: float) -> Vector2:
 
 static func for_data(data: EnemyData, context: RunContext) -> EnemyBrain:
 	match data.behaviour:
-		EnemyData.Behaviour.CHARGE:
-			return ChargeBrain.new(context)
+		EnemyData.Behaviour.PUNCH:
+			return PunchBrain.new(context)
 		EnemyData.Behaviour.THROW:
 			return ThrowBrain.new(context)
 		EnemyData.Behaviour.CHEER:

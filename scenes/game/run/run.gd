@@ -243,6 +243,7 @@ func _on_enemy_died(enemy: Enemy) -> void:
 	_chaos.count_kill(summary.kills)
 	_pickups.drop_from(enemy)
 	_ctx.effects.puff(enemy.center(), enemy.data.puff_color)
+	_ctx.effects.last_words(enemy)
 	_ctx.sounds.play(&"boom" if enemy.is_boss else KILL_XP_SOUND)
 	if enemy.is_boss:
 		_camera.shake(1.0)

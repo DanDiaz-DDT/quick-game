@@ -5,5 +5,5 @@
 
 [node name="Shot" type="Sprite2D"]
 texture = ExtResource("2")
-hframes = 24
+hframes = 25
 script = ExtResource("1")

@@ -11,8 +11,8 @@ MATI = dict(skin="#f6c9a6", hair="#4a2f22", hair2="#7a5238", style="sidecap", ha
 FILIPPO = dict(skin="#f3bd94", hair="#3a261b", hair2="#6b4833", style="curly", top="#2b2a38", top2="#1b1a26", accent="#b9b6c4", wear="hooded_puffer", legs="#3d4a70", prop="ball")
 GARY = dict(skin="#f3c4a2", hair="#17131f", hair2="#3d3752", style="bangs", top="#2a2433", top2="#17131f", accent="#8a83a8", wear="tee", legs="#3a3448", lips="#8a3a4a", liner=True, hoops=True, prop="meme")
 DAVIDE = dict(skin="#f6c6a2", hair="#8a5f3c", hair2="#b98a5c", style="crop", top="#24222e", top2="#17151f", accent="#3355a8", wear="open_jacket", legs="#ff7a1f", beard="#c08758", goggles=True, prop=None)
-NICK = dict(skin="#f3bd98", hair="#6b452c", hair2="#93683f", style="tallbeanie", hat="#23202c", top="#f4f1ea", top2="#cfc9c0", accent="#ffd65c", wear="tee", legs="#5c6448", beard="#b87a4c", paint=True, angry=True, prop="board")
-KRATHING = dict(skin="#dfa070", hair="#17131a", hair2="#3f3845", style="spiky", top="#f4f1ea", top2="#cfc9c0", accent="#c9b3ff", wear="towel", legs="#dfa070", barefoot=True, goatee=True, tongue=True, angry=True, prop="papers")
+NICK = dict(skin="#f3bd98", hair="#6b452c", hair2="#93683f", style="tallbeanie", hat="#23202c", top="#f4f1ea", top2="#cfc9c0", accent="#ffd65c", wear="tee", legs="#5c6448", beard="#b87a4c", paint=True, angry=True, prop=None)
+KRATHING = dict(skin="#dfa070", hair="#17131a", hair2="#3f3845", style="spiky", top="#f4f1ea", top2="#cfc9c0", accent="#c9b3ff", wear="towel", legs="#dfa070", barefoot=True, goatee=True, tongue=True, angry=True, prop="bottle")
 HANNAH = dict(skin="#f8cdb0", hair="#b08348", hair2="#dcb673", style="waves", top="#a9c4ea", top2="#7f9fcd", accent="#3a2f6e", wear="shirt_tie", legs="#2a2736", lips="#d9707a", angry=True, prop="megaphone")
 PAUL = dict(hair="#6e4a2c", hair2="#93683f", style="short", top="#3d8f6a", top2="#2a694c", accent="#ffe08a", wear="jacket", legs="#6a5a48", sunglasses=True, angry=True, prop="suitcase")
 ASPEN = dict(hair="#e8d8a8", hair2="#fff3cc", style="pompom", hat="#59b8e8", top="#a8dcf5", top2="#6fb4d8", accent="#ffffff", wear="puffer", legs="#3f5a86", angry=True, prop="snowball")
@@ -233,13 +233,8 @@ def _prop(p, s):
         o = C("#f08c3a"); k = C("#7a3a1a"); p.E(23, 33, 33, 43, o); p.R(28, 33, 28, 43, k); p.R(23, 38, 33, 38, k); p.R(25, 35, 26, 36, C("#ffc87a"))
     elif prop == "meme":
         p.R(23, 25, 35, 37, WHITE); p.R(24, 26, 34, 36, C("#59d0ff")); p.E(26, 29, 32, 35, C("#ffd65c")); p.R(27, 31, 31, 31, INK); p.R(28, 33, 30, 33, INK)
-    elif prop == "board":
-        p.R(7, 43, 26, 44, C("#d8463c")); p.R(9, 45, 11, 46, WHITE); p.R(22, 45, 24, 46, WHITE)
-    elif prop == "papers":
-        p.R(25, 27, 32, 36, WHITE)
-        for y in (29, 31, 33):
-            p.R(27, y, 30, y, C("#8a83a8"))
-        p.R(27, 34, 28, 35, C("#d8463c"))
+    elif prop == "bottle":
+        g = C("#3fae5a"); p.R(28, 20, 29, 21, C("#ffd65c")); p.R(28, 22, 29, 26, g); p.RR(26, 26, 31, 37, 1, g); p.R(26, 29, 31, 34, WHITE); p.R(28, 31, 29, 32, C("#d8463c")); p.R(27, 26, 27, 28, C("#a8f0b4"))
     elif prop == "megaphone":
         p.P([(24, 29), (34, 23), (34, 38), (24, 33)], C("#ffe08a")); p.R(34, 23, 35, 37, C("#d8463c"))
     elif prop == "suitcase":
@@ -260,11 +255,18 @@ def person(spec, frame=0, scale=1):
     _top(p, spec)
     _head(p, spec)
     if spec["prop"]:
-        if spec["prop"] == "board":
-            p.oy = 10
         _prop(p, spec)
     im = outline(p.im)
     return outline(im) if scale > 1 else im
+
+
+def fist(spec):
+    """An arm stretched out for a punch, pointing right."""
+    p = Pen(20, 12, 1, 1, 1)
+    p.R(0, 3, 5, 7, C(spec["top"])); p.R(5, 3, 5, 7, C(spec["top2"])); p.R(6, 3, 10, 6, _skin(spec)); p.RR(10, 1, 17, 9, 2, _skin(spec))
+    for y in (3, 5, 7):
+        p.R(15, y, 17, y, _shade(spec))
+    return outline(p.im)
 
 
 def head_icon(spec):

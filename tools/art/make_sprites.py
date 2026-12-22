@@ -17,7 +17,7 @@ BOSSES = [pe.PAUL, pe.ASPEN, pe.SHUVRO, pe.DANIEL]
 CROWD = [("tortellino", 1), ("spinach", 1), ("mortadella", 1), ("giant", 2)]
 ITEMS = [th.note("#ff5da2"), th.note("#59d0ff"), th.note("#ffe08a"), th.heart(), th.ball(), th.paper(), th.snowball(), th.suitcase(),
          th.bug(), th.gem("#59d0ff", "#d8f6ff"), th.gem("#7ee06a", "#dcffd2", 3), th.gem("#ff7ad0", "#ffdcf3", 4), th.espresso(), th.pick(), th.star(), th.star("#ff5da2"),
-         th.big_note("#ff5da2"), th.big_note("#59d0ff"), th.big_note("#ffe08a"), th.spritz(), th.amp_item(), th.guard(), th.snowflake(), th.whistle()]
+         th.big_note("#ff5da2"), th.big_note("#59d0ff"), th.big_note("#ffe08a"), th.spritz(), th.amp_item(), th.guard(), th.snowflake(), th.whistle(), th.bottle()]
 MEMES = ["cool", "pigeon", "cat", "strong", "coffee", "pizza"]
 # Double-size friends for their introductions.
 FRIENDS = [pe.MATI, {**pe.FILIPPO, "prop": None}, pe.GARY, pe.DAVIDE]
@@ -103,7 +103,7 @@ def build():
         "bosses": sheet([[pe.person(s, f, 2) for f in frames] for s in BOSSES], 96, 120, 116, .55),
         "friends_big": sheet([[pe.person(s, f, 2) for f in frames] for s in FRIENDS], 96, 120, 116, .55),
         "memes": grid([th.meme(k) for k in MEMES], th.MEME_CELL), "decree": decree(), "stamp": th.stamp(), "snowboard": th.snowboard(), "snowboard_big": th.snowboard(2),
-        "ball_big": th.ball(2), "balcony": th.balcony(), "flag": strip([th.flag(0), th.flag(1)]), "hoop": th.hoop(), "barbell": th.barbell(),
+        "ball_big": th.ball(2), "balcony": th.balcony(), "flag": strip([th.flag(0), th.flag(1)]), "hoop": th.hoop(), "barbell": th.barbell(), "fist": pe.fist(pe.NICK),
         "crowd": sheet([[th.food(k, f, s) for f in frames] for k, s in CROWD], 48, 44, 41, .8),
         "items": grid(ITEMS, 16), "icons": grid(ICONS, 28),
         "floor": th.floor_tile(), "portico": th.portico(3), "portico_long": th.portico(5), "lamp": th.lamp(), "fountain": th.fountain(), "table": th.table(),

@@ -75,6 +75,22 @@ func test_lost_gems_never_swallow_xp() -> void:
 	assert_eq(close, 1)
 
 
+func test_nick_punches_leo_and_swears_when_beaten() -> void:
+	_run.start(RunOptions.new())
+	_leo().invincible = true
+	var nick: EnemyData = load("res://data/enemies/nick.tres")
+	watch_signals(_crowd())
+	(_run.get_node("World/Leo/Guitar") as Guitar).set_physics_process(false)
+	var enemy: Enemy = _crowd().spawn(nick, Vector2(28.0, 0.0), 1000.0)
+	await wait_physics_frames(70)
+	assert_signal_emitted_with_parameters(_crowd(), "leo_touched", [nick.punch_damage], 0)
+	_kill(enemy)
+	var effects: Effects = _run._ctx.effects
+	assert_true(effects._words.any(func(word: Effects.Word) -> bool: return word.text == nick.last_words))
+	await wait_physics_frames(3)
+	assert_false(enemy.alive)
+
+
 func test_leo_goes_down() -> void:
 	_run.ending_delay = 0.05
 	watch_signals(_run)
