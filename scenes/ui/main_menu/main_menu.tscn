@@ -45,34 +45,34 @@ unique_name_in_owner = true
 [node name="Tall" type="Sprite2D" parent="Stage"]
 position = Vector2(-70, 0)
 texture = ExtResource("tower_tall")
-offset = Vector2(0, -76)
+offset = Vector2(0, -82)
 
 [node name="Short" type="Sprite2D" parent="Stage"]
 position = Vector2(-34, 0)
 texture = ExtResource("tower_short")
-offset = Vector2(0, -43)
+offset = Vector2(0, -52)
 
 [node name="PorticoLeft" type="Sprite2D" parent="Stage"]
 position = Vector2(-196, 0)
 texture = ExtResource("portico_long")
-offset = Vector2(0, -37)
+offset = Vector2(0, -42)
 
 [node name="PorticoRight" type="Sprite2D" parent="Stage"]
 position = Vector2(90, 0)
 texture = ExtResource("portico_long")
-offset = Vector2(0, -37)
+offset = Vector2(0, -42)
 
 [node name="PorticoFar" type="Sprite2D" parent="Stage"]
 position = Vector2(268, 0)
 texture = ExtResource("portico_long")
-offset = Vector2(0, -37)
+offset = Vector2(0, -42)
 
 [node name="Floor" type="Sprite2D" parent="Stage"]
 texture_repeat = 2
 position = Vector2(0, 40)
 texture = ExtResource("floor")
 region_enabled = true
-region_rect = Rect2(0, 0, 1344, 80)
+region_rect = Rect2(0, 8, 1344, 80)
 
 [node name="GlowLeft" type="Sprite2D" parent="Stage"]
 position = Vector2(-78, 6)
@@ -94,33 +94,33 @@ position = Vector2(78, 6)
 texture = ExtResource("lamp")
 offset = Vector2(0, -23)
 
-[node name="Tortellino" type="Sprite2D" parent="Stage"]
+[node name="Pigeon" type="Sprite2D" parent="Stage"]
 position = Vector2(-180, 16)
 texture = ExtResource("crowd")
-offset = Vector2(0, -19)
+offset = Vector2(0, -27)
 hframes = 4
-vframes = 4
+vframes = 9
 frame = 0
 script = ExtResource("walk")
 speed = 24.0
 
-[node name="Spinach" type="Sprite2D" parent="Stage"]
+[node name="Diver" type="Sprite2D" parent="Stage"]
 position = Vector2(60, 20)
 texture = ExtResource("crowd")
-offset = Vector2(0, -19)
+offset = Vector2(0, -27)
 hframes = 4
-vframes = 4
+vframes = 9
 frame = 4
 script = ExtResource("walk")
 speed = 33.0
 
-[node name="Mortadella" type="Sprite2D" parent="Stage"]
+[node name="Cake" type="Sprite2D" parent="Stage"]
 position = Vector2(200, 14)
 texture = ExtResource("crowd")
-offset = Vector2(0, -19)
+offset = Vector2(0, -27)
 hframes = 4
-vframes = 4
-frame = 8
+vframes = 9
+frame = 32
 script = ExtResource("walk")
 speed = 18.0
 
@@ -131,13 +131,13 @@ offset = Vector2(0, -27)
 hframes = 4
 vframes = 12
 
-[node name="Late" type="Sprite2D" parent="Stage"]
+[node name="Bun" type="Sprite2D" parent="Stage"]
 position = Vector2(-60, 52)
 texture = ExtResource("crowd")
-offset = Vector2(0, -19)
+offset = Vector2(0, -27)
 hframes = 4
-vframes = 4
-frame = 0
+vframes = 9
+frame = 20
 script = ExtResource("walk")
 speed = 38.0
 

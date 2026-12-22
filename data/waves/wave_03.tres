@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="WavePhase" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="WavePhase" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/wave_phase.gd" id="s"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="k"]
-[ext_resource type="Resource" path="res://data/enemies/tortellino.tres" id="1"]
-[ext_resource type="Resource" path="res://data/enemies/spinach_tortellino.tres" id="2"]
-[ext_resource type="Resource" path="res://data/enemies/mortadella.tres" id="3"]
+[ext_resource type="Resource" path="res://data/enemies/pigeon.tres" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/diver.tres" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/bread_thief.tres" id="3"]
 
 [resource]
 script = ExtResource("s")

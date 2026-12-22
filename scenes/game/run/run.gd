@@ -1,6 +1,6 @@
 class_name Run
 extends Node2D
-## One complete run, from the first tortellino to the last boss. This script only connects the
+## One complete run, from the first pigeon to the last boss. This script only connects the
 ## parts: they report with signals, and it tells the others what to do.
 
 signal finished(summary: RunSummary)

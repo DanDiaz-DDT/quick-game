@@ -1,13 +1,16 @@
-[gd_resource type="Resource" script_class="WavePhase" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="WavePhase" load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/wave_phase.gd" id="s"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="k"]
-[ext_resource type="Resource" path="res://data/enemies/tortellino.tres" id="1"]
-[ext_resource type="Resource" path="res://data/enemies/spinach_tortellino.tres" id="2"]
-[ext_resource type="Resource" path="res://data/enemies/mortadella.tres" id="3"]
+[ext_resource type="Resource" path="res://data/enemies/pigeon.tres" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/diver.tres" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/bread_thief.tres" id="3"]
 [ext_resource type="Resource" path="res://data/enemies/nick.tres" id="4"]
 [ext_resource type="Resource" path="res://data/enemies/krathing.tres" id="5"]
 [ext_resource type="Resource" path="res://data/enemies/hannah.tres" id="6"]
+[ext_resource type="Resource" path="res://data/enemies/kanelbulle.tres" id="7"]
+[ext_resource type="Resource" path="res://data/enemies/chokladboll.tres" id="8"]
+[ext_resource type="Resource" path="res://data/enemies/semla.tres" id="9"]
 
 [resource]
 script = ExtResource("s")
@@ -15,5 +18,5 @@ start_time = 225.0
 spawn_interval = 0.4
 group_size = 8
 max_alive = 130
-kinds = Array[ExtResource("k")]([ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])
-weights = PackedFloat32Array(1, 0.7, 0.7, 0.06, 0.06, 0.05)
+kinds = Array[ExtResource("k")]([ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9")])
+weights = PackedFloat32Array(0.5, 0.35, 0.35, 0.06, 0.06, 0.05, 0.5, 0.35, 0.35)

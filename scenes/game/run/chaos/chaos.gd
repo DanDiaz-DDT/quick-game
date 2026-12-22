@@ -1,6 +1,6 @@
 class_name Chaos
 extends Node
-## Makes the run sillier over time: tortellini rain, stampedes, giant food, big words, a disco
+## Makes the run sillier over time: pigeon rain, stampedes, giants, big words, a disco
 ## floor, and applause when Leo has popped a lot of them.
 
 signal word_wanted(word: String)
@@ -23,11 +23,8 @@ const RAIN_DISTANCE: float = 150.0
 ## Time at which everything is at its most insane.
 @export var full_time: float = 540.0
 @export var disco_from: float = 240.0
-@export var tortellino: EnemyData
-@export var runner: EnemyData
-@export var giants: Array[EnemyData] = []
-@export var rain_words: PackedStringArray = PackedStringArray()
-@export var giant_words: PackedStringArray = PackedStringArray()
+## Pigeons from the start, fika later.
+@export var themes: Array[ChaosTheme] = []
 @export var silly_words: PackedStringArray = PackedStringArray()
 @export var stampede_words: PackedStringArray = PackedStringArray()
 @export var milestone_words: PackedStringArray = PackedStringArray()
@@ -55,15 +52,21 @@ func advance(delta: float, time: float, health_scale: float, boss_here: bool) ->
 	if _left > 0.0 or boss_here:
 		return
 	_left = lerpf(slow_gap, fast_gap, intensity(time))
+	var theme: ChaosTheme = pick_theme(time)
 	var roll: float = randf()
 	if roll < 0.35:
-		_rain(health_scale)
+		_rain(theme, health_scale)
 	elif roll < 0.65:
-		_stampede(health_scale)
+		_stampede(theme, health_scale)
 	elif roll < 0.7 + 0.25 * intensity(time):
-		_giant(health_scale)
+		_giant(theme, health_scale)
 	else:
 		_say(silly_words)
+
+
+## One of the groups that have already arrived by this time.
+func pick_theme(time: float) -> ChaosTheme:
+	return themes.filter(func(theme: ChaosTheme) -> bool: return theme.start_time <= time).pick_random()
 
 
 ## Tells the player now and then how many are already gone.
@@ -72,29 +75,29 @@ func count_kill(kills: int) -> void:
 		word_wanted.emit("%d! %s" % [kills, milestone_words[randi() % milestone_words.size()]])
 
 
-func _rain(health_scale: float) -> void:
-	_say(rain_words)
+func _rain(theme: ChaosTheme, health_scale: float) -> void:
+	_say(theme.rain_words)
 	for i: int in RAIN_COUNT:
 		var distance: float = RAIN_DISTANCE + (i % RAIN_CIRCLES) * RAIN_CIRCLE_GAP
 		var at: Vector2 = _ctx.leo.position + Vector2.from_angle(TAU * i / RAIN_COUNT) * distance
-		_ctx.crowd.spawn(tortellino, at, health_scale)
-		_ctx.effects.puff(at, tortellino.puff_color)
+		_ctx.crowd.spawn(theme.rain, at, health_scale)
+		_ctx.effects.puff(at, theme.rain.puff_color)
 
 
 ## A whole block of fast ones comes running from one side.
-func _stampede(health_scale: float) -> void:
+func _stampede(theme: ChaosTheme, health_scale: float) -> void:
 	_say(stampede_words)
 	var side: float = 1.0 if randf() < 0.5 else -1.0
 	for column: int in STAMPEDE_SIZE.x:
 		for line: int in STAMPEDE_SIZE.y:
 			var spot := Vector2(side * (STAMPEDE_DISTANCE + column * STAMPEDE_GAP), (line - STAMPEDE_SIZE.y * 0.5) * STAMPEDE_GAP)
-			_ctx.crowd.spawn(runner, _ctx.leo.position + spot, health_scale).boost(STAMPEDE_TIME)
+			_ctx.crowd.spawn(theme.runner, _ctx.leo.position + spot, health_scale).boost(STAMPEDE_TIME)
 
 
-func _giant(health_scale: float) -> void:
-	_say(giant_words)
+func _giant(theme: ChaosTheme, health_scale: float) -> void:
+	_say(theme.giant_words)
 	var side: float = 1.0 if randf() < 0.5 else -1.0
-	var giant: EnemyData = giants.pick_random()
+	var giant: EnemyData = theme.giants.pick_random()
 	_ctx.crowd.spawn(giant, _ctx.leo.position + Vector2(side * RAIN_DISTANCE, -30.0), health_scale)
 
 

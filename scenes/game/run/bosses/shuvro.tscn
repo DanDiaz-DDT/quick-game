@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://scenes/game/run/bosses/circle_attack.gd" id="circle_attack"]
 [ext_resource type="Script" path="res://scenes/game/run/bosses/shoot_attack.gd" id="shoot_attack"]
 [ext_resource type="Script" path="res://scenes/game/run/bosses/summon_attack.gd" id="summon_attack"]
-[ext_resource type="Resource" path="res://data/enemies/bodyguard.tres" id="bodyguard"]
+[ext_resource type="Resource" path="res://data/enemies/security_pigeon.tres" id="bodyguard"]
 
 [node name="Shuvro" type="Sprite2D"]
 script = ExtResource("boss")

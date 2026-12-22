@@ -1,7 +1,7 @@
 class_name SoundBoard
 extends Node
 ## Plays short sounds from a small pool. The same sound can't repeat faster than min_gap,
-## or a hundred popping tortellini would turn into noise.
+## or a hundred popping pigeons would turn into noise.
 
 const SOUNDS: Dictionary[StringName, AudioStream] = {
 	&"note_1": preload("res://assets/audio/note_1.wav"),

@@ -1,6 +1,6 @@
 class_name MenuWalker
 extends Sprite2D
-## A tortellino that walks across the title screen, again and again.
+## A pigeon or a cinnamon bun that walks across the title screen, again and again.
 
 const FRAME_TIME: float = 0.15
 const FRAMES_PER_ROW: int = 4

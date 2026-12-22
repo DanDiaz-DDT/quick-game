@@ -1,4 +1,4 @@
-"""Food enemies, items, buildings and card icons."""
+"""Items, lamps, café things and card icons."""
 import math
 import random
 
@@ -7,39 +7,6 @@ from PIL import ImageDraw
 from pixel import C, INK, Pen, new, outline
 
 WHITE = C("#ffffff")
-FLOOR = ("#4b3a5c", "#574569", "#61507a")
-WALL, WALL2, ARCH, STONE = C("#a8483a"), C("#7d3340"), C("#221534"), C("#61507a")
-
-
-def food(kind, frame=0, scale=1):
-    bob = 1 if frame in (1, 3) else 0
-    p = Pen(20, 19, scale, 0, 1 - bob)
-    lift = {1: (2, 0), 3: (0, 2)}.get(frame, (0, 0))
-    p.oy = 1
-    for x, up in ((6, lift[0]), (12, lift[1])):
-        p.R(x, 13, x, 16 - up, INK); p.R(x - 1, 16 - up, x, 16 - up, INK)
-    p.oy = 1 - bob
-    if kind in ("tortellino", "spinach", "bodyguard"):
-        a, b = (C("#ffd65c"), C("#b8641e")) if kind != "spinach" else (C("#9ed85c"), C("#4f7f2a"))
-        hi = C("#fff0a8") if kind != "spinach" else C("#d2f29a")
-        p.E(5, 0, 14, 8, a); p.E(0, 4, 19, 14, a); p.L(6, 5, 13, 5, b); p.R(3, 7, 4, 7, hi); p.R(8, 1, 10, 1, hi)
-    else:
-        p.E(2, 0, 17, 14, C("#f28fa8")); p.R(5, 2, 7, 2, C("#ffc2cf"))
-        for x, y in ((5, 4), (12, 2), (14, 10), (4, 9)):
-            p.R(x, y, x + 1, y + 1, WHITE)
-        if kind == "giant":
-            for x, y in ((9, 2), (15, 6), (8, 12)):
-                p.R(x, y, x, y, C("#8fcf6a"))
-    for x in (6, 12):
-        p.R(x, 8, x + 1, 9, INK)
-    if kind == "bodyguard":
-        # A black suit, sunglasses and no sense of humour.
-        p.P([(1, 10), (19, 10), (17, 15), (3, 15)], C("#23202e")); p.P([(8, 10), (12, 10), (10, 14)], WHITE); p.R(9, 11, 10, 13, C("#d8463c"))
-        p.R(4, 6, 8, 8, INK); p.R(11, 6, 15, 8, INK); p.R(3, 6, 16, 6, INK); p.R(5, 7, 5, 7, C("#8a83a8")); p.R(12, 7, 12, 7, C("#8a83a8")); p.R(18, 7, 18, 9, WHITE)
-        return outline(outline(p.im))
-    p.L(4, 6, 7, 7, INK); p.L(15, 6, 12, 7, INK); p.L(8, 12, 11, 12, INK)
-    im = outline(p.im)
-    return outline(im) if scale > 1 else im
 
 
 def note(color):
@@ -207,51 +174,8 @@ def hoop():
 
 
 # ---------- places ----------
-def floor_tile():
-    w, h = 112, 64
-    im = new(w, h, C(FLOOR[0])); d = ImageDraw.Draw(im); r = random.Random(11)
-    for j in range(4):
-        for i in range(-1, 4):
-            x = i * 28 + (14 if j % 2 else 0)
-            c = C(FLOOR[2] if (i * 5 + j * 3) % 7 == 0 else FLOOR[1])
-            for xx in (x, x + w if x < 0 else x):
-                d.rectangle((xx, j * 16, xx + 26, j * 16 + 14), fill=c)
-                if (i + j) % 3 == 0:
-                    d.point((xx + r.randrange(4, 22), j * 16 + r.randrange(3, 12)), fill=C(FLOOR[0]))
-    return im
-
-
-def portico(arches=3):
-    n = 34; w, h = arches * n + 6, 74
-    im = new(w, h, WALL); d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, w, 5), fill=WALL2); d.rectangle((0, 6, w, 6), fill=C("#c9694f")); d.rectangle((0, h - 3, w, h), fill=WALL2)
-    for i in range(arches):
-        x = 5 + i * n
-        d.ellipse((x, 26, x + 27, 53), fill=ARCH); d.rectangle((x, 39, x + 27, h - 4), fill=ARCH)
-        d.arc((x - 1, 25, x + 28, 54), 180, 360, fill=C("#c9694f"))
-        d.rectangle((x + 9, 10, x + 18, 20), fill=C("#4f7f6a")); d.rectangle((x + 13, 10, x + 14, 20), fill=ARCH); d.rectangle((x + 8, 21, x + 19, 21), fill=C("#c9c2d4"))
-        if i % 2 == 0:
-            d.rectangle((x + 10, 11, x + 12, 19), fill=C("#ffe08a")); d.rectangle((x + 15, 11, x + 17, 19), fill=C("#ffe08a"))
-    for i in range(arches + 1):
-        x = i * n
-        d.rectangle((x, 38, x + 4, h - 1), fill=C("#c9a58f")); d.rectangle((x + 4, 38, x + 4, h - 1), fill=C("#96705f")); d.rectangle((x - 1, 36, x + 5, 38), fill=C("#e0c3ad")); d.rectangle((x - 1, h - 4, x + 5, h), fill=C("#e0c3ad"))
-    return outline(im)
-
-
 def lamp():
     p = Pen(13, 46); g = C("#3b2d52"); p.R(6, 12, 7, 43, g); p.R(4, 43, 9, 45, g); p.R(3, 11, 10, 12, g); p.R(3, 3, 10, 10, C("#ffe9a0")); p.R(5, 5, 8, 8, WHITE); p.R(2, 1, 11, 2, g); p.R(5, 0, 8, 0, g)
-    return outline(p.im)
-
-
-def fountain():
-    p = Pen(74, 78); s, s2, w, b = C("#b3acc2"), C("#8a83a0"), C("#4fb4d8"), C("#5f8a72")
-    p.E(0, 46, 73, 77, s2); p.E(0, 43, 73, 73, s); p.E(6, 47, 67, 69, w); p.E(14, 50, 40, 58, C("#7fd3ee"))
-    p.R(26, 34, 47, 59, s); p.R(26, 34, 29, 59, WHITE); p.R(23, 57, 50, 61, s2); p.R(24, 31, 49, 34, s2)
-    # Neptune, arm out, trident in hand
-    p.R(32, 22, 35, 31, b); p.R(38, 22, 41, 31, b); p.R(31, 10, 42, 22, b); p.RR(32, 1, 41, 10, 2, b); p.R(33, 6, 40, 9, C("#476a57")); p.R(43, 11, 52, 13, b); p.R(27, 11, 30, 20, b)
-    p.R(53, 0, 53, 31, C("#8fb8a0")); p.R(50, 0, 50, 5, C("#8fb8a0")); p.R(56, 0, 56, 5, C("#8fb8a0")); p.R(50, 5, 56, 5, C("#8fb8a0")); p.R(34, 4, 34, 4, INK); p.R(38, 4, 38, 4, INK)
-    for x in (18, 54):
-        p.R(x, 40, x + 1, 52, C("#c5eefa"))
     return outline(p.im)
 
 
@@ -261,24 +185,6 @@ def table():
         p.R(x, 6, x + 7, 9, wd); p.R(x, 10, x, 18, wd); p.R(x + 7, 10, x + 7, 18, wd); p.R(x if x == 0 else x + 6, 0, (x if x == 0 else x + 6) + 1, 9, wd)
     p.R(18, 13, 19, 23, C("#c9c2d4")); p.R(14, 23, 23, 24, C("#c9c2d4")); p.E(8, 5, 29, 15, C("#e9e4f0")); p.E(10, 6, 27, 13, C("#d8463c"))
     p.R(13, 5, 15, 9, C("#ff9a3c")); p.R(13, 4, 15, 4, WHITE); p.R(21, 6, 24, 9, WHITE); p.R(22, 6, 23, 6, C("#6c3f24"))
-    return outline(p.im)
-
-
-def tower(h, w, lean=0):
-    p = Pen(w + 14, h + 4); r, r2 = C("#a8583e"), C("#85412f")
-    for y in range(h):
-        x = 6 + round(lean * (h - y) / h)
-        p.R(x, y + 2, x + w, y + 2, r); p.R(x + w - 2, y + 2, x + w, y + 2, r2)
-        if y % 5 == 0:
-            p.R(x + 2 + (y * 7) % max(w - 6, 1), y + 2, x + 3 + (y * 7) % max(w - 6, 1), y + 2, r2)
-    x = 6 + lean
-    for i in range(0, w + 3, 4):
-        p.R(x - 1 + i, 0, x + i, 3, r2)
-    p.R(x - 1, 3, x + w + 1, 6, r2)
-    for y in range(16, h - 20, 20):
-        xx = 6 + round(lean * (h - y) / h) + w // 2
-        p.R(xx, y, xx + 1, y + 4, INK)
-    p.R(6 + w // 2 - 2, h - 9, 6 + w // 2 + 3, h + 1, ARCH)
     return outline(p.im)
 
 

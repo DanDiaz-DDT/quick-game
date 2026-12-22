@@ -3,6 +3,8 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import buildings as bu  # noqa: E402
+import crowd as cr  # noqa: E402
 import people as pe  # noqa: E402
 import things as th  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
@@ -14,7 +16,6 @@ SHADOW = (20, 10, 35, 110)
 # Row order here is the row number used by the game's .tres files.
 PEOPLE = [pe.LEO, pe.MATI, pe.FILIPPO, pe.GARY, pe.DAVIDE, pe.NICK, pe.KRATHING, pe.HANNAH, pe.PAUL, pe.ASPEN, pe.SHUVRO, pe.DANIEL]
 BOSSES = [pe.PAUL, pe.ASPEN, pe.SHUVRO, pe.DANIEL]
-CROWD = [("tortellino", 1), ("spinach", 1), ("mortadella", 1), ("giant", 2), ("bodyguard", 2)]
 ITEMS = [th.note("#ff5da2"), th.note("#59d0ff"), th.note("#ffe08a"), th.heart(), th.ball(), th.banknote(), th.choir_note("#ffffff", "#e0384c"), th.choir_note("#f0d8ff", "#9a3cf0"),
          th.bug(), th.gem("#59d0ff", "#d8f6ff"), th.gem("#7ee06a", "#dcffd2", 3), th.gem("#ff7ad0", "#ffdcf3", 4), th.espresso(), th.pick(), th.star(), th.star("#ff5da2"),
          th.big_note("#ff5da2"), th.big_note("#59d0ff"), th.big_note("#ffe08a"), th.spritz(), th.amp_item(), th.guard(), th.coin(), th.whistle(), th.bottle()]
@@ -104,10 +105,11 @@ def build():
         "friends_big": sheet([[pe.person(s, f, 2) for f in frames] for s in FRIENDS], 96, 120, 116, .55),
         "memes": grid([th.meme(k) for k in MEMES], th.MEME_CELL), "decree": decree(), "stamp": th.stamp(), "snowboard": th.snowboard(), "snowboard_big": th.snowboard(2),
         "ball_big": th.ball(2), "balcony": th.balcony(), "flag": strip([th.flag(0), th.flag(1)]), "hoop": th.hoop(), "fist": pe.fist(pe.NICK),
-        "crowd": sheet([[th.food(k, f, s) for f in frames] for k, s in CROWD], 48, 44, 41, .8),
+        "crowd": sheet([[make(size, f) for f in frames] for make, size in cr.KINDS], cr.CELL_W, cr.CELL_H, cr.FOOT, .8),
         "items": grid(ITEMS, 16), "icons": grid(ICONS, 28),
-        "floor": th.floor_tile(), "portico": th.portico(3), "portico_long": th.portico(5), "lamp": th.lamp(), "fountain": th.fountain(), "table": th.table(),
-        "tower_tall": th.tower(150, 26, 4), "tower_short": th.tower(84, 28, -7), "plant": th.plant(), "cake": th.cake(), "cake_out": th.cake(False), "moon": th.moon(),
+        "floor": bu.floor_tile(), "portico": bu.arcade(3, "#b0583f", 2), "portico_long": bu.arcade(5, "#cf8a4a", 3), "palace": bu.arcade(4, "#a8503c", 3, 26, merlons=True, clock=True),
+        "cathedral": bu.cathedral(), "fountain": bu.neptune(), "lamp": th.lamp(), "table": th.table(),
+        "tower_tall": bu.tower(156, 24, 3, 4), "tower_short": bu.tower(96, 26, -9, 8, "#a55f3e", 3), "plant": th.plant(), "cake": th.cake(), "cake_out": th.cake(False), "moon": th.moon(),
         "glow_lamp": th.glow(44), "glow_leo": th.glow(64, "#ffc478", ((1.0, 14), (0.74, 16), (0.5, 16))),
     }
 

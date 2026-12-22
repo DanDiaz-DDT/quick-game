@@ -3,7 +3,7 @@ extends Sprite2D
 ## An endless stone floor: one repeating picture that jumps along with Leo in whole tiles,
 ## so you never see it move. Late in the run it slowly turns into a disco floor.
 
-const TILE: Vector2 = Vector2(112.0, 64.0)
+const TILE: Vector2 = Vector2(112.0, 128.0)
 const COVER: Vector2 = Vector2(1344.0, 1024.0)
 const HUE_SPEED: float = 0.07
 const DISCO_SATURATION: float = 0.55

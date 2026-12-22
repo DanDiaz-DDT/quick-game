@@ -24,7 +24,7 @@ the party.
 - **Power-ups:** lying on the floor now and then. Spritz (everyone plays more than twice as fast and
   nothing hurts Leo for 7 seconds), amp (one wave that hits the whole screen), espresso (health),
   golden pick (all XP). Giants always drop one.
-- **Chaos:** tortellini rain, stampedes, giants, big silly words, a disco floor. More often every minute.
+- **Chaos:** pigeon and cinnamon bun rain, stampedes, giants, big silly words, a disco floor. More often every minute.
 - **Cards:** better guitar, friends joining or getting stronger, and a few silly items (espresso,
   climbing chalk). Friends take the place of extra weapons.
 - **Introductions:** the first time a friend joins, and before every boss, the game stops for a little
@@ -52,9 +52,10 @@ two columns was made up by Claude *(proposed)*.
 | Krathing | special enemy | keeps a distance and throws bottles (Daniel's idea) | none |
 | Hannah | special enemy | stays behind the crowd and cheers with a megaphone: everyone near her runs faster (Daniel left the choice open) | none |
 | Paul and Aspen | boss 1, a duo from the choir (Daniel's idea); Paul is French, Aspen Swedish | they sing: streams, chords and rings of notes, a duet together, and Aspen taps her cane so circles explode around Leo. Beat one and the other shouts "NON, MON AMOUR!" / "NEJ! MY LOVE!" and gets angry | "BONJOUR!", "HEJ!" and a duet: "BEST COUPLE IN ERASMUS" (they are not a couple, that is the joke) |
-| Shuvro | boss 2 | rich, and the main character (Daniel's idea): spotlights that explode, banknotes, tortellini bodyguards ("SECURITY!"), a storm of coins when angry ("DO YOU KNOW WHO I AM?!") | walks in under a spotlight while cameras flash: "NICE GAME." "I'LL BUY IT." |
+| Shuvro | boss 2 | rich, and the main character (Daniel's idea): spotlights that explode, banknotes, pigeon bodyguards in suits ("SECURITY!"), a storm of coins when angry ("DO YOU KNOW WHO I AM?!") | walks in under a spotlight while cameras flash: "NICE GAME." "I'LL BUY IT." |
 | Daniel | final boss | glitches to another place, shoots bugs and spirals, copies and pastes a crowd | types himself into the game: "IT WORKS ON MY MACHINE.", then his catchphrase, bleeped because the site is public |
-| Tortellini, mortadelle | the crowd | small, weak and many; giant versions later in the run | none |
+| Pigeons | the crowd from the start (Daniel's pick) | pigeon (normal), diver (fast), bread thief (tough), Pizza King (giant) | none |
+| Swedish fika | joins the crowd at 3:00, as if Aspen brought it (Daniel's idea) | kanelbulle (normal), chokladboll (fast), semla (tough), prinsesstårta (giant); same strength as the pigeons | none |
 
 Mati's dictator is generic on purpose: hearts, medals and a silly hat, no real person, symbols or
 slogans, because the site is public.
@@ -64,7 +65,7 @@ Nicknames or first names only, harmless jokes, no photos: the site and the code 
 ## A run: about 10 minutes
 | Time | What happens |
 |---|---|
-| 0:00 | Leo alone against a few tortellini |
+| 0:00 | Leo alone against a few pigeons |
 | 1:00 | Mati always joins, in every run |
 | 1:00 on | Filippo, Gary and Davide turn up as level-up cards (they can come earlier too). Nick appears from 1:35, Krathing from 2:15, Hannah from 3:45 |
 | 3:00 | Boss: Paul and Aspen |
@@ -127,3 +128,8 @@ Each one ends with something to play and Daniel's ok.
 | 4 | Better animations, style and effects | 26 Dec |
 | 5 | Birthday message, final music and sounds | 27 Dec |
 | 6 | Only testing and balancing, on a real iPhone | 28 Dec |
+
+## The piazza
+Piazza Maggiore, endless (Daniel's pick). Every run starts between San Petronio, half marble and half
+bare brick, and Neptune. Further out: the Two Towers, the palace with the clock, porticoes and cafés at
+random. A third of the squares stay empty, because the bot lost far more runs when buildings got in Leo's way.

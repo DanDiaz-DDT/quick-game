@@ -17,12 +17,12 @@ script = ExtResource("1")
 [node name="TowerTall0" type="Sprite2D" parent="."]
 position = Vector2(-22, -4)
 texture = ExtResource("2")
-offset = Vector2(0, -78)
+offset = Vector2(0, -82)
 
 [node name="TowerShort1" type="Sprite2D" parent="."]
 position = Vector2(26, 0)
 texture = ExtResource("3")
-offset = Vector2(0, -45)
+offset = Vector2(0, -52)
 
 [node name="Body" type="StaticBody2D" parent="."]
 collision_mask = 0

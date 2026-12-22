@@ -4,21 +4,21 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/fountain.png" id="2"]
 
 [sub_resource type="RectangleShape2D" id="Box0"]
-size = Vector2(70, 28)
+size = Vector2(90, 26)
 
 [node name="Fountain" type="Node2D"]
 script = ExtResource("1")
-obstacle_radius = 36.0
-obstacle_offset = Vector2(0, -10)
+obstacle_radius = 42.0
+obstacle_offset = Vector2(0, -30)
 
 [node name="Fountain0" type="Sprite2D" parent="."]
 position = Vector2(0, 0)
 texture = ExtResource("2")
-offset = Vector2(0, -40)
+offset = Vector2(0, -53)
 
 [node name="Body" type="StaticBody2D" parent="."]
 collision_mask = 0
 
 [node name="Box0" type="CollisionShape2D" parent="Body"]
-position = Vector2(0, -18)
+position = Vector2(0, -14)
 shape = SubResource("Box0")

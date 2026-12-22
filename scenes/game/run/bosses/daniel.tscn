@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://scenes/game/run/bosses/teleport_attack.gd" id="teleport_attack"]
 [ext_resource type="Script" path="res://scenes/game/run/bosses/shoot_attack.gd" id="shoot_attack"]
 [ext_resource type="Script" path="res://scenes/game/run/bosses/summon_attack.gd" id="summon_attack"]
-[ext_resource type="Resource" path="res://data/enemies/spinach_tortellino.tres" id="spinach_tortellino"]
+[ext_resource type="Resource" path="res://data/enemies/diver.tres" id="diver"]
 [ext_resource type="Script" path="res://scenes/game/run/bosses/circle_attack.gd" id="circle_attack"]
 
 [node name="Daniel" type="Sprite2D"]
@@ -54,7 +54,7 @@ turn = 17.0
 script = ExtResource("summon_attack")
 first_wait = 9.0
 interval = 13.0
-helpers = ExtResource("spinach_tortellino")
+helpers = ExtResource("diver")
 count = 10
 health_scale = 3.0
 shout = "CTRL+C  CTRL+V"

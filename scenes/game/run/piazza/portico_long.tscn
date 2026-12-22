@@ -28,7 +28,7 @@ texture = ExtResource("2")
 [node name="PorticoLong3" type="Sprite2D" parent="."]
 position = Vector2(0, 0)
 texture = ExtResource("3")
-offset = Vector2(0, -38)
+offset = Vector2(0, -42)
 
 [node name="Body" type="StaticBody2D" parent="."]
 collision_mask = 0

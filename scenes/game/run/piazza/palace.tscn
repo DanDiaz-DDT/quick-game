@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/run/piazza/landmark.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/glow_lamp.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/palace.png" id="3"]
+
+[sub_resource type="RectangleShape2D" id="Box0"]
+size = Vector2(134, 54)
+
+[node name="Palace" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Glow0" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(-48, 2)
+texture = ExtResource("2")
+
+[node name="Glow1" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(16, 2)
+texture = ExtResource("2")
+
+[node name="Glow2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(48, 2)
+texture = ExtResource("2")
+
+[node name="PalacePicture" type="Sprite2D" parent="."]
+texture = ExtResource("3")
+offset = Vector2(0, -40)
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Box0" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -29)
+shape = SubResource("Box0")

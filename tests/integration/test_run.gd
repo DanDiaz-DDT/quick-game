@@ -2,7 +2,7 @@ extends GutTest
 ## Plays small pieces of a real run.
 
 const RUN_SCENE: PackedScene = preload("res://scenes/game/run/run.tscn")
-const TORTELLINO: EnemyData = preload("res://data/enemies/tortellino.tres")
+const PIGEON: EnemyData = preload("res://data/enemies/pigeon.tres")
 
 var _run: Run
 
@@ -43,7 +43,7 @@ func test_enemies_come_by_themselves() -> void:
 
 func test_guitar_pops_an_enemy() -> void:
 	_run.start(RunOptions.new())
-	_crowd().spawn(TORTELLINO, Vector2(60, 0))
+	_crowd().spawn(PIGEON, Vector2(60, 0))
 	await wait_physics_frames(90)
 	assert_gt(_run.summary.kills, 0)
 
@@ -63,7 +63,7 @@ func test_xp_opens_cards_and_a_pick_continues() -> void:
 func test_lost_gems_never_swallow_xp() -> void:
 	_run.start(RunOptions.new())
 	var pickups: Pickups = _run.get_node("%Pickups")
-	var enemy: Enemy = _crowd().spawn(TORTELLINO, Vector2(4000, 0))
+	var enemy: Enemy = _crowd().spawn(PIGEON, Vector2(4000, 0))
 	for i: int in pickups.max_gems + 20:
 		pickups.drop_from(enemy)
 	enemy.position = Vector2(100, 0)

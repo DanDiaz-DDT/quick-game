@@ -2,7 +2,7 @@ extends GutTest
 ## Friends, introductions and power-ups in a real run.
 
 const RUN_SCENE: PackedScene = preload("res://scenes/game/run/run.tscn")
-const TORTELLINO: EnemyData = preload("res://data/enemies/tortellino.tres")
+const PIGEON: EnemyData = preload("res://data/enemies/pigeon.tres")
 const FRIENDS: Array[FriendData] = [preload("res://data/friends/mati.tres"), preload("res://data/friends/filippo.tres"), preload("res://data/friends/gary.tres"), preload("res://data/friends/davide.tres")]
 ## Long enough for every friend to attack at least once.
 const ATTACK_FRAMES: int = 400
@@ -36,7 +36,7 @@ func _intro() -> IntroScreen:
 func _surround_leo(count: int, distance: float, health: float = 1.0) -> Array[Enemy]:
 	var enemies: Array[Enemy] = []
 	for i: int in count:
-		enemies.append(_crowd().spawn(TORTELLINO, Vector2.from_angle(TAU * i / count) * distance, health))
+		enemies.append(_crowd().spawn(PIGEON, Vector2.from_angle(TAU * i / count) * distance, health))
 	return enemies
 
 
@@ -113,7 +113,7 @@ func test_all_friends_fight() -> void:
 
 
 func test_slowed_enemies_stand_still_and_bosses_dont_care() -> void:
-	var enemy: Enemy = _crowd().spawn(TORTELLINO, Vector2(150.0, 0.0), 1000.0)
+	var enemy: Enemy = _crowd().spawn(PIGEON, Vector2(150.0, 0.0), 1000.0)
 	enemy.slow(5.0, 0.0)
 	var before: Vector2 = enemy.position
 	await wait_physics_frames(10)

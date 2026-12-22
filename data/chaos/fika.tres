@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ChaosTheme" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chaos_theme.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="k"]
+[ext_resource type="Resource" path="res://data/enemies/kanelbulle.tres" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/chokladboll.tres" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/prinsesstarta.tres" id="3"]
+[ext_resource type="Resource" path="res://data/enemies/mega_kanelbulle.tres" id="4"]
+
+[resource]
+script = ExtResource("s")
+start_time = 180.0
+rain = ExtResource("1")
+runner = ExtResource("2")
+giants = Array[ExtResource("k")]([ExtResource("3"), ExtResource("4")])
+rain_words = PackedStringArray("FIKA TIME!", "BUN RAIN!", "TOO MUCH SUGAR!", "SURROUNDED!")
+giant_words = PackedStringArray("XXL FIKA!", "WHO ORDERED THIS?!", "CAKE ATTACK!")

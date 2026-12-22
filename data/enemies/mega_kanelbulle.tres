@@ -7,11 +7,11 @@
 script = ExtResource("s")
 behaviour = 0
 sheet = ExtResource("1")
-sheet_rows = 5
-row = 0
-foot_line = 41
+sheet_rows = 9
+row = 5
+foot_line = 57
 sprite_scale = 3.0
-puff_color = Color(1.000, 0.839, 0.361, 1)
+puff_color = Color(0.918, 0.698, 0.408, 1)
 max_health = 330.0
 speed = 19.0
 touch_damage = 15.0

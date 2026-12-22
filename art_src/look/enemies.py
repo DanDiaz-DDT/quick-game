@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 import piazzas as pz
+import crowd as cr
 from piazzas import dark, light, pe, th
 from pixel import C, INK, Pen, new, outline
 from make_sprites import text_image
@@ -82,35 +83,6 @@ def liquorice(s=2):
     return done(p, s)
 
 
-# ---------- 2: the pigeons ----------
-def pigeon(s=1, body="#8f97b0", wing="#6b7290", fat=0, neck="#5fae9a", prop=None, brows=True):
-    p = Pen(26, 24, s, 2, 1); a, w = C(body), C(wing); r = C("#ff8a7a")
-    for x in (8, 13):
-        p.R(x, 18, x, 21, r); p.R(x - 2, 21, x + 1, 21, r)
-    p.P([(15, 10), (23, 13), (22, 17), (13, 18)], w); p.R(20, 15, 22, 16, dark(w)); p.E(2 - fat, 7, 18 + fat, 19, a); p.E(8, 9, 18 + fat, 17, w); p.L(10, 14, 16 + fat, 15, dark(w)); p.L(11, 11, 17 + fat, 12, light(w))
-    p.E(1, 0, 11, 10, a); p.R(3, 0, 9, 1, a); p.R(2, 8, 10, 10, C(neck)); p.R(3, 9, 8, 9, C("#a77ac8")); p.R(3, 1, 7, 1, light(a, .4))
-    p.R(3, 4, 4, 5, INK); p.R(8, 4, 9, 5, INK)
-    if brows:
-        p.R(2, 2, 3, 2, INK); p.R(4, 3, 4, 3, INK); p.R(9, 2, 10, 2, INK); p.R(8, 3, 8, 3, INK)
-    p.R(5, 5, 7, 6, C("#ffb84f")); p.R(5, 7, 6, 7, C("#d9803a"))
-    if prop == "bread":
-        p.RR(-2, 9, 8, 13, 1, C("#d99a52")); p.R(-1, 9, 6, 9, C("#f2c98a"))
-        for x in (0, 3, 6):
-            p.R(x, 10, x, 11, C("#a8682f"))
-    if prop == "king":
-        p.R(2, -1, 10, 1, C("#ffd65c")); p.R(2, -1, 2, -1, C("#ffd65c")); p.R(6, 0, 6, 0, C("#e8375a"))
-        p.P([(-2, 10), (10, 10), (4, 19)], C("#ffd65c")); p.R(-2, 9, 10, 10, C("#c9803f")); p.R(1, 12, 2, 13, C("#d8463c")); p.R(5, 12, 6, 13, C("#d8463c")); p.R(3, 15, 4, 16, C("#d8463c"))
-    return done(p, s)
-
-
-def flying(s=1):
-    p = Pen(28, 20, s, 1, 0); a, w = C("#f1ecf4"), C("#c3bcd4")
-    p.P([(9, 8), (0, 0), (1, 9), (8, 14)], w); p.P([(16, 8), (25, 0), (24, 9), (17, 14)], w); p.L(2, 3, 7, 10, dark(w)); p.L(23, 3, 18, 10, dark(w))
-    p.E(6, 5, 19, 17, a); p.RR(7, 1, 18, 10, 4, a); p.R(9, 10, 16, 11, C("#7ac0a8")); face(p, 9, 5, 5, False); p.R(11, 7, 14, 8, C("#ffb84f")); p.R(12, 9, 13, 9, C("#d9803a"))
-    p.R(9, 17, 9, 18, C("#ff8a7a")); p.R(16, 17, 16, 18, C("#ff8a7a"))
-    return done(p, s)
-
-
 # ---------- 3: Erasmus nightmares ----------
 def exam(s=1):
     p = Pen(20, 22, s); a = C("#fbf3e2"); red = C("#e0364a")
@@ -149,63 +121,12 @@ def book(s=2):
     return done(p, s)
 
 
-# ---------- 4: Swedish fika ----------
-def kanelbulle(s=1):
-    """Cinnamon bun: the swirl and the pearl sugar on top, the face on the side."""
-    p = Pen(24, 24, s); a, b, c, side = C("#eab268"), C("#8a4a20"), C("#f9d79a"), C("#cf8a44")
-    legs(p, 8, 15, 20); p.RR(1, 6, 22, 20, 5, side); p.R(4, 19, 19, 20, C("#a8662f")); p.E(0, 0, 23, 13, a); q = p.s
-    for i in range(500):
-        k = i / 500 * 5.4 * math.pi; r = .6 + k * .56; x, y = round((11.5 + r * math.cos(k)) * q), round((6.5 + r * .56 * math.sin(k)) * q)
-        p.d.rectangle((x, y, x + q - 1, y + q - 1), fill=b)
-    sugar(p, ((4, 3), (8, 1), (13, 2), (18, 3), (20, 7), (3, 8), (15, 6), (8, 7), (12, 10), (17, 10), (6, 11)), c=WHITE); p.R(9, 0, 13, 0, c)
-    face(p, 7, 15, 7)
-    return done(p, s)
-
-
-def chokladboll(s=1):
-    """Chocolate ball rolled in coconut."""
-    p = Pen(18, 19, s); a = C("#6b3d2a")
-    legs(p, 5, 12, 15); p.E(0, 0, 17, 16, a); p.E(9, 6, 17, 16, C("#54301f")); p.E(1, 1, 14, 13, a); p.R(5, 1, 8, 1, C("#9a6246"))
-    for x, y in ((3, 4), (7, 3), (11, 1), (14, 4), (1, 7), (16, 8), (2, 11), (15, 12), (5, 14), (9, 15), (12, 14), (10, 4), (5, 2)):
-        p.R(x, y, x, y, C("#fff6e6"))
-    for x in (4, 10):
-        p.R(x, 7, x + 2, 9, WHITE); p.R(x + 1, 8, x + 1, 9, INK)
-    p.L(3, 5, 6, 6, INK); p.L(13, 5, 10, 6, INK); p.R(7, 12, 10, 12, C("#ffb0a0"))
-    return done(p, s)
-
-
-def semla(s=1):
-    """Bun with almond paste, a lot of cream and a sugared lid."""
-    p = Pen(22, 23, s); a, b, cr = C("#d9964e"), C("#a8662f"), C("#fff8ea")
-    legs(p, 7, 14, 19); p.RR(1, 11, 20, 19, 4, a); p.R(3, 18, 18, 19, b)
-    for x in (0, 5, 10, 15):
-        p.E(x, 6, x + 6, 12, cr)
-    p.R(2, 11, 19, 11, C("#e3d2b8")); p.P([(4, 7), (10.5, 0), (18, 7)], a); p.R(7, 3, 14, 6, a); p.R(5, 6, 16, 6, b)
-    sugar(p, ((10, 1), (8, 3), (12, 3), (10, 4), (14, 5), (6, 5), (13, 2))); face(p, 6, 14, 7)
-    return done(p, s)
-
-
-def princess(s=2):
-    """Prinsesstarta: green marzipan dome with a pink rose."""
-    p = Pen(26, 25, s, 0, 3); a, b, c = C("#93cf6a"), C("#5f9a48"), C("#c8ee9c")
-    legs(p, 8, 16, 18); p.RR(0, 3, 24, 17, 8, a); p.R(0, 11, 24, 16, a); p.R(21, 9, 24, 16, b); p.R(5, 4, 10, 4, c); p.R(3, 6, 4, 7, c)
-    for x in range(0, 24, 4):
-        p.E(x, 15, x + 4, 19, C("#fff8ea"))
-    p.E(8, -3, 16, 4, C("#ff7fae")); p.E(10, -2, 15, 2, C("#ffb6d0")); p.R(12, -1, 13, 0, C("#d94f86")); p.P([(5, 3), (9, 1), (9, 4)], b); p.P([(20, 3), (16, 1), (16, 4)], b)
-    for x0, x1 in ((4, 10), (14, 20)):
-        p.E(x0, 6, x1, 11, WHITE); p.L(x0, 5, x1, 7, INK) if x0 == 4 else p.L(x1, 5, x0, 7, INK)
-    p.R(8, 8, 9, 10, INK); p.R(15, 8, 16, 10, INK); p.R(8, 13, 16, 14, INK); p.R(9, 13, 10, 13, WHITE); p.R(14, 13, 15, 13, WHITE)
-    for x, y in ((2, 9), (12, 5), (18, 4), (22, 12), (6, 13)):
-        p.R(x, y, x, y, WHITE)
-    return done(p, s)
-
-
 SETS = [
     ("A", "SWEDISH CANDY", [("RASPBERRY", raspberry), ("GUMMY FISH", fish), ("SOUR SKULL", skull), ("LIQUORICE", liquorice)]),
-    ("B", "PIAZZA PIGEONS", [("PIGEON", pigeon), ("DIVER", flying), ("BREAD THIEF", lambda s=1: pigeon(s, "#b08a72", "#8a6550", 2, "#d9a07a", "bread")), ("PIZZA KING", lambda s=2: pigeon(s, "#79809c", "#555c7a", 2, "#5fae9a", "king"))]),
+    ("B", "PIAZZA PIGEONS", [("PIGEON", cr.pigeon), ("DIVER", cr.diver), ("BREAD THIEF", cr.bread_thief), ("PIZZA KING", cr.pizza_king)]),
     ("C", "ERASMUS NIGHTMARES", [("FAILED EXAM", exam), ("ALARM CLOCK", alarm), ("ANGRY MOKA", moka), ("TEXTBOOK", book)]),
 ]
-FIKA = ("", "SWEDISH FIKA", [("KANELBULLE", kanelbulle), ("CHOKLADBOLL", chokladboll), ("SEMLA", semla), ("PRINSESSTÅRTA", princess)])
+FIKA = ("", "SWEDISH FIKA", [("KANELBULLE", cr.kanelbulle), ("CHOKLADBOLL", cr.chokladboll), ("SEMLA", cr.semla), ("PRINSESSTÅRTA", cr.prinsesstarta)])
 ROLES = ("NORMAL", "FAST", "TOUGH", "GIANT")
 
 

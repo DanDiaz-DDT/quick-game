@@ -1,9 +1,14 @@
 class_name Piazza
 extends Node2D
-## Fills the endless piazza with porticoes, fountains, cafés and towers. The world is cut into
+## Fills the endless piazza with the sights of Bologna: porticoes, San Petronio, Neptune, the Two Towers, cafés. The world is cut into
 ## square chunks; each chunk always gets the same content in one run, and only chunks near Leo exist.
 
 const START_CHUNK: Vector2i = Vector2i.ZERO
+## Above and below the start: San Petronio and Neptune, so every run opens in Piazza Maggiore.
+const CATHEDRAL_CHUNK: Vector2i = Vector2i.UP
+const CATHEDRAL_SPOT: Vector2 = Vector2(10.0, -84.0)
+const NEPTUNE_SPOT: Vector2 = Vector2(-46.0, 134.0)
+const LAMP_SPOTS: Array[Vector2] = [Vector2(-86.0, -34.0), Vector2(86.0, 24.0)]
 
 @export var chunk_size: float = 290.0
 ## Chunks kept around Leo in each direction.
@@ -12,6 +17,7 @@ const START_CHUNK: Vector2i = Vector2i.ZERO
 @export var weights: PackedFloat32Array = PackedFloat32Array()
 @export var fountain: PackedScene
 @export var lamp: PackedScene
+@export var cathedral: PackedScene
 @export_range(0.0, 1.0) var empty_chance: float = 0.22
 @export var jitter: float = 38.0
 
@@ -49,9 +55,11 @@ func _build(chunk: Vector2i) -> void:
 	var middle: Vector2 = Vector2(chunk) * chunk_size
 	var made: Array[Landmark] = []
 	if chunk == START_CHUNK:
-		made.append(_place(fountain, middle + Vector2(0.0, -62.0)))
-		made.append(_place(lamp, middle + Vector2(-74.0, 8.0)))
-		made.append(_place(lamp, middle + Vector2(74.0, 8.0)))
+		made.append(_place(fountain, NEPTUNE_SPOT))
+		for spot: Vector2 in LAMP_SPOTS:
+			made.append(_place(lamp, spot))
+	elif chunk == CATHEDRAL_CHUNK:
+		made.append(_place(cathedral, CATHEDRAL_SPOT))
 	else:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = hash([_seed, chunk])
