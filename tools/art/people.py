@@ -1,5 +1,5 @@
 """Big-head people. Everyone is one spec: hair, top, face and a prop. Drawn from photos that
-Daniel showed in chat (never kept in the repo). Paul, Aspen and Shuvro are still placeholders."""
+Daniel showed in chat (never kept in the repo). Aspen is drawn from a description; Shuvro is still a placeholder."""
 from pixel import C, INK, Pen, new, outline
 
 SKIN, SKIN2, WHITE, SHOE = C("#f2b98c"), C("#dc9a72"), C("#ffffff"), C("#e9e4f0")
@@ -14,8 +14,8 @@ DAVIDE = dict(skin="#f6c6a2", hair="#8a5f3c", hair2="#b98a5c", style="crop", top
 NICK = dict(skin="#f3bd98", hair="#6b452c", hair2="#93683f", style="tallbeanie", hat="#23202c", top="#f4f1ea", top2="#cfc9c0", accent="#ffd65c", wear="tee", legs="#5c6448", beard="#b87a4c", paint=True, angry=True, prop=None)
 KRATHING = dict(skin="#dfa070", hair="#17131a", hair2="#3f3845", style="spiky", top="#f4f1ea", top2="#cfc9c0", accent="#c9b3ff", wear="towel", legs="#dfa070", barefoot=True, goatee=True, tongue=True, angry=True, prop="bottle")
 HANNAH = dict(skin="#f8cdb0", hair="#b08348", hair2="#dcb673", style="waves", top="#a9c4ea", top2="#7f9fcd", accent="#3a2f6e", wear="shirt_tie", legs="#2a2736", lips="#d9707a", angry=True, prop="megaphone")
-PAUL = dict(hair="#6e4a2c", hair2="#93683f", style="short", top="#3d8f6a", top2="#2a694c", accent="#ffe08a", wear="jacket", legs="#6a5a48", sunglasses=True, angry=True, prop="suitcase")
-ASPEN = dict(hair="#e8d8a8", hair2="#fff3cc", style="pompom", hat="#59b8e8", top="#a8dcf5", top2="#6fb4d8", accent="#ffffff", wear="puffer", legs="#3f5a86", angry=True, prop="snowball")
+PAUL = dict(skin="#f4c39c", hair="#4a3224", hair2="#80593c", style="swept", top="#a98d68", top2="#87704f", accent="#cdb48c", wear="cardigan", legs="#4a4658", round_glasses="#a8783c", angry=True, sings=True, prop="score")
+ASPEN = dict(skin="#fadcc8", hair="#ecd28a", hair2="#fff0bd", style="brim", hat="#1e1926", top="#28222f", top2="#17131f", accent="#6d5f86", wear="goth", legs="#17131f", lips="#7a2a48", angry=True, sings=True, dark_shoes=True, prop="cane")
 SHUVRO = dict(hair="#201a28", hair2="#40364e", style="slick", top="#2d2a3e", top2="#1f1c2c", accent="#d8463c", wear="suit", legs="#2d2a3e", glasses=True, angry=True, cape="#a3283c", prop="clock")
 DANIEL = dict(skin="#eab084", hair="#1f191c", hair2="#4b4045", style="crown", hat="#ffd65c", top="#23202e", top2="#15131d", accent="#d9d6e6", wear="henley", legs="#3a3f55", brows=True, angry=True, prop="laptop")
 
@@ -35,8 +35,6 @@ def _back(p, s):
     if s["style"] == "shaggy":
         for a in ((5, 9, 8, 23), (25, 9, 28, 23), (4, 22, 6, 24), (27, 22, 29, 24)):
             p.R(*a, hair)
-    elif s["style"] == "pompom":
-        p.RR(4, 4, 29, 28, 4, hair)
     elif s["style"] in ("bangs", "waves", "sidecap"):
         p.RR(3, 3, 30, 30, 5, hair); p.R(4, 29, 7, 32, hair); p.R(26, 29, 29, 32, hair)
 
@@ -46,7 +44,7 @@ def _legs(p, s, f, base_oy):
     lift = {1: (3, 0), 3: (0, 3)}.get(f, (0, 0))
     for x, up in ((12, lift[0]), (18, lift[1])):
         p.R(x, 34 - up, x + 3, 40 - up, C(s["legs"]))
-        p.R(x - 1, 41 - up, x + 3, 42 - up, _skin(s) if s.get("barefoot") else SHOE)
+        p.R(x - 1, 41 - up, x + 3, 42 - up, _skin(s) if s.get("barefoot") else INK if s.get("dark_shoes") else SHOE)
     p.oy = keep
 
 
@@ -86,12 +84,15 @@ def _top(p, s):
         p.R(5, 23, 11, 24, gold); p.R(22, 23, 28, 24, gold); p.R(6, 31, 9, 31, gold); p.R(24, 31, 27, 31, gold)
         for x, y, c in ((18, 26, "#ff5d5d"), (20, 26, "#59d0ff"), (22, 26, "#7ee06a"), (12, 31, "#ffe08a"), (14, 32, "#59d0ff")):
             p.R(x, y, x, y + 1, C(c)); p.R(x, y + 2, x, y + 2, gold)
-    elif wear == "jacket":
-        p.R(16, 24, 17, 34, top2); p.R(6, 28, 9, 29, acc); p.R(24, 28, 27, 29, acc)
-    elif wear == "puffer":
+    elif wear == "cardigan":
+        for x in (11, 14, 19, 22):
+            p.R(x, 27, x, 33, top2)
+        p.P([(12, 22), (21, 22), (17, 28)], C("#d6d3dc")); p.L(12, 22, 16, 28, acc, 2); p.L(21, 22, 18, 28, acc, 2); p.R(17, 28, 17, 35, C("#e8dcc4"))
+    elif wear == "goth":
+        p.R(14, 22, 19, 22, INK); p.R(16, 23, 17, 23, C("#d9d6e6")); p.R(13, 25, 13, 34, acc); p.R(20, 25, 20, 34, acc)
         for y in (26, 29, 32):
-            p.R(6, y, 27, y, top2)
-        p.R(12, 22, 21, 24, acc)
+            p.R(16, y, 17, y, C("#d9d6e6"))
+        p.R(9, 34, 24, 37, top2)
     elif wear == "suit":
         p.P([(13, 24), (21, 24), (17, 32)], WHITE); p.R(16, 25, 17, 31, acc)
 
@@ -110,17 +111,22 @@ def _head(p, s):
             p.R(8 + i, 5, 8 + i, y - (1 if i % 3 == 1 else 0), hair)
         for a in ((9, 2, 7, 8), (13, 1, 11, 7), (18, 1, 20, 7), (23, 2, 25, 8)):
             p.L(*a, hair2)
-    elif st == "pompom":
-        p.RR(5, 0, 28, 9, 5, hair); p.R(5, 6, 7, 20, hair); p.R(26, 6, 28, 20, hair)
-        for i in range(18):
-            p.R(8 + i, 6, 8 + i, 11 - abs(i - 6) // 3, hair)
-        p.RR(5, -3, 28, 7, 6, hat); p.R(5, 5, 28, 8, WHITE); p.E(14, -8, 19, -3, WHITE)
-    elif st in ("short", "slick"):
+    elif st == "slick":
         p.RR(6, 0, 27, 7, 4, hair); p.R(6, 5, 7, 12, hair); p.R(26, 5, 27, 12, hair)
-        if st == "short":
-            for x in (9, 13, 18, 22):
-                p.R(x, 7, x + 1, 9, hair)
         p.R(10, 2, 13, 2, hair2); p.R(18, 3, 22, 3, hair2)
+    elif st == "swept":
+        p.RR(6, -1, 27, 6, 4, hair); p.R(6, 5, 7, 11, hair); p.R(26, 5, 27, 11, hair)
+        p.P([(8, 0), (12, -4), (21, -5), (27, -1), (26, 5), (9, 5)], hair); p.R(8, 6, 11, 7, hair); p.R(23, 6, 25, 7, hair)
+        for a in ((10, 2, 15, -2), (15, 2, 20, -3), (20, 2, 24, -1)):
+            p.L(*a, hair2)
+    elif st == "brim":
+        # Short blonde hair with a fringe under a black hat.
+        p.R(4, 4, 7, 19, hair); p.R(26, 4, 29, 19, hair); p.R(5, 20, 6, 20, hair); p.R(27, 20, 28, 20, hair)
+        for i, y in enumerate([11, 11, 10, 10, 11, 10, 10, 9, 10, 10, 9, 10, 10, 11, 10, 10, 11, 11]):
+            p.R(8 + i, 4, 8 + i, y, hair)
+        for a in ((10, 5, 9, 10), (15, 5, 15, 9), (21, 5, 22, 9), (5, 8, 5, 17), (28, 8, 28, 16)):
+            p.L(*a, hair2)
+        p.RR(8, -7, 25, 4, 3, hat); p.R(8, 1, 25, 2, C(s["accent"])); p.RR(0, 3, 33, 5, 1, hat); p.R(3, 3, 30, 3, C("#3b3348")); p.L(11, -5, 11, -1, C("#3b3348"))
     elif st == "curly":
         # A lot of it: high, wide and full of curls.
         for x, y in ((4, 0), (8, -4), (14, -5), (19, -4), (23, -1), (3, 4), (24, 4)):
@@ -203,8 +209,6 @@ def _face(p, s):
             for a in ((x, 13, x + 5, 13), (x, 17, x + 5, 17), (x, 13, x, 17), (x + 5, 13, x + 5, 17)):
                 p.R(*a, C("#1d1230"))
         p.R(16, 14, 17, 14, INK)
-    if s.get("sunglasses"):
-        p.R(9, 13, 24, 14, INK); p.R(10, 14, 15, 17, INK); p.R(18, 14, 23, 17, INK); p.R(11, 14, 12, 14, C("#8a83a8")); p.R(19, 14, 20, 14, C("#8a83a8"))
     if s.get("paint"):
         p.R(9, 16, 10, 18, C("#e0343f")); p.R(11, 17, 11, 17, C("#e0343f")); p.R(24, 16, 24, 17, C("#e0343f"))
     if s.get("moustache"):
@@ -213,6 +217,8 @@ def _face(p, s):
         p.R(12, 18, 21, 18, brow); p.R(16, 18, 17, 18, skin2)
         p.R(14, 19, 19, 21, C("#5a1a26")); p.R(14, 19, 19, 19, WHITE); p.R(15, 20, 18, 22, C("#ff7a94")); p.R(12, 19, 12, 20, brow); p.R(21, 19, 21, 20, brow)
         p.R(13, 22, 14, 22, brow); p.R(19, 22, 20, 22, brow); p.R(14, 23, 19, 24, brow)
+    elif s.get("sings") and s.get("angry"):
+        p.RR(14, 18, 19, 22, 2, C(s.get("lips", "#7a2836"))); p.R(15, 19, 18, 21, C("#4a1420")); p.R(15, 19, 18, 19, WHITE); p.R(16, 21, 17, 21, C("#ff7a94"))
     elif s.get("angry"):
         p.R(13, 19, 20, 20, C(s.get("lips", "#7a2836"))); p.R(14, 19, 19, 19, WHITE)
     else:
@@ -237,10 +243,14 @@ def _prop(p, s):
         g = C("#3fae5a"); p.R(28, 20, 29, 21, C("#ffd65c")); p.R(28, 22, 29, 26, g); p.RR(26, 26, 31, 37, 1, g); p.R(26, 29, 31, 34, WHITE); p.R(28, 31, 29, 32, C("#d8463c")); p.R(27, 26, 27, 28, C("#a8f0b4"))
     elif prop == "megaphone":
         p.P([(24, 29), (34, 23), (34, 38), (24, 33)], C("#ffe08a")); p.R(34, 23, 35, 37, C("#d8463c"))
-    elif prop == "suitcase":
-        p.RR(24, 31, 35, 42, 1, C("#a35a34")); p.R(27, 28, 32, 30, INK); p.R(24, 35, 35, 36, C("#ffe08a"))
-    elif prop == "snowball":
-        p.E(25, 26, 33, 34, WHITE); p.R(27, 32, 30, 33, C("#a8dcf5"))
+    elif prop == "score":
+        p.P([(20, 29), (28, 31), (28, 40), (20, 38)], C("#7a2836")); p.P([(28, 31), (36, 29), (36, 38), (28, 40)], C("#a3384a"))
+        p.P([(21, 28), (28, 30), (28, 38), (21, 36)], WHITE); p.P([(28, 30), (35, 28), (35, 36), (28, 38)], C("#e9e4f0"))
+        for x, y in ((23, 31), (26, 33), (30, 33), (33, 31)):
+            p.R(x, y, x, y + 2, INK); p.R(x - 1, y + 2, x, y + 2, INK)
+    elif prop == "cane":
+        p.R(29, 27, 30, 42, C("#5b4030")); p.R(29, 41, 30, 42, C("#d9d6e6")); p.R(27, 25, 31, 26, C("#d9d6e6")); p.R(26, 26, 27, 28, C("#d9d6e6"))
+        p.R(24, 28, 29, 31, C(s["top"])); p.R(28, 29, 31, 31, _skin(s))
     elif prop == "clock":
         p.E(23, 26, 35, 38, C("#ffe08a")); p.E(25, 28, 33, 36, WHITE); p.L(29, 32, 29, 29, INK); p.L(29, 32, 31, 32, INK)
     elif prop == "laptop":

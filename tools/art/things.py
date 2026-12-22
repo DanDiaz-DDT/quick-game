@@ -109,13 +109,12 @@ def bottle():
     return outline(p.im)
 
 
-def snowball():
-    p = Pen(8, 8); p.E(0, 0, 7, 7, WHITE); p.R(2, 6, 5, 6, C("#a8dcf5")); p.R(6, 4, 6, 5, C("#a8dcf5"))
-    return outline(p.im)
-
-
-def suitcase():
-    p = Pen(12, 11); p.RR(0, 2, 11, 10, 1, C("#a35a34")); p.R(3, 0, 8, 1, INK); p.R(4, 1, 7, 1, C("#6c5038")); p.R(0, 5, 11, 6, C("#ffe08a"))
+def choir_note(body, edge):
+    """A single note with a bright edge, so it never looks like one of Leo's double notes."""
+    p = Pen(9, 13)
+    for grow, k in ((1, C(edge)), (0, C(body))):
+        for x0, y0, x1, y1 in ((4, 1, 5, 10), (5, 1, 7, 3), (6, 3, 7, 5), (1, 8, 5, 11)):
+            p.R(x0 - grow, y0 - grow, x1 + grow, y1 + grow, k)
     return outline(p.im)
 
 
@@ -198,14 +197,6 @@ def hoop():
     p.R(0, 27, 20, 29, C("#ff7a2e"))
     for x in (1, 6, 11, 16):
         p.L(x, 30, 4 + x // 2, 42, WHITE); p.L(x + 3, 30, 1 + x // 2, 42, WHITE)
-    return outline(p.im)
-
-
-def barbell():
-    p = Pen(178, 40); g = C("#c9c2d4"); p.R(8, 18, 169, 21, g); p.R(8, 18, 169, 18, WHITE)
-    for x, h, c in ((10, 20, "#d8463c"), (18, 17, "#59d0ff"), (26, 13, "#ffe08a")):
-        for a in (x, 177 - x - 6):
-            p.RR(a, 20 - h, a + 6, 19 + h, 2, C(c)); p.R(a + 1, 22 - h, a + 1, 14, WHITE)
     return outline(p.im)
 
 

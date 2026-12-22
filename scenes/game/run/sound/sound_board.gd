@@ -23,6 +23,7 @@ const SOUNDS: Dictionary[StringName, AudioStream] = {
 	&"stamp": preload("res://assets/audio/stamp.wav"),
 	&"whistle": preload("res://assets/audio/whistle.wav"),
 	&"snow": preload("res://assets/audio/snow.wav"),
+	&"choir": preload("res://assets/audio/choir.wav"),
 	&"laugh": preload("res://assets/audio/laugh.wav"),
 	&"power": preload("res://assets/audio/power.wav"),
 	&"game_over": preload("res://assets/audio/game_over.wav"),

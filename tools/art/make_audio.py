@@ -53,6 +53,19 @@ def snare():
     return noise(.14, 26) * .7 + np.pad(tone(190, .08, "tri", 30), (0, int(SR * .14) - int(SR * .08))) * .5
 
 
+def choir(notes, dur):
+    """People singing "aah": every voice wobbles a little, and the loud overtones make the vowel."""
+    t = np.arange(int(SR * dur)) / SR
+    out = np.zeros(t.size)
+    for v, note in enumerate(notes):
+        ph = np.cumsum(hz(note) * (1 + .008 * np.sin(2 * np.pi * (5.2 + .3 * v) * t + v))) / SR
+        for k in range(1, 16):
+            f = hz(note) * k
+            loud = sum(a * np.exp(-((f - at) / wide) ** 2) for at, wide, a in ((700, 180, 1.0), (1150, 200, .6), (2700, 300, .2)))
+            out += (loud + .15 / k) * np.sin(2 * np.pi * k * ph)
+    return out * np.minimum(t / .06, 1) * np.minimum((dur - t) / .3, 1)
+
+
 def add(track, at, sound, gain):
     """Mixes in place; sound past the end wraps to the start, so music loops without a gap."""
     i = int(at * SR) % track.size
@@ -149,6 +162,7 @@ def build():
     trill = np.arange(int(SR * .3)) / SR
     save("whistle", tone(2100, .3, "sine", 3) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 28 * trill))), .35)
     save("snow", noise(.45, 3, 2) * np.sin(np.linspace(0, np.pi, int(SR * .45))), .4)
+    save("choir", choir(("A3", "C#4", "E4", "A4"), .9), .6)
     save("laugh", seq(*[np.pad(tone(f, .08, "pulse", 14, -.3), (0, int(SR * .04))) for f in (520, 470, 430, 390)]), .4)
     save("power", seq(*[tone(hz(n), .07, "square", 5) for n in ("A3", "C#4", "E4", "A4", "C#5")], tone(hz("E5"), .35, "square", 6)), .55)
     print(f"audio: {len(list(OUT.glob('*.wav')))} files, {sum(p.stat().st_size for p in OUT.glob('*.wav')) / 1e6:.1f} MB raw")

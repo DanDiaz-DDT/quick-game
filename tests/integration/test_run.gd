@@ -118,6 +118,8 @@ func test_duo_boss_arrives_and_partner_gets_angry() -> void:
 	assert_eq(bosses.size(), 2)
 	_kill(bosses[0])
 	assert_true((bosses[1] as Boss).enraged)
+	var effects: Effects = _run._ctx.effects
+	assert_true(effects._words.any(func(word: Effects.Word) -> bool: return word.text == "NEJ! MY LOVE!"))
 	_kill_bosses()
 	assert_false((_run.get_node("%Director") as Director).boss_is_here())
 

@@ -15,6 +15,8 @@ const LANDING_PUSH: float = 340.0
 
 @export var boss_data: EnemyData
 @export var enrage_line: String = ""
+## Shouted when the other boss of a duo is beaten.
+@export var partner_line: String = ""
 ## Gets angry on its own below this share of health.
 @export_range(0.0, 1.0) var enrage_below: float = 0.4
 ## However strong Leo has become, nobody can beat this boss faster than this.
@@ -23,7 +25,7 @@ const LANDING_PUSH: float = 340.0
 var enraged: bool = false
 
 var _ctx: RunContext
-## Set by attacks that move the boss themselves (charge).
+## Set by attacks that move the boss themselves.
 var _override_velocity: Vector2 = Vector2.ZERO
 var _has_override: bool = false
 var _falling: bool = false
@@ -55,10 +57,20 @@ func fall_from_sky() -> void:
 
 
 func enrage() -> void:
+	_get_angry(enrage_line)
+
+
+## The other boss of the duo was beaten. Says so even when it was angry already.
+func lose_partner() -> void:
+	enraged = false
+	_get_angry(partner_line)
+
+
+func _get_angry(line: String) -> void:
 	if enraged or not alive:
 		return
 	enraged = true
-	_ctx.effects.text(position + Vector2(0.0, -120.0), enrage_line, Effects.DANGER)
+	_ctx.effects.text(position + Vector2(0.0, -120.0), line, Effects.DANGER)
 	_ctx.sounds.play(&"boss")
 
 

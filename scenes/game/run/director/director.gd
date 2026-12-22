@@ -134,7 +134,7 @@ func _on_enemy_died(enemy: Enemy) -> void:
 	_bosses_alive.erase(boss)
 	if not _bosses_alive.is_empty():
 		for partner: Boss in _bosses_alive:
-			partner.enrage()
+			partner.lose_partner()
 		return
 	var beaten: BossEncounter = _current
 	_current = null

@@ -1,6 +1,7 @@
 class_name DeadlineAttack
 extends BossAttack
-## Shuvro: "11:59 PM!" Circles appear around Leo and explode when their time runs out.
+## Circles appear around Leo and explode when their time runs out.
+## Shuvro: "11:59 PM!" Aspen: taps her cane.
 
 const CIRCLE_SCENE: PackedScene = preload("res://scenes/game/run/bosses/danger_circle.tscn")
 

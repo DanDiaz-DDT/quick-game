@@ -9,6 +9,6 @@
 script = ExtResource("s")
 time = 180.0
 title = "PAUL & ASPEN"
-joke = "STRONGEST COUPLE IN ERASMUS"
+joke = "BEST COUPLE IN ERASMUS"
 intro_act = ExtResource("act")
 bosses = Array[PackedScene]([ExtResource("1"), ExtResource("2")])

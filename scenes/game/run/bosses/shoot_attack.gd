@@ -13,6 +13,10 @@ extends BossAttack
 @export var burst_gap: float = 0.25
 ## Every burst is turned by this many degrees more. Makes spirals.
 @export var turn: float = 0.0
+## One of these is shouted at the start. Empty = says nothing.
+@export var shouts: PackedStringArray = PackedStringArray()
+## Played at the start, for example the choir. Empty = no extra sound.
+@export var opening_sound: StringName = &""
 
 var _bursts_left: int = 0
 var _gap_left: float = 0.0
@@ -24,6 +28,10 @@ func _perform() -> void:
 	_bursts_left = bursts
 	_gap_left = 0.0
 	_turned = 0.0
+	if not shouts.is_empty():
+		_shout(shouts[randi() % shouts.size()])
+	if opening_sound != &"":
+		_ctx.sounds.play(opening_sound)
 
 
 func _physics_process(delta: float) -> void:

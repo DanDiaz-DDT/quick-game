@@ -6,8 +6,8 @@ Claude's suggestions that Daniel hasn't confirmed yet.
 **Status (21 December 2026):** Daniel played the first demo and likes the loop, the style and the
 character designs. The second version is on the branch `feature/power-and-intros`: a stronger Leo,
 more chaos, new attacks for all four friends, and an introduction for every friend and boss. Not
-published. Everybody is drawn from photos except Paul, Aspen and
-Shuvro (no photos yet). Still placeholders: those three, most joke lines, the birthday message.
+published. Everybody is drawn from photos except Aspen (from a description) and
+Shuvro (no photo yet). Still placeholders: Shuvro, some joke lines, the birthday message.
 
 ## Concept
 A 2D survivors-like. Leo runs around under Bologna's porticoes while his guitar attacks by
@@ -39,7 +39,7 @@ the party.
   turn into party lights and a personal message from Daniel appears.
 
 ## Cast
-The friends' attacks and "strongest couple in Erasmus" are Daniel's ideas. Everything else in the last
+The friends' attacks and "best couple in Erasmus" are Daniel's ideas. Everything else in the last
 two columns was made up by Claude *(proposed)*.
 
 | Who | Role | What they do | Introduction |
@@ -52,7 +52,7 @@ two columns was made up by Claude *(proposed)*.
 | Nick | special enemy | pulls his fist back as a warning, then punches. Shouts "SCHEISSE!" when beaten (Daniel's idea) | none |
 | Krathing | special enemy | keeps a distance and throws bottles (Daniel's idea) | none |
 | Hannah | special enemy | stays behind the crowd and cheers with a megaphone: everyone near her runs faster (Daniel left the choice open) | none |
-| Paul and Aspen | boss 1, a duo | Paul charges with a suitcase along a red line and throws suitcases; Aspen throws snowballs. Beat one and the other gets angry | they lift a barbell together: "STRONGEST COUPLE IN ERASMUS" |
+| Paul and Aspen | boss 1, a duo from the choir (Daniel's idea); Paul is French, Aspen Swedish | they sing: streams, chords and rings of notes, a duet together, and Aspen taps her cane so circles explode around Leo. Beat one and the other shouts "NON, MON AMOUR!" / "NEJ! MY LOVE!" and gets angry | "BONJOUR!", "HEJ!" and a duet: "BEST COUPLE IN ERASMUS" (they are not a couple, that is the joke) |
 | Shuvro | boss 2 | "11:59 PM!" circles that explode on the deadline, paper fans, calls helpers for a group project | the clock reaches midnight: "WHERE IS YOUR PART?" |
 | Daniel | final boss | glitches to another place, shoots bugs and spirals, copies and pastes a crowd | types himself into the game: "IT WORKS ON MY MACHINE." |
 | Tortellini, mortadelle | the crowd | small, weak and many; giant versions later in the run | none |
