@@ -6,7 +6,8 @@ Claude's suggestions that Daniel hasn't confirmed yet.
 **Status (21 December 2026):** Daniel played the first demo and likes the loop, the style and the
 character designs. The second version is on the branch `feature/power-and-intros`: a stronger Leo,
 more chaos, new attacks for all four friends, and an introduction for every friend and boss. Not
-published. Still placeholders: everybody's face except Leo's, most joke lines, the birthday message.
+published. Everybody is drawn from photos except Paul, Aspen and
+Shuvro (no photos yet). Still placeholders: those three, most joke lines, the birthday message.
 
 ## Concept
 A 2D survivors-like. Leo runs around under Bologna's porticoes while his guitar attacks by
