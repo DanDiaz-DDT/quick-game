@@ -47,7 +47,7 @@ two columns was made up by Claude *(proposed)*.
 | Leo | player | guitar; climbing and music upgrades. Shaggy brown hair with a fringe, moustache, navy fleece with red shoulders and a red chest stripe | none |
 | Mati | friend, always joins at 1:00 | a comedy dictator: tortellini guards march around Leo, and with every shout ("PUSSY POWER!", "GIVE ME SWEETS!", Daniel's lines) a giant stamp falls on the crowd. Heals Leo a little | from a balcony: "LEONARDO! RUB MY FEET!" (Daniel's line) |
 | Filippo | friend, by card | a basketball that hops from enemy to enemy and ends with a dunk | dribbles in and scores from far away |
-| Gary | friend, by card | throws memes: "Do you know that meme?" Everyone near stops to look, then it explodes. The six memes are our own drawings | covers the wall with memes |
+| Gary | friend, by card | throws memes: "Do you know that meme?", "Are you farting?", "Will you fart?", "FART FART FART FART!", "I love this meme!" (Daniel's lines). Everyone near stops to look, then it explodes. The six memes are our own drawings | covers the wall with memes |
 | Davide | friend, by card | carves through the crowd on a snowboard and leaves deep snow that slows everyone | comes down a mountain and does a 360 |
 | Nick | special enemy | shakes as a warning, then shoots past on a skateboard | none |
 | Krathing | special enemy | keeps a distance and throws exam papers | none |
